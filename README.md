@@ -1,22 +1,22 @@
 # Pointwise Exponential Two-Point Möbius and Liouville Correlations over $`\mathbb{F}_3[T]`$
 # 固定三元多项式环 $`\mathbb{F}_3[T]`$ 上逐目标指数级两点 Möbius 与 Liouville 相关估计
 
-This repository contains the paper manuscript (`paper/main.tex`, `paper/main.pdf`), the Lean `v4.36.0` formalization (`lean/FqChar3ExpChowla/`), and the zero-dependency exact arithmetic verification suite (`verify.py`, `verify.log`) establishing pointwise exponential cancellation for two-point Möbius and Liouville correlations over the fixed ternary polynomial ring $`R := \mathbb{F}_3[T]`$, without constant-field extension ($`q = 3`$ fixed) and without averaging over the shift or reflection target $`h \ne 0`$.
+The [paper](paper/main.pdf) ([source](paper/main.tex)) proves uniform two-point Möbius and Liouville cancellation over $`\mathbb F_3[T]`$ for individual nonzero shifts and reflections with additive twists. The [Lean project](lean/FqChar3ExpChowla/) formalizes supporting results and conditional deductions. The [exact verifier](verify.py) reproduces the finite examples in [verify.log](verify.log).
 
-本仓库包含论文手稿（`paper/main.tex`、`paper/main.pdf`）、Lean `v4.36.0` 形式化工程（`lean/FqChar3ExpChowla/`）以及零外部依赖精确有理算术复现套件（`verify.py`、`verify.log`），在固定三元多项式环 $`R := \mathbb{F}_3[T]`$（固定 $`q = 3`$，不取常数域扩张 $`q \to \infty`$）上对任意固定非零目标 $`h \ne 0`$（不作 $`h`$-平均）与任意加性特征扭转 $`\psi`$ 建立两点 Möbius 与 Liouville 相关的指数级消去 $`O(3^{-c n})`$ 及宏观双线性除数界。
+[论文](paper/main.pdf) 给出固定三元多项式环上的逐目标解析证明，覆盖加性扭曲、平移与反射。Lean 工程证明支撑引理和条件推论，七项解析输入见下表。[验证器](verify.py) 独立复算有限实例。
 
 ## Overview and Comparison / 核心进展与文献对比
 
-For $`k = 2`$ correlations in characteristic $`p = 3`$, large-$`q`$ sheaf-cohomological monodromy methods (Sawin–Shusterman, *Ann. of Math.* **196** (2022), 457–506) require $`q > 4 e^2 k^2 p^2 \approx 266.0132`$, i.e., $`q \ge 3^6 = 729`$, leaving the five fixed ternary fields $`\mathbb{F}_3, \mathbb{F}_9, \mathbb{F}_{27}, \mathbb{F}_{81}, \mathbb{F}_{243}`$ open. Over fixed $`\mathbb{F}_3[T]`$, the second Hasse derivative $`D_2`$ vanishes on cubes and a static Wronskian against $`T`$ annihilates the middle Frobenius branch $`T b^3`$. We overcome both characteristic-$`3`$ obstructions via a moving unimodular Frobenius-packed Wronskian basis $`Z = L D_1(K) - D_1(L) K`$, four-dimensional value-derivative jet Poisson completion, local $`u \mapsto u^{-9}`$ Frobenius residue scaling paired with nondegenerate two-dimensional Laurent torus bounds (Lin–Wan 2024), and two-stage prime witnesses coupled with characteristic-three Pellet discriminants.
+Sawin and Shusterman treat Chowla correlations over sufficiently large constant fields. Here a moving Wronskian $`Z=LK'-L'K`$ records the values and derivatives of two columns. Two groups of prime divisors control the size of the composite modulus after Pellet's formula. The nondegenerate Laurent sum uses Adolphson–Sperber (1989) and Denef–Loeser (1991). Its Newton triangle has Euclidean area $`2`$ and normalized area $`4`$.
 
-在特征 $`p = 3`$、元组阶数 $`k = 2`$ 时，大常数域单值群方法（Sawin–Shusterman, *Ann. of Math.* 2022）要求 $`q > 4 e^2 k^2 p^2 \approx 266.0132`$（即 $`q \ge 3^6 = 729`$），显式排除了固定小特征域 $`\mathbb{F}_3, \dots, \mathbb{F}_{243}`$。在固定 $`\mathbb{F}_3[T]`$ 上，二阶 Hasse 导数在立方上恒为零，且对固定坐标 $`T`$ 取静态 Wronskian 会彻底湮灭中间 Frobenius 分支 $`T b^3`$。本工作通过幺模运动 Frobenius 打包 Wronskian 基 $`Z = L D_1(K) - D_1(L) K`$、四维值-导数喷流（4D jet）短盒 Poisson 补全、局部 $`u \mapsto u^{-9}`$ 纯 Frobenius 双射轨道与二维 Laurent 环面指数和界（Lin–Wan 2024），以及两阶段素点见证结合特征 $`3`$ Pellet 判别式，在固定 $`q = 3`$ 下给出逐目标指数消去。
+固定坐标的 Wronskian 会丢掉中间的立方分支。论文使用随素式变化的轴，在短盒上同时补全两列的值与导数。两组素因子见证控制剩余模数的次数，局部非退化环面和由 Adolphson–Sperber（1989）与 Denef–Loeser（1991）的结果控制。
 
 | Result / 结果 | Base Ring / 底环 | Target $`h`$ & Twist $`\psi`$ / 目标与特征 | Divisor or Slope Regime / 次数与斜率范围 | Bound / 上界 |
 | :--- | :--- | :--- | :--- | :--- |
-| Sawin–Shusterman (2022) | $`\mathbb{F}_q[T]`$, $`q \ge 729`$ | Fixed $`h \ne 0`$, $`\psi = 1`$ | $`d = e = 0`$ | $`O_q(q^{-c n})`$ |
+| Sawin–Shusterman (2022) | $`\mathbb{F}_q[T]`$, large $`q`$ | Fixed $`h \ne 0`$, $`\psi = 1`$ | $`d = e = 0`$ | $`O_q(q^{-c n})`$ |
 | **Theorem 1(a) & Corollary** | Fixed $`\mathbb{F}_3[T]`$ ($`q = 3`$) | Fixed $`h \ne 0`$, all $`\psi \in \widehat{\mathcal{A}}`$ | $`18(d + e) \le (1 - \eta)n`$ (incl. $`d = e = 0`$) | $`O_{\eta, A}(3^{-c_\eta n})`$ |
 | **Theorem 1(b)** | Fixed $`\mathbb{F}_3[T]`$ ($`q = 3`$) | Fixed $`h \ne 0`$, fixed $`(D, M)`$, all $`\psi`$ | $`19(d + e) + 6\min(d, e) \le (1 - \eta)n`$ | $`O_\eta(3^{-c'_\eta n})`$ |
-| **Theorem 2** | Fixed $`\mathbb{F}_3[T]`$ ($`q = 3`$) | Fixed $`h \ne 0`$, all $`\psi \in \widehat{\mathcal{A}}`$ | $`\mathcal{B}_\eta(n)`$ (4 branches) & $`\max(d, e) \le (\tfrac{1}{6} - \sigma)n`$ | $`O_\sigma((\log n / n)^4)`$ |
+| **Theorem 2(b)** | Fixed $`\mathbb{F}_3[T]`$ ($`q = 3`$) | Fixed $`h \ne 0`$, all $`\psi \in \widehat{\mathcal{A}}`$ | $`\max(d, e) \le (\tfrac{1}{6} - \sigma)n`$ | $`O_\sigma((\log n / n)^4)`$ |
 | **Theorem 3** | Fixed $`\mathbb{F}_3[T]`$ ($`q = 3`$) | $`a d - c b \ne 0`$, $`g_1, g_2 \in \{\mu, \lambda_{\mathrm{L}}\}`$, all $`\psi`$ | $`\max(\deg a, \deg c) \le \varepsilon_1 N`$ & $`i \le \eta_0 l`$ | $`O(3^{-\delta_1 N})`$ & $`\lVert A^{\mathrm{ret}}\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}`$ |
 
 ## Main Theorems / 主要定理
@@ -31,7 +31,7 @@ For $`d, e \ge 0`$ and any joint divisor weight $`w : \mathcal{M}_d \times \math
 S_{d,e}(\psi; h, \lambda, w) := 3^{-n}\sum_{f \in \mathcal{M}_n} \psi(f - T^n)\,\mathbf{1}_{\gcd(f, h) = 1}\sum_{\substack{D \in \mathcal{M}_d \\ D \mid f}}\sum_{\substack{M \in \mathcal{M}_e \\ M \mid (\lambda f + h)}} w(D, M)\,\mu(f / D)\,\mu((\lambda f + h) / M).
 ```
 
-**Theorem 1 & Corollary 1.4.** For every $`\eta \in (0, 1)`$ and $`A \ge 0`$, there exist $`C, c > 0`$ such that whenever $`18(d + e) \le (1 - \eta)n`$,
+**Theorem 1 & Corollary 4.1.** For every $`\eta \in (0, 1)`$ and $`A \ge 0`$, there exist $`C, c > 0`$ such that whenever $`18(d + e) \le (1 - \eta)n`$,
 
 ```math
 \sup_{\psi \in \widehat{\mathcal{A}}} \lvert S_{d,e}(\psi; h, \lambda, w)\rvert \le C \cdot 3^{-c n},
@@ -73,27 +73,34 @@ Consequently, for $`0 \le k < n`$ ($`l := n - k`$), the retained signed Liouvill
 
 and the $`K`$-shift normalized Bessel inequality $`\frac{1}{K}\sum_{j=1}^K \lvert\langle v, u_j\rangle\rvert^2 \le (K^{-1} + C_1 \cdot 3^{-\delta_1 N})\lVert v\rVert_2^2`$.
 
-## Repository Structure and Lean `v4.36.0` Architecture / 仓库结构与 Lean 4.36.0 架构
+## Lean `v4.36.0` formalization boundary / 形式化边界
 
-All Lean files enforce `autoImplicit = false`, `relaxedAutoImplicit = false`, `Elab.async = false`, `<= 450` lines per module, zero `sorry`, and zero custom `axiom` declarations.
+[Sections 2–6](paper/main.pdf) give the analytic arguments on paper, including the application of the classical torus estimate. [Interfaces.lean](lean/FqChar3ExpChowla/Interfaces.lean) defines `FqChar3ExpChowla.AnalyticCoreInputs` as a proposition with **seven explicit hypotheses**. [MainAssembly.lean](lean/FqChar3ExpChowla/MainAssembly.lean) takes this bundle as an argument. An axiom report does not establish its fields.
 
-所有 Lean 源码均启用 `autoImplicit = false`、`relaxedAutoImplicit = false`、`Elab.async = false`，单文件严格不超过 `450` 行，全仓零 `sorry`、零自定义 `axiom`。
+论文第 2–6 节给出解析推导。下列七项均为 Lean 的类型化假设。表中编号对应当前论文，保留的类型名 `NondegenerateLinWanTorusInput` 仅用于接口兼容。
 
-| File / 路径 | Role & Unconditionally Proved Content / 模块职责与无条件证毕定理 |
+| Field / 字段 | Paper input / 论文中的对应命题 |
 | :--- | :--- |
-| `lean/FqChar3ExpChowla/Basic.lean` | Polynomial model over $`\mathbb{F}_3[T]`$ (`Poly3 := Polynomial (ZMod 3)`), `pack3`, `wronskian`, `polyMu`, `polyLiouville`, `UnitaryAddChar`, correlation sums |
-| `lean/FqChar3ExpChowla/WronskianFrobenius.lean` | Complete proofs of $`D_2(\mathcal{P}(a)\mathcal{P}(b)) = 0 \iff a_2 b_0 + a_1 b_1 + a_0 b_2 = 0`$, cross-product Wronskian identity, char-$`3`$ cube derivation kernel, cubic-shift & Bézout cross-row elimination, short-box dual inequality, and $`\mathrm{SL}_3`$ completion over any `EuclideanDomain` |
-| `lean/FqChar3ExpChowla/LocalTorusAndPellet.lean` | Complete proofs of static-$`W_T`$ middle-branch blindness & counterexample $`(g_0, g_1)`$, Frobenius cube bijectivity & unique cubic shift $`A + B w^3 = B(w + t)^3`$, $`u \mapsto u^{-9}`$ unit bijection & character orbit sum $`-1`$, Newton triangle area $`4`$ & degenerate Laurent torus bound $`\le \lvert K\rvert`$ |
-| `lean/FqChar3ExpChowla/PolyhedralBudgets.lean` | Complete proofs of all two-group variance stratum inequalities $`\le 2(\Delta - v)`$, char-$`3`$ shared-prime linear determinant collapse, witness window $`a > 4 v_0 + 2\Delta_0 + 4 l_1`$, $`18(d+e) < n`$ / $`19(d+e) + 6e < n`$ / Branch IV $`(7x+y+2z<n \wedge 11x-y+12z<2n)`$ equivalences, $`n = 200`$ witness $`(18, 14, 17)`$, 4-fold telescoping, and Selberg harmonic identity $`G^{-1}`$ |
-| `lean/FqChar3ExpChowla/LiouvilleSieve.lean` | Complete proofs of Euclidean shift resultant invariance, Möbius non-coprime GCD stripping, Liouville square-sieve identity, and closed-form antidifference $`\sum_{m=0}^U (m+1)^2 3^{-m} \le 9/2`$ & exponential tail majorization |
-| `lean/FqChar3ExpChowla/OperatorNormBessel.lean` | Complete proofs of the complex Schur $`2 \to 2`$ matrix norm test, retained stratum exponent cap, and almost-orthogonal Gram/Bessel inequality |
-| `lean/FqChar3ExpChowla/Interfaces.lean` | Typed `AnalyticCoreInputs : Prop` packaging the external nondegenerate 2D Laurent torus bound (Lin–Wan Theorem 2.3) and composite Pellet–Burgess character-moment bounds without custom `axiom`s |
-| `lean/FqChar3ExpChowla/MainAssembly.lean` | End-to-end assembly of `theorem1_f3_exp_chowla_18de`, `theorem2_single_row_branches`, and `theorem3_small_slope_liouville_and_matrix_norm` |
-| `lean/FqChar3ExpChowla/Community/HarvestStatements.lean` | Character-identical `Task01Stmt`–`Task08Stmt` matching the 8 live community tasks |
-| `lean/FqChar3ExpChowla/Community/GlueAssembly.lean` | Lossless bridge `CommunityHarvestBundle → AnalyticCoreInputs` and direct corollaries for all three main theorems |
-| `lean/FqChar3ExpChowla/VerifyAxioms.lean` | `#print axioms` verification confirming dependence strictly within `[propext, Classical.choice, Quot.sound]` |
-| `paper/main.tex`, `paper/main.pdf` | 18-page paper manuscript and compiled PDF |
-| `verify.py`, `verify.log` | Pure-Python standard-library exact rational/cyclotomic verification script (zero floats) and deterministic output log |
+| `fixedProgressionBound` | Theorem 1(b), fixed coprime progression / 固定互素等差类 |
+| `nondegenerateLinWanTorus` | Lemma 3.2, both nondegenerate Laurent sums $`\le 4\lvert K\rvert`$ by Adolphson–Sperber (1989) and Denef–Loeser (1991). The legacy type name is `NondegenerateLinWanTorusInput`. |
+| `macroscopic18deBound` | Theorem 1(a) with $`w=1`$ and $`J_h`$ / 仅含单位联合权与互素条件 |
+| `fourTermSelbergBound` | Theorem 2(b), with an additional parameter $`0<\delta<1/2`$ / 四项筛界 |
+| `smallSlopeMoebiusBound` | Theorem 3(a), two Möbius rows / 两个 Möbius 因子 |
+| `smallSlopeLiouvilleBound` | Theorem 3(b), Liouville–Liouville and Möbius–Liouville / 双 Liouville 与混合相关 |
+| `retainedMatrixNormBound` | Theorem 3(c), retained entries and operator norm / 保留矩阵的逐项界与算子范数 |
+
+### Results proved without those seven estimates / 无需上述七项输入的证明
+
+- [WronskianFrobenius](lean/FqChar3ExpChowla/WronskianFrobenius.lean) proves the Frobenius–Wronskian identities, cubic-shift invariance, cross-row elimination, $`\mathrm{SL}_3`$ completion and the short-box dimension inequality.
+- [LocalTorusAndPellet](lean/FqChar3ExpChowla/LocalTorusAndPellet.lean) proves the static Wronskian counterexample (same Wronskian, different derivative divisibility), the cubic root change, the $`u^{-9}`$ orbit sum, Newton triangle calculation and degenerate $`b_0=0`$ torus bound. The two Möbius signs in the example are computed separately.
+- [PolyhedralBudgets](lean/FqChar3ExpChowla/PolyhedralBudgets.lean) proves the shared-prime identities, two-group variance inequalities, degree equivalences, Branch IV witness $`(200,18,14,17)`$, four-fold Selberg telescoping and the quadratic value $`G^{-1}`$ at the harmonic minimizer. The comparison with other weights is on paper.
+- [LiouvilleSieve](lean/FqChar3ExpChowla/LiouvilleSieve.lean) proves the polynomial Euclidean shift, natural-number Möbius gcd stripping and Liouville square sieve, and the closed-form $`9/2`$ series antidifference and tail bound.
+- [OperatorNormBessel](lean/FqChar3ExpChowla/OperatorNormBessel.lean) proves the complex Schur $`2\to2`$ test, retained exponent inequality and Gram–Bessel inequalities.
+- [GlueAssembly](lean/FqChar3ExpChowla/Community/GlueAssembly.lean) proves `community_harvest_iff_analytic_core` in both directions between the eight-task bundle and the seven inputs.
+
+**Specialization proved as an implication.** `pointwise_coprime_two_point_moebius_exp_bound` uses only `macroscopic18deBound` from the supplied bundle, with $`\eta=1/2`$ and $`d=e=0`$. Its conclusion retains $`J_h`$. The general joint weight, the removal of $`J_h`$ in Corollary 4.1 and the single-row analysis of Theorem 2(a) are paper arguments.
+
+**零次数特化是条件推论。** Lean 证明从单位权宏观界到 $`d=e=0`$ 互素相关界的推导，并证明社区八项任务与七项输入的双向等价。一般联合权、去除互素条件及定理 2(a) 的单行解析估计见论文。
 
 ## Community Formalization Interface Tasks / 社区协同形式化任务接口
 
@@ -103,7 +110,7 @@ The eight self-contained pure-Mathlib Lean `v4.36.0` interface lemmas (`Task01St
 | :--- | :--- | :--- | :--- |
 | 1 | [`L-twin-primes-f3-chowla-wronskian-frobenius-basis-and-short-box-dual`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-wronskian-frobenius-basis-and-short-box-dual) | Frobenius packing, Wronskian cross product, short-box dual bound & $`\mathrm{SL}_3`$ basis | `Task01Stmt` |
 | 2 | [`L-twin-primes-f3-chowla-pellet-discriminant-and-cubic-shift-character`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-pellet-discriminant-and-cubic-shift-character) | Static-$`W_T`$ obstruction, cubic shift $`B(w+t)^3`$ & fixed-progression bound | `Task02Stmt` |
-| 3 | [`L-twin-primes-f3-chowla-lin-wan-laurent-torus-and-jet-fourier`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-lin-wan-laurent-torus-and-jet-fourier) | $`u \mapsto u^{-9}`$ orbit sum $`-1`$, Newton polygon area $`4`$ & 2D Laurent torus bounds | `Task03Stmt` |
+| 3 | [Laurent torus sums and jet Fourier coefficients](lean/FqChar3ExpChowla/Community/HarvestStatements.lean) | $`u\mapsto u^{-9}`$ orbit sum, normalized area $`4`$ and Laurent torus estimates | `Task03Stmt` |
 | 4 | [`L-twin-primes-f3-chowla-two-group-witness-variance-and-shared-primes`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-two-group-witness-variance-and-shared-primes) | Two-group variance strata $`\le 2(\Delta - v)`$ & shared-prime determinant collapse | `Task04Stmt` |
 | 5 | [`L-twin-primes-f3-chowla-macroscopic-18de-and-single-row-four-branches`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-macroscopic-18de-and-single-row-four-branches) | $`18(d+e) < n`$ triangle, Branch IV witness $`(18, 14, 17)`$ & 4-term Selberg bound | `Task05Stmt` |
 | 6 | [`L-twin-primes-f3-chowla-small-slope-linear-forms-and-gcd-stripping`](https://www.goldbach.tech/problems/twin-primes/?lang=zh&lemma=L-twin-primes-f3-chowla-small-slope-linear-forms-and-gcd-stripping) | Euclidean shift resultant invariance, Möbius GCD stripping & small-slope $`(\mu, \mu)`$ | `Task06Stmt` |
@@ -117,13 +124,13 @@ The eight self-contained pure-Mathlib Lean `v4.36.0` interface lemmas (`Task01St
 `verify.py` uses only the Python 3 standard library (`fractions.Fraction` and exact Eisenstein-integer cyclotomic arithmetic in $`\mathbb{Z}[\zeta_3]`$, enforcing zero `float`, zero `complex`, and zero `/` operators via an AST self-audit):
 
 ```bash
-python3 -I -B verify.py
+timeout 120 python3 -I -B verify.py
 ```
 
-All checks (`Check 0`–`Check 8`) pass deterministically (`verify.log` SHA-256: `429275a9936207f6e9c6110982a48aa0d8be57704e17cc4c2d834088f61f2b29`), verifying:
+All checks (`Check 0`–`Check 8`) pass deterministically (`verify.log` SHA-256: `290137837a02d85e948e404a17bc3cd7e165437efb4170542349dc08475e26e9`), verifying:
 - `729` Frobenius/Wronskian cross-product pairs and cubic-shift invariance over $`\mathbb{F}_3[T]`$;
-- Short-box 4D jet transform on $`M = (T^2 + 1)(T^2 + T + 2)`$ (`5184` simple-root pairs, coupled sum $`4374 / 3^{16}`$);
-- $`u \mapsto u^{-9}`$ orbit sums ($`-1`$) and Lin–Wan 2D Laurent torus bounds ($`\lvert S\rvert \le 4 q`$) over $`\mathbb{F}_3, \mathbb{F}_9, \mathbb{F}_{27}`$;
+- For $`P=T^2+1`$, $`P'=T^2+T+2`$, $`L,K\in\mathcal V_6`$ and $`Z=LK'-L'K`$, count the phases $`[L/Z^2]_P-[L/Z^2]_{P'}`$ with $`\gcd(Z,PP')=1`$. The histogram `(137268, 137214, 137214)` gives $`54/3^{12}=4374/3^{16}`$ after division by the full box size. Independent completion over 81 frequency pairs gives the same sum. Each local zero-frequency sum is $`-72`$, so the zero term alone gives $`5184/3^{16}`$ and the bias is $`-810/3^{16}`$.
+- $`u \mapsto u^{-9}`$ orbit sums ($`-1`$) and 2D Laurent torus bounds ($`\lvert S\rvert \le 4 q`$) over $`\mathbb{F}_3, \mathbb{F}_9, \mathbb{F}_{27}`$;
 - Static-$`W_T`$ counterexample $`(g_0, g_1)`$ ($`\mu(g_0) = -1, \mu(g_1) = +1`$) and 3-point single-axis rough deficit ($`R = 20 > 4 m_0 = 8`$ at $`n = 7`$);
 - `26663` variance degree tuples $`\le 2(\Delta - v)`$ and `+538` lattice points newly covered by Branch IV at $`n = 200`$ (`6744 -> 7282`);
 - Exact $`n = 5`$ correlations for $`h \in \{1, T^2 + T, 2 T^5\}`$, Liouville square-sieve over all `3280` monic polynomials of degree $`\le 7`$, closed-form antidifference $`\sum_{m=0}^U (m+1)^2 3^{-m} < 9/2`$, and retained factor matrices at $`(n, k) = (7, 4)`$ and $`(6, 2)`$.
@@ -139,7 +146,7 @@ lake build
 ### 3. Paper Compilation / 论文手稿编译
 
 ```bash
-cd paper && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
+cd paper && for pass in 1 2 3; do timeout 120 pdflatex -interaction=nonstopmode main.tex || exit 1; done
 ```
 
 ## License / 开源协议

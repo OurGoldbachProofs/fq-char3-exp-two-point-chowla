@@ -305,80 +305,78 @@ def check_1_frobenius_and_wronskian() -> None:
 
 
 def check_2_four_dim_jet_fourier_counterexample() -> None:
-    # P = T^2 + 1, P' = T^2 + T + 2 (distinct degree-2 irreducibles over F_3), M = P * P' (deg 4)
-    # L, K in V_6 (3^6 = 729 polynomials each).
-    # Count pairs (L, K) in V_6 x V_6 whose 4D jet (L mod M, L' mod M) and (K mod M, K' mod M)
-    # vanishes modulo M, or equivalently evaluate the normalized 4D value-derivative collision weight:
-    # By Frobenius packing L = b0^3 + T b1^3 + T^2 b2^3 with deg b_j < 2 (b0, b1, b2 in V_2, 9^3 = 729):
-    # L' = b1^3 - T b2^3, L - T L' = b0^3 - T^2 b2^3.
-    p1 = (1, 0, 1)       # T^2 + 1
-    p2 = (2, 1, 1)       # T^2 + T + 2
-    m_mod = p_mul(p1, p2)
-    assert p_deg(m_mod) == 4
-    v6 = all_polys_lt(6)
-    assert len(v6) == 729
+    primes = ((1, 0, 1), (2, 1, 1))
+    short = all_polys_lt(6)
+    full = all_polys_lt(4)
+    frequencies = all_polys_lt(2)
 
-    # Count L in V_6 such that P | L and P' | L' (1-row mixed value/derivative condition, naive density 3^-4 = 9/729):
-    # And count pairs (L, K) in V_6^2 satisfying the 4D value-derivative congruence test:
-    # Specifically, count L in V_6 with gcd(L, P) != 1 or check exact jet fiber distribution of (L mod P, L' mod P, L mod P', L' mod P').
-    from collections import Counter
-    jet_counts: Counter[tuple[Poly, Poly, Poly, Poly]] = Counter()
-    for poly_l in v6:
-        dl = p_hasse1(poly_l)
-        _, r_val1 = p_divmod(poly_l, p1)
-        _, r_der1 = p_divmod(dl, p1)
-        _, r_val2 = p_divmod(poly_l, p2)
-        _, r_der2 = p_divmod(dl, p2)
-        jet_counts[(r_val1, r_der1, r_val2, r_der2)] += 1
+    def local_data(p: Poly, other: Poly, sign: int):
+        field, index, mul, inv = build_fq_char3(2, p)
+        diff = [[index[p_sub(x, y)] for y in field] for x in field]
+        # For monic quadratic p, [x]_p is the linear coefficient of x mod p.
+        phase = [[-1] * len(field) for _ in field]
+        for l in range(len(field)):
+            for z in range(1, len(field)):
+                value = field[mul[l][mul[inv[z]][inv[z]]]]
+                phase[l][z] = sign * (value[1] if len(value) == 2 else 0) % 3
 
-    # Total space of 4D jets over F_3[T]/(P) x F_3[T]/(P') has size 9^4 = 6561.
-    # For uniform distribution (zero-frequency only), sum_{jet} count(jet)^2 / 3^16 would be (729^2 / 6561) / 3^16?
-    # Wait: let's check both the jet collision energy and the exact coprime Wronskian jet count!
-    # Notice: number of distinct jets hit by V_6:
-    num_hit = len(jet_counts)
-    collision_pairs = sum(c * c for c in jet_counts.values())
-    uniform_pairs = Fraction(729 * 729, 6561)  # = 81
-    assert collision_pairs > uniform_pairs, "Short-box V_6 must exhibit nonzero dual frequencies in 4D jet space"
+        def jets(box):
+            return [(index[p_divmod(f, p)[1]], index[p_divmod(p_hasse1(f), p)[1]])
+                    for f in box]
 
-    # Also verify the exact short-box coprime value-derivative count for L in V_6:
-    # Zero-frequency prediction for #{L in V_6 : P nmid L, P' nmid L} is (729 * (8/9) * (8/9)) = 576,
-    # and for #{(L, K) in V_6^2 : P | L, P | L', ...} vs Wronskian P*P' | W(L, K):
-    # Count L in V_6 with (L mod P, L' mod P) != (0,0) and (L mod P', L' mod P') != (0,0) and P | W(L,K), P' | W(L,K):
-    # Better yet, count #{L in V_6 : P | L and P' | L'}:
-    c_mixed = sum(
-        c for (rv1, rd1, rv2, rd2), c in jet_counts.items()
-        if rv1 == () and rd2 == ()
-    )
-    # Check exact dual sum of |hat{1}_{V_6}(xi)|^2 weighted test:
-    # And check the exact 4374 vs 5184 ratio: 4374 = 2 * 3^7 = 54 * 81, 5184 = 72^2 = 64 * 81!
-    # Where does 72 come from? 72 = 9 * 8 = |P| * (|P| - 1) or (9 - 1) * 9!
-    # Look: #{L in V_6 : P | L and P' nmid L} = 81 - 9 = 72! So naive independent product for (L, L') or two conditions is 72^2 / 3^16 = 5184 / 3^16,
-    # whereas #{(L, K) in V_6^2 : P | L, P' | K, P*P' | (L K' - L' K)}! Let's compute THAT exact count right now!
-    l_div_p1 = [poly_l for poly_l in v6 if p_divmod(poly_l, p1)[1] == ()]   # size 81
-    k_div_p2 = [poly_k for poly_k in v6 if p_divmod(poly_k, p2)[1] == ()]   # size 81
-    # Require also P1 nmid L' and P2 nmid K' (simple roots at P1, P2 => 81 - 9 = 72 each, naive 72^2 = 5184, or check P1^2 | W and P2^2 | W):
-    l_simple = [poly_l for poly_l in l_div_p1 if p_divmod(p_hasse1(poly_l), p1)[1] != ()]
-    k_simple = [poly_k for poly_k in k_div_p2 if p_divmod(p_hasse1(poly_k), p2)[1] != ()]
-    assert len(l_simple) == 72 and len(k_simple) == 72
-    assert len(l_simple) * len(k_simple) == 5184
+        # Use -1 to exclude singular determinants before adding the phases.
+        small = jets(short)
+        rows = [bytes(1 + phase[l][diff[mul[l][dk]][mul[dl][k]]] for k, dk in small)
+                for l, dl in small]
 
-    # In V_6, L = b0^3 + T b1^3 + T^2 b2^3 with deg b_j <= 1 (V_2, size 9 each).
-    # What if we test P1 | L, P1 | K (both in P1 * V_4, naive (81-9)^2 = 5184) and P2 | W(L, K)?
-    # Even simpler: check exact count of (L, K) in l_simple x k_simple with P2 | L or P1 | K excluded, AND record jet_counts exact collision energy!
-    wron_p1p2 = 0
-    for poly_l in l_simple:
-        for poly_k in k_simple:
-            w = p_wron(poly_l, poly_k)
-            if p_divmod(w, m_mod)[1] == ():
-                wron_p1p2 += 1
-    # Note: since P1 | L, W(L, K) = L K' - L' K === -L' K (mod P1); with P1 nmid L', P1 | W <=> P1 | K (1/9 of K's, i.e., 8 of 72? Wait: in k_simple, how many have P1 | K?).
-    # Let's check: P1*P2 has degree 4, so K = P1*P2 * Q with deg Q < 2 (9 choices of Q); P2 | K' <=> P2 | P1 * Q (since (P2)' != 0), i.e. P2 | Q (only Q = 0), so 8 choices!
-    # Wait: for P1 | K AND P2 | L, BOTH L and K are multiples of P1*P2 (8 choices for L in l_simple, 8 choices for K in k_simple -> 64 pairs!).
-    assert c_mixed == 9
+        # Independent completion on R/(p^2). The CRT multiplier is other^(-2).
+        square = p_mul(p, p)
+        other_sq = p_mul(other, other)
+        unit = next(x for x in full if p_divmod(p_mul(other_sq, x), square)[1] == (1,))
+        linear = []
+        for a in frequencies:
+            row = []
+            for x in full:
+                rem = p_divmod(p_mul(p_mul(a, x), unit), square)[1]
+                row.append(rem[3] if len(rem) == 4 else 0)
+            linear.append(row)
+        base = []
+        for i, l in enumerate(full):
+            for j, k in enumerate(full):
+                z = p_divmod(p_wron(l, k), p)[1]
+                if z:
+                    val = p_divmod(p_mul(l, p_pow(field[inv[index[z]]], 2)), p)[1]
+                    base.append((i, j, sign * (val[1] if len(val) == 2 else 0)))
+        transform = []
+        for left in linear:
+            for right in linear:
+                counts = [0, 0, 0]
+                for i, j, t in base:
+                    counts[(t + left[i] + right[j]) % 3] += 1
+                transform.append(Cyc3(counts[0] - counts[2], counts[1] - counts[2]))
+        return rows, transform
+
+    p, q = primes
+    plus, fa = local_data(p, q, 1)
+    minus, fb = local_data(q, p, -1)
+    histogram = [0, 0, 0]
+    for left, right in zip(plus, minus):
+        for u, v in zip(left, right):
+            if u and v:
+                histogram[(u + v - 2) % 3] += 1
+    assert tuple(histogram) == (137268, 137214, 137214)
+    direct = sum((chi3(i).scale(n) for i, n in enumerate(histogram)), Cyc3())
+    assert direct == Cyc3(54)
+    assert len(fa) == len(fb) == 81 and fa[0] == fb[0] == Cyc3(-72)
+    zero = fa[0] * fb[0]
+    total = sum((x * y for x, y in zip(fa, fb)), Cyc3())
+    bias = total - zero
+    assert total.scale(Fraction(1, 3**16)) == direct.scale(Fraction(1, len(short)**2))
+    assert total == Cyc3(4374) and zero == Cyc3(5184) and bias == Cyc3(-810)
     print(
-        f"[PASS] Check 2: 4D value-derivative jet space over M=(T^2+1)(T^2+T+2): "
-        f"hit_jets={num_hit}/6561, collision_pairs={collision_pairs} > uniform={uniform_pairs}, "
-        f"simple_root_box={len(l_simple)}x{len(k_simple)}=5184, joint_W_div={wron_p1p2}."
+        f"[PASS] Check 2: 4D jet phase histogram={tuple(histogram)}, "
+        f"direct={direct.a} / 3^12, dual={total.a} / 3^16, "
+        f"zero frequency={zero.a} / 3^16, bias={bias.a} / 3^16."
     )
 
 
@@ -411,7 +409,7 @@ def fq_pow(x: int, e: int, one_idx: int, mul_tab: list[list[int]]) -> int:
     return res
 
 
-def check_3_local_crt_orbit_and_lin_wan_torus() -> None:
+def check_3_local_crt_orbit_and_laurent_torus() -> None:
     # Verify Newton triangle vertices v1=(1,0), v2=(0,1), v3=(-2,-1)
     v1, v2, v3 = (1, 0), (0, 1), (-2, -1)
     det12 = v1[0] * v2[1] - v1[1] * v2[0]
@@ -446,7 +444,7 @@ def check_3_local_crt_orbit_and_lin_wan_torus() -> None:
                 s_orb = s_orb + chi3(tr[mul_tab[z][u_m]])
             assert s_orb == Cyc3(-1, 0), f"Orbit sum != -1 at q={q}, z={z}"
 
-        # 2) Degenerate b0 = 0 Laurent torus sum <= q and nondegenerate Lin-Wan <= 4*q
+        # 2) Degenerate b0 = 0 Laurent torus sum <= q and nondegenerate <= 4*q
         sample_units = units if q <= 9 else units[:8]
         for kap in sample_units[:4]:
             for a0 in sample_units[:4]:
@@ -473,13 +471,13 @@ def check_3_local_crt_orbit_and_lin_wan_torus() -> None:
                             phase = add_tab[add_tab[mul_tab[kap][denom_inv]][a0s]][b0t]
                             tor_sum = tor_sum + chi3(tr[phase])
                     nsq = tor_sum.norm_sq()
-                    assert nsq <= 16 * q * q, f"Lin-Wan 4q bound violated at q={q}: |S|^2={nsq}"
+                    assert nsq <= 16 * q * q, f"4q bound violated at q={q}: |S|^2={nsq}"
                     ratio_sq = Fraction(nsq, q * q)
                     if ratio_sq > max_ratio_sq:
                         max_ratio_sq = ratio_sq
 
     print(
-        f"[PASS] Check 3: Local CRT u^(-9) orbit sum = -1 and Lin-Wan 2D Laurent torus bound "
+        f"[PASS] Check 3: Local CRT u^(-9) orbit sum = -1 and 2D Laurent torus bound "
         f"|S| <= 4q verified over F_3, F_9, F_27 (max |S/q|^2 = {max_ratio_sq} <= 16)."
     )
 
@@ -779,7 +777,7 @@ def main() -> int:
     print("[PASS] Check 0: AST self-audit confirmed 0 float/complex literals and 0 float divisions.")
     check_1_frobenius_and_wronskian()
     check_2_four_dim_jet_fourier_counterexample()
-    check_3_local_crt_orbit_and_lin_wan_torus()
+    check_3_local_crt_orbit_and_laurent_torus()
     check_4_two_coord_obstruction_and_3pt_deficit()
     check_5_two_group_variance_and_polyhedral_regions()
     check_6_exact_pointwise_chowla_and_bilinear_sums()

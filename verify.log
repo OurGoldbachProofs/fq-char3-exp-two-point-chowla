@@ -1,8 +1,8 @@
 === fq-char3-exp-two-point-chowla: Exact Verification Suite (Zero-Float Stdlib) ===
 [PASS] Check 0: AST self-audit confirmed 0 float/complex literals and 0 float divisions.
 [PASS] Check 1: Frobenius packing & Wronskian cross-product verified on 729 pairs + cubic/Bezout identities.
-[PASS] Check 2: 4D value-derivative jet space over M=(T^2+1)(T^2+T+2): hit_jets=729/6561, collision_pairs=729 > uniform=81, simple_root_box=72x72=5184, joint_W_div=64.
-[PASS] Check 3: Local CRT u^(-9) orbit sum = -1 and Lin-Wan 2D Laurent torus bound |S| <= 4q verified over F_3, F_9, F_27 (max |S/q|^2 = 1369/729 <= 16).
+[PASS] Check 2: 4D jet phase histogram=(137268, 137214, 137214), direct=54 / 3^12, dual=4374 / 3^16, zero frequency=5184 / 3^16, bias=-810 / 3^16.
+[PASS] Check 3: Local CRT u^(-9) orbit sum = -1 and 2D Laurent torus bound |S| <= 4q verified over F_3, F_9, F_27 (max |S/q|^2 = 1369/729 <= 16).
 [PASS] Check 4: Static W_T obstruction (mu(g0)=-1, mu(g1)=+1 with identical W_T) and 3-point single-axis deficit witness (profiles=[(2, 3, 3), (1, 7), (1, 7)], R=20 > 4*m0=8 at n=7) verified.
 [PASS] Check 5: Variance exponent bounds verified on 26663 degree tuples; at n=200 (1<=x<=200), Branch IV strictly adds +538 integer triples (old=6744, witness (18,14,17) -> 174 < 200 & 194 < 200 vs 215, 221, x>5).
 [PASS] Check 6: Exact F_3[T] correlations at n=5 (243 monic polys): twin_h=1: S_00(1)=4/27, |S_00(psi)|^2=7/6561; shift_h=T^2+T: S_00(1)=-5/81, |S_00(psi)|^2=1/2187; goldbach_h=2T^5: S_00(1)=14/81, |S_00(psi)|^2=16/6561; S_11(1; T^2+T)=0.

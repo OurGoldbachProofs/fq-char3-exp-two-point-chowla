@@ -11,15 +11,15 @@
 \usetikzlibrary{arrows.meta,patterns,calc}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}[lemma]{Remark}
 
 \newenvironment{restated}[2]{%
   \par\medskip\noindent\textbf{#1~\ref{#2}.}\itshape\ignorespaces
@@ -42,28 +42,30 @@
 \author{Anon.}
 \date{December 2026}
 
+\setlength{\emergencystretch}{1.5em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Whether two-point M\"obius and Liouville correlations exhibit power saving over a fixed finite field $\F_q[T]$ without growing $q$ remains open in small characteristic, where monodromy methods require $q \ge 3^6 = 729$ when $\operatorname{char}(\F_q) = 3$.
-Over the fixed ternary polynomial ring $\F_3[T]$, we establish pointwise exponential cancellation of order $O(3^{-c n})$ for every fixed nonzero shift or reflection target $h$ and every additive character twist, without averaging over $h$.
-Exponential cancellation holds throughout the macroscopic bilinear divisor region $18(d + e) \le (1 - \eta)n$, while a four-branch single-row variable-divisor estimate yields the four-term Selberg sieve bound $O((\log n / n)^4)$ on $[0, 1/6 - \sigma]^2$.
-The proof replaces six independent residue classes by a four-dimensional value-derivative jet built from a Frobenius-packed polynomial Wronskian basis, pairs two-stage prime witnesses with characteristic-three Pellet discriminants, and bounds nonzero dual frequencies via two-dimensional Laurent torus sums.
-Extending the method to arbitrary non-proportional small-slope linear forms transfers exponential cancellation to the Liouville function and yields a strict $2 \to 2$ operator-norm power saving for the retained signed factor matrix.
+We prove exponential cancellation for two-point M\"obius and Liouville correlations over $\F_3[T]$, uniformly in nonzero shifts or reflections and additive twists.
+The divisor-weighted estimate holds for $18(d+e)\le(1-\eta)n$.
+A single-row estimate gives a four-factor Selberg bound throughout the square of side $1/6-\sigma$ in normalised degrees.
+The proof combines cubic shifts with a Fourier analysis of the values and derivatives of two polynomial columns.
 \end{abstract}
 
 \tableofcontents
 
 \section{Introduction}
 
-Let $q$ be a prime power and let $\mu$ denote the M\"obius function on the polynomial ring $\F_q[T]$. For a fixed nonzero shift $h \in \F_q[T]$ of degree at most $n$ and a sign $\lambda \in \{+1, -1\}$, the two-point correlation
+Let $q$ be an odd prime power and let $\mu$ denote the M\"obius function on the polynomial ring $\F_q[T]$. For a nonzero $h\in\F_q[T]$ and a sign $\lambda \in \{+1,-1\}$ with $\lambda\M_n+h=\M_n$, the two-point correlation
 \[
   q^{-n}\sum_{f \in \M_n} \mu(f)\,\mu(\lambda f + h)
 \]
-governs both the binary Chowla problem ($\lambda = +1$) and the binary Goldbach reflection parity correlation ($\lambda = -1$, $\degp h = n$) over $\M_n$, the set of monic polynomials of degree $n$. When the base field size $q$ is taken sufficiently large relative to the characteristic $p$ and tuple size $k$, Sawin and Shusterman~\cite{SawinShusterman2022} proved power-saving cancellation under the condition $q > 4 e^2 k^2 p^2$. At $p = 3$ and $k = 2$, this threshold evaluates to $4 e^2 \cdot 4 \cdot 9 \approx 266.0132$, forcing $q \ge 3^6 = 729$ and leaving the five fixed ternary fields $\F_3, \F_9, \F_{27}, \F_{81}, \F_{243}$ outside the reach of large-$q$ monodromy.
+governs both the binary Chowla problem ($\lambda = +1$) and the binary Goldbach reflection parity correlation ($\lambda = -1$, $\degp h = n$) over $\M_n$, the set of monic polynomials of degree $n$. Sawin and Shusterman~\cite{SawinShusterman2022} proved power saving for Chowla correlations when $q$ is sufficiently large relative to the characteristic and the number of shifts.
 
-In fixed characteristic $3$, two concrete obstructions block direct differential and sieve approaches. First, the second Hasse derivative vanishes identically on cubes and on products $(a^3 + T b^3)(c^3 + T d^3)$ satisfying $a d + b c = 0$, causing the classical van der Corput differencing kernel to degenerate along a high-dimensional subspace. Second, taking a static Wronskian against the coordinate $T$ annihilates the middle Frobenius branch $T b^3$: one has $T F' - F = -(a^3 - T^2 c^3)$ for $F = a^3 + T b^3 + T^2 c^3$, so square factors can enter or leave $F$ through $b$ without altering $T F' - F$. We overcome both obstructions over fixed $\F_3[T]$ by decomposing kernel vectors in a moving unimodular Frobenius-packed basis whose cross product recovers the polynomial Wronskian, compressing six modulo-$P$ coordinates into a four-dimensional value-derivative jet, and coupling two-stage prime witnesses with characteristic-three Pellet discriminants.
+For an integer analogue of the reflection question for Liouville signs, see Mangerel~\cite{Mangerel2024}. Our argument uses polynomial differentiation and keeps the target fixed.
+
+For $F=a^3+Tb^3+T^2c^3$ the identity $TF'-F=-(a^3-T^2c^3)$ loses the entire middle branch. To retain the information needed for the signs we vary the axis of differentiation and track the prime divisors of the resulting Wronskians.
 
 \subsection{Background, model, and geometric regions}
 
@@ -119,6 +121,18 @@ To treat variable single-row sieve weights and operator norms on factorizations 
 \end{enumerate}
 \end{definition}
 
+
+\begin{definition}\label{def:single}
+For $x\ge y$, $x+y<n$, let $D\in\M_x$, $X\in\M_{n-x}$ and $M\in\M_y$. When $M\mid\lambda DX+h$ put $G:=(\lambda DX+h)/M$. For a fixed exponent $B\ge0$ take weights with $|\alpha(X)|\le\tau(X)^B$, $|\beta(D)|\le\tau(D)^B$ and $|k(M,B_1,N)|\le(\tau(M)\tau(B_1)\tau(N))^B$. For $z,z_0\ge0$ define
+\begin{align*}
+ W_M^*(G)&:=\sum_{\substack{B_1\mid G\\\degp B_1=z}}\mu(G/B_1)
+      \sum_{\substack{N\mid G/B_1\\\degp N\le z_0}} k(M,B_1,N),\\
+ \mathcal S_{x,y,z}&:=3^{-n}\sum_{\substack{D,X,M\\M\mid\lambda DX+h\\(DM,h)=1}}
+ \psi(DX-T^n)\beta(D)\alpha(X) W_M^*(G).
+\end{align*}
+All divisors in the paper are monic. The coprimality condition forces $(D,M)=1$ on this support.
+\end{definition}
+
 Figure~\ref{fig:regions} illustrates the two geometric mechanisms established below. The left panel compares the macroscopic exponential triangle $18(d + e) < n$ (where summing over $(D, M)$ absorbs divisor degrees back into the full $n$-dimensional polynomial variable), the fixed-progression region $19(d + e) + 6\min(d, e) < n$, and the four-term Selberg square $[0, 1/6)^2$. The right panel displays the slice $y / n = 0.0700$ ($y = 14$ at $n = 200$) in the single-row plane $(x / n, z / n)$, showing how the Wronskian--Poisson Branch IV opens an uncovered wedge containing $(x / n, z / n) = (0.0900, 0.0850)$. Table~\ref{tab:comparison} summarizes how Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} compare with prior large-$q$ monodromy bounds.
 
 \begin{figure}[t]
@@ -156,7 +170,7 @@ Figure~\ref{fig:regions} illustrates the two geometric mechanisms established be
     \draw[<-, thin, teal!80!black] (0.72,0.72) -- (1.55,1.45)
       node[right, font=\scriptsize, align=left] {$18(d+e)<n$\\diag.\ $(\tfrac{1}{36},\tfrac{1}{36})$};
     \draw[<-, thin, orange!85!black] (0.50,0.92) -- (1.55,2.35)
-      node[right, font=\scriptsize, align=left] {fixed $(D,M)$:\\$19(d+e)+6\min<n$};
+      node[right, font=\scriptsize, align=left] {fixed $(D,M)$\\$19(d+e)+6\min(d,e)<n$};
     \node[font=\scriptsize, text=blue!65!black, align=center] at (2.75,3.45)
       {4-term Selberg\\$O((\log n / n)^4)$};
     \node[font=\footnotesize\bfseries] at (2.55,-0.85) {(a) Bilinear divisor plane $(d/n, e/n)$};
@@ -164,11 +178,11 @@ Figure~\ref{fig:regions} illustrates the two geometric mechanisms established be
 
   % Right Panel: Single-row slice at y/n = 0.0700 (n=200, y=14), scale 34 cm per unit
   \begin{scope}[shift={(7.4,0)}]
-    \fill[gray!18] (2.38,0) -- (2.38,3.088) -- (4.517,1.030) -- (4.76,0.907) -- (4.76,0) -- cycle;
+    \fill[gray!18] (2.38,0) -- (2.38,3.088) -- (4.517,1.129) -- (5.27,0) -- cycle;
     \fill[red!18] (2.38,3.088) -- (2.38,3.683) -- (3.850,2.336) -- (4.080,1.530) -- cycle;
 
-    \draw[gray!75!black, dashed, thick] (2.38,3.088) -- (4.76,0.907);
-    \draw[purple!80!black, dotted, thick] (2.38,3.088) -- (4.76,0.312);
+    \draw[gray!75!black, dashed, thick] (2.38,3.088) -- (4.517,1.129) -- (5.27,0);
+    \draw[purple!80!black, dotted, thick] (2.38,3.088) -- (5.027,0);
     \draw[red!75!black, thick] (2.38,3.683) -- (3.850,2.336) -- (4.517,0);
     \draw[gray!55, thin] (2.38,0) -- (2.38,4.6);
 
@@ -180,10 +194,10 @@ Figure~\ref{fig:regions} illustrates the two geometric mechanisms established be
     \node[font=\scriptsize, text=red!75!black, align=center] at (1.20,4.15)
       {Branch IV\\new wedge};
     \draw[->, thin, red!75!black] (1.85,3.95) -- (2.72,3.15);
-    \node[font=\scriptsize, text=gray!65!black, align=center] at (3.45,1.15)
+    \node[font=\scriptsize, text=gray!65!black, align=center] at (3.20,0.83)
       {Branches I--II};
 
-    \draw[->, thick] (0,0) -- (5.3,0) node[right] {\small $x/n$};
+    \draw[->, thick] (0,0) -- (5.55,0) node[right] {\small $x/n$};
     \draw[->, thick] (0,0) -- (0,5.1) node[above] {\small $z/n$};
 
     \draw (0.85,0.07) -- (0.85,-0.07) node[below, font=\scriptsize] {$\tfrac{1}{40}$};
@@ -209,7 +223,7 @@ Figure~\ref{fig:regions} illustrates the two geometric mechanisms established be
 \toprule
 Result & Base field & Target \& twist & Divisor / slope regime & Bound \\
 \midrule
-Sawin--Shusterman~\cite{SawinShusterman2022} & $\F_q[T]$, $q \ge 729$ & fixed $h$, $\psi = 1$ & $d = e = 0$ & $O_q(q^{-c n})$ \\
+Sawin--Shusterman~\cite{SawinShusterman2022} & $\F_q[T]$, large $q$ & fixed $h$, $\psi = 1$ & $d = e = 0$ & $O_q(q^{-c n})$ \\
 Thm.~\ref{thm:macro}(a), Cor.~\ref{cor:pointwise} & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $18(d + e) \le (1 - \eta)n$ & $O_{\eta,A}(3^{-c_\eta n})$ \\
 Theorem~\ref{thm:macro}(b) & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $19(d+e)+6\min(d,e) \le (1-\eta)n$ & $O_\eta(3^{-c'_\eta n})$ \\
 Theorem~\ref{thm:singlerow} & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $\max(d,e) \le (\tfrac{1}{6} - \sigma)n$ & $O_\sigma((\log n / n)^4)$ \\
@@ -244,7 +258,7 @@ To control sieve weights far beyond $1/18$, we next treat single-row variable-di
 
 \begin{restated}{Theorem}{thm:singlerow}
 \begin{enumerate}[label=(\alph*),nosep]
-  \item For every $\eta \in (0, 1)$, there exist constants $C_1, B_1, c_1 > 0$ such that for every $(x, y, z) \in \mathcal{B}_\eta(n)$ with $y \le x$, the single-row variable-divisor correlation of degrees $(x, y)$ against an auxiliary modulus level $z$ is bounded by $C_1 n^{B_1} 3^{-(x - y)/2} + C_1 \cdot 3^{-c_1 n}$ uniformly over $\psi \in \widehat{\mathcal{A}}$ and admissible $(h, \lambda)$.
+  \item For every $\eta\in(0,1)$ and fixed $B\ge0$ there are $C_1,B_1,c_0,c_1>0$ such that for $(x,y,z)\in\mathcal B_\eta(n)$ and $0\le z_0\le c_0n$ the sum of Definition~\ref{def:single} satisfies $|\mathcal S_{x,y,z}|\le C_1 n^{B_1}3^{-(x-y)/2}+C_1 3^{-c_1n}$ uniformly in all admissible weights, targets and characters.
   \item For every $\sigma \in (0, 1/6)$, there exists $C_{\mathrm{sieve}}(\sigma) > 0$ such that whenever $n \ge 2$ and $\max(d, e) \le (1/6 - \sigma)n$, every admissible $(h, \lambda)$ and $\psi \in \widehat{\mathcal{A}}$ satisfy
   \[
     \lvert S_{d,e}(\psi; h, \lambda)\rvert \le C_{\mathrm{sieve}}(\sigma)\left(\frac{\log n}{n}\right)^4.
@@ -256,17 +270,23 @@ At $n = 200$, the triple $(x, y, z) = (18, 14, 17)$ satisfies Branch IV ($7 \cdo
 
 Finally, in Section~\ref{sec:liouville} we extend exponential cancellation from $(f, \lambda f + h)$ to arbitrary non-proportional small-slope monic linear forms $(a X + b, c X + d)$ (allowing $\gcd(a, c) \ne 1$ and $\gcd(a d - c b, a c) \ne 1$), transfer the estimate from $\mu$ to the completely multiplicative Liouville function $\lambda_{\mathrm{L}}$, and deduce a strict $2 \to 2$ operator-norm power saving on $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ together with a multi-shift Bessel inequality.
 
+For a family of monic output forms $F_j(X):=a_jX+b_j$ of degree $N+\degp a_j$ on $\M_N$ with $a_j\ne0$, and unitary additive characters $\psi_j$, put $u_j(X):=\psi_j(X)\lambda_{\mathrm L}(F_j(X))$. Use the probability inner product $\langle f,g\rangle:=3^{-N}\sum_{X\in\M_N}\overline{f(X)}g(X)$.
+
 \begin{restated}{Theorem}{thm:liouville}
 \begin{enumerate}[label=(\alph*),nosep]
+  \item There are absolute $\varepsilon_0,\delta_0,C_0>0$ such that for all primitive or imprimitive monic output rows $aX+b,cX+d$ of degrees $N+\degp a,N+\degp c$ on $\M_N$, $N\ge1$, with $ac\ne0$, $ad-bc\ne0$ and $\max(\degp a,\degp c)\le\varepsilon_0N$, every additive twist satisfies
+  \[
+  \left|\mathbb E_{X\in\M_N}\psi(X-T^N)\mu(aX+b)\mu(cX+d)\right|\le C_0 3^{-\delta_0N}.
+  \]
   \item There exist absolute constants $\varepsilon_1 > 0$, $\delta_1 > 0$, and $C_1 > 0$ such that for every integer $N \ge 1$, every pair of functions $(g_1, g_2) \in \{\mu, \lambda_{\mathrm{L}}\}^2$, every tuple $a, b, c, d \in R$ with $a, c \ne 0$, $a d - c b \ne 0$, $\max(\degp a, \degp c) \le \varepsilon_1 N$, and $(a X + b, c X + d) \in \M_{N + \degp a} \times \M_{N + \degp c}$ for all $X \in \M_N$, and every $\psi \in \widehat{\mathcal{A}}$,
   \[
     \left\lvert 3^{-N}\sum_{X \in \M_N} \psi(X - T^N)\,g_1(a X + b)\,g_2(c X + d)\right\rvert \le C_1 \cdot 3^{-\delta_1 N}.
   \]
-  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l := n - k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i := k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
+  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l=n-k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i = k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
   \[
     \bigl\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\bigr\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}.
   \]
-  \item For any $K \ge 1$ pairwise non-proportional admissible linear forms $F_j(X) = a_j X + b_j$ on $\M_N$ with $\degp a_j \le \varepsilon_1 N$, unit vectors $u_j(X) := \psi_j(X)\lambda_{\mathrm{L}}(F_j(X))$, and any $v : \M_N \to \C$ under the normalized inner product $\langle f, g\rangle := 3^{-N}\sum_{X \in \M_N}\overline{f(X)}g(X)$,
+  \item For $K\ge1$ pairwise non-proportional forms as in Section~1.2 with $\degp a_j\le\varepsilon_1 N$, their associated vectors $u_j$ and any $v:\M_N\to\C$ satisfy
   \[
     \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + C_1 \cdot 3^{-\delta_1 N}\right)\lVert v\rVert_2^2.
   \]
@@ -275,7 +295,29 @@ Finally, in Section~\ref{sec:liouville} we extend exponential cancellation from 
 
 \subsection{Lean formalisation}
 
-We have formalised all algebraic, Frobenius--Wronskian, local torus orbit, variance polyhedral, Selberg quadratic, Euclidean shift, M\"obius GCD-stripping, Liouville square-sieve, series-antidifference, and Schur/Gram--Bessel results of Sections~\ref{sec:wronskian}--\ref{sec:liouville}, as well as the complete deduction of Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} and Corollary~\ref{cor:pointwise}, in Lean~\texttt{v4.36.0} with \texttt{mathlib} revision \texttt{fc4f59e577feb1\allowbreak a4956671bc04ac\allowbreak 18aaaf8cd842}. The project compiles without warnings and none of the proofs uses \texttt{sorryAx}. The formal deductions of Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} take the nondegenerate Laurent torus estimate of Lin and Wan~\cite[Theorem~2.3]{LinWan2024} and the composite Pellet--Burgess character-moment bounds as explicit typed hypotheses in \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} (bridged without loss from the eight-lemma community bundle \texttt{FqChar3ExpChowla.\allowbreak Community.\allowbreak CommunityHarvestBundle}), declaring no custom \texttt{axiom}; inspection via \texttt{\#print\allowbreak\ axioms} verifies that every theorem relies solely on \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. The Lean codebase and exact rational verification script are archived in \texttt{OurGoldbachProofs/\allowbreak fq-char3-exp-\allowbreak two-point-\allowbreak chowla}.
+The Lean \texttt{v4.36.0} project (mathlib revision \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) proves the Frobenius--Wronskian identities, $\mathrm{SL}_3$ completion, the integer short-box inequality, and the static Wronskian counterexample (equal Wronskians and different derivative divisibility). It proves the local $u^{-9}$ orbit identity, Newton polygon calculation and $b_0=0$ torus bound, the two-group variance inequalities and Branch IV witness $(200,18,14,17)$, four-fold Selberg telescoping and the quadratic value $G^{-1}$ at the harmonic minimiser (the optimality comparison is on paper). It also proves the polynomial Euclidean shift, the natural-number versions of M\"obius gcd stripping and the Liouville square sieve, the $9/2$ series antidifference and tail bound, and the complex Schur $2\to2$ and Gram--Bessel inequalities.
+
+The analytic reductions are proved on paper in Sections~\ref{sec:wronskian}--\ref{sec:liouville}.
+
+In \texttt{Interfaces.lean}, the structure \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} takes seven explicit hypotheses.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Mathematical input\\
+\midrule
+\texttt{fixedProgressionBound} & Theorem~\ref{thm:macro}(b)\\
+\texttt{nondegenerateLinWanTorus} & Lemma~\ref{lem:torus}, nondegenerate case~\cite{AdolphsonSperber1989,DenefLoeser1991}\\
+\texttt{macroscopic18deBound} & Theorem~\ref{thm:macro}(a) with $w=1$\\
+\texttt{fourTermSelbergBound} & Theorem~\ref{thm:singlerow}(b), with an extra $0<\delta<1/2$\\
+\texttt{smallSlopeMoebiusBound} & Theorem~\ref{thm:liouville}(a)\\
+\texttt{smallSlopeLiouvilleBound} & Theorem~\ref{thm:liouville}(b), Liouville and mixed pairs\\
+\texttt{retainedMatrixNormBound} & Theorem~\ref{thm:liouville}(c), entries and norm\\
+\bottomrule
+\end{tabular}
+\end{center}
+The type name \texttt{NondegenerateLinWanTorusInput} is retained for compatibility. The underlying estimate is due to Adolphson--Sperber and Denef--Loeser. In \texttt{MainAssembly.lean}, \texttt{pointwise\_\allowbreak coprime\_\allowbreak two\_\allowbreak point\_\allowbreak moebius\_\allowbreak exp\_\allowbreak bound} proves the implication from the macroscopic input at $\eta=1/2$ to $d=e=0$ with $J_h$ retained. The general joint weight, removal of $J_h$ and the analytic estimate in Theorem~\ref{thm:singlerow}(a) are paper arguments. The unconditional equivalence \texttt{community\_\allowbreak harvest\_\allowbreak iff\_\allowbreak analytic\_\allowbreak core} in \texttt{Community/GlueAssembly.lean} relates the eight-task bundle to these seven hypotheses. The three assembly theorems take the bundle of inputs explicitly. An axiom listing does not discharge those hypotheses.
+
 
 \section{Frobenius packing and the polynomial Wronskian basis}\label{sec:wronskian}
 
@@ -289,6 +331,8 @@ and for any $A, B \in R$ define their polynomial Wronskian by $W(A, B) := A\,D_1
 
 Because $D_1(u^3) = 0$ and $D_2(u^3) = 0$ for every $u \in R$, differentiating $\Pac(b_0, b_1, b_2)$ acts purely on the powers $1, T, T^2$. This collapses both the second-derivative kernel equation and the Wronskian of two packed vectors into bilinear forms in $(b_0, b_1, b_2)$.
 
+For a derivation $D$ on a commutative ring put $W_D(A,B):=A\,D(B)-D(A)\,B$.
+
 \begin{lemma}\label{lem:wronskian-pack}
 \begin{enumerate}[label=(\alph*),nosep]
   \item For all $a_0, a_1, a_2, b_0, b_1, b_2 \in R$, one has
@@ -300,7 +344,7 @@ Because $D_1(u^3) = 0$ and $D_2(u^3) = 0$ for every $u \in R$, differentiating $
     W\bigl(\Pac(a_0, a_1, a_2),\, \Pac(b_0, b_1, b_2)\bigr)
       = \Pac(a_0 b_1 - a_1 b_0,\; a_2 b_0 - a_0 b_2,\; a_1 b_2 - a_2 b_1).
   \]
-  \item In any commutative ring $\mathcal{R}$ satisfying $3 = 0$ equipped with an additive derivation $D : \mathcal{R} \to \mathcal{R}$ and Wronskian $W_D(A, B) := A\,D(B) - D(A)\,B$, every $w \in \mathcal{R}$ satisfies $D(w^3) = 0$; moreover, whenever $L_1 F_2 - L_2 F_1 = h$ in $\mathcal{R}$, every $\pi, w \in \mathcal{R}$ satisfies
+  \item In any commutative ring $\mathcal{R}$ satisfying $3 = 0$ equipped with an additive derivation $D : \mathcal{R} \to \mathcal{R}$, every $w \in \mathcal{R}$ satisfies $D(w^3) = 0$; moreover, whenever $L_1 F_2 - L_2 F_1 = h$ in $\mathcal{R}$, every $\pi, w \in \mathcal{R}$ satisfies
   \begin{gather*}
     W_D\bigl(\pi L_1,\, F_1 + \pi L_1 w^3\bigr) = W_D(\pi L_1, F_1), \\
     L_1^2 W_D(\pi L_2, F_2) - L_2^2 W_D(\pi L_1, F_1) = W_D(\pi L_1 L_2, h).
@@ -327,50 +371,144 @@ For (c), let $g := \gcd(z_1, z_2)$ in $\mathcal{E}$. Choose B\'ezout coefficient
 
 Before passing to Fourier analysis, we verify why the moving basis $(L, K) := (\Pac(b^{(1)}), \Pac(b^{(2)}))$ of Lemma~\ref{lem:wronskian-pack}(c) cannot be replaced by a static Wronskian against $T$, and why a single cubic differencing axis fails for three-point fixed shifts.
 
+Here $F:=\Pac(a,b,c)$ and the example uses $A:=T^2+T+1$, $g_0:=A^3+T^2$ and $g_1:=A^3+T+T^2$.
+
 \begin{proposition}\label{prop:obstruction}
 \begin{enumerate}[label=(\alph*),nosep]
-  \item For every $a, b, c \in R$, the packed polynomial $F := \Pac(a, b, c) = a^3 + T b^3 + T^2 c^3$ satisfies $D_1(F) = b^3 - T c^3$, $F - T D_1(F) = a^3 - T^2 c^3$, and $W(T, F) = -(a^3 - T^2 c^3)$, independent of $b$.
-  \item Setting $A := T^2 + T + 1$, $g_0 := A^3 + T^2$, and $g_1 := A^3 + T + T^2$ in $\M_6$, one has $W(T, g_0) = W(T, g_1)$, $T \mid D_1(g_0)$, $T \nmid D_1(g_1)$, $\mu(g_0) = -1$, and $\mu(g_1) = +1$.
+  \item For every $a, b, c \in R$, the packed polynomial $F$ satisfies $D_1(F) = b^3 - T c^3$, $F - T D_1(F) = a^3 - T^2 c^3$, and $W(T, F) = -(a^3 - T^2 c^3)$, independent of $b$.
+  \item For the specified pair one has $W(T, g_0) = W(T, g_1)$, $T \mid D_1(g_0)$, $T \nmid D_1(g_1)$, $\mu(g_0) = -1$, and $\mu(g_1) = +1$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Part (a) follows immediately from $D_1(a^3) = D_1(b^3) = D_1(c^3) = 0$, $D_1(T) = 1$, and $D_1(T^2) = 2 T = -T$ in $\F_3[T]$, whence $W(T, F) = T D_1(F) - F = -(a^3 - T^2 c^3)$. For (b), $g_0 = \Pac(A, 0, 1)$ and $g_1 = \Pac(A, 1, 1)$ share $a = A$ and $c = 1$, so $W(T, g_0) = W(T, g_1)$ by (a). Moreover $D_1(g_0) = -T$ is divisible by $T$, whereas $D_1(g_1) = 1 - T$ is not divisible by $T$. Factoring over $\F_3[T]$ gives $g_0 = T^6 + 2 T^2 + 1$ (irreducible of degree $6$, so $\mu(g_0) = -1$) and $g_1 = (T^2 + 1)(T^4 + 2 T^2 + T + 1)$ (product of two distinct irreducibles of degrees $2$ and $4$, so $\mu(g_1) = +1$).
+Part (a) follows immediately from $D_1(a^3) = D_1(b^3) = D_1(c^3) = 0$, $D_1(T) = 1$, and $D_1(T^2) = 2 T = -T$ in $\F_3[T]$, whence $W(T, F) = T D_1(F) - F = -(a^3 - T^2 c^3)$. For (b), $g_0 = \Pac(A, 0, 1)$ and $g_1 = \Pac(A, 1, 1)$ share $a = A$ and $c = 1$, so $W(T, g_0) = W(T, g_1)$ by (a). Moreover $D_1(g_0) = -T$ is divisible by $T$, whereas $D_1(g_1) = 1 - T$ is not divisible by $T$. In fact $g_0=T^6+T^3+T^2+1$, $g_1=g_0+T$. The resultants with their derivatives are $g_0(0)=1$ and $g_1(1)=2$ respectively. The discriminant factor $(-1)^{15}$ and Pellet's formula (proved in Section~\ref{sec:burgess}) give the stated signs.
 \end{proof}
 
 \begin{example}\label{ex:3pt-deficit}
 Consider three fixed shifts $h_0 := 0, h_1 := 1, h_2 := 2$ at degree $n = 7$ along a single irreducible axis $\pi := T^2 + 1$ ($\degp \pi = 2$), which affords $m_0 := \lceil(7 - 2)/3\rceil = 2$ cubic shift parameters $w \in \V_{m_0}$ in $f \mapsto f + \pi w^3$. Evaluating on $f := T^7 + T^4 + 2 T^3 + 2 T \in \M_7$ yields three squarefree shifts $f + h_i$ coprime to $\pi$, whose Wronskians $C_i := W(\pi, f + h_i)$ have monic irreducible degree profiles $(2, 3, 3)$, $(1, 7)$, and $(1, 7)$, with $\prod_{i=0}^2 C_i$ squarefree. The rough prime factors of degree greater than $2$ contribute total modulus degree $R := 3 + 3 + 7 + 7 = 20$, exceeding the four-moment Burgess capacity $4 m_0 = 8$ by $12$ degrees (asymptotically a $+1.0 n$ deficit: $3 n$ of Wronskian modulus against $4(n/3) + 2(n/3) = 2 n$ of single-axis analytic capacity).
 \end{example}
 
-\subsection{Four-dimensional value-derivative jets and short-box dual dimension}
+\subsection{Prime witnesses and their Fourier expansion}\label{sec:dual}
 
-In the bilinear dual sum of Section~\ref{sec:torus}, the two packed basis polynomials $L := \Pac(b^{(1)})$ and $K := \Pac(b^{(2)})$ vary over boxes of heights $b - u - 1$ and $b - w - 1$, meaning $b^{(1)} \in \V_{b - u}^3$ and $b^{(2)} \in \V_{b - w}^3$. Modulo a squarefree polynomial $Q$ of degree $g_0$, each triple $b^{(j)} \pmod{Q}$ initially appears to occupy $3 g_0$ dimensions ($6 g_0$ in total). However, the local Wronskian $Z = L K' - L' K \pmod{Q}$ and residue phase $[U / Z^2]_{Q^2}$ depend on $(L, K)$ modulo $Q$ exclusively through the four-dimensional value-derivative jet
+Write $\V_j:=\{0\}$ for $j<0$ and $\mathbf e(x):=\exp(2\pi i x/3)$ on $\F_3$.
+We use $[T^{-1}]$ at infinity. For a monic modulus $B$ and a rational function $D$ regular at every prime of $B$, put
 \[
-  \mathcal{J}_Q(L, K) := \bigl(L \bmod Q,\; D_1(L) \bmod Q,\; K \bmod Q,\; D_1(K) \bmod Q\bigr) \in (R / (Q))^4.
+ [D]_B:=[T^{-1}]\frac{D\bmod B}{B},\qquad [D]_1:=0 .
 \]
-Crucially, because $L = (b^{(1)}_0)^3 + T(b^{(1)}_1)^3 + T^2(b^{(1)}_2)^3$ has degree $< 3(b - u)$, Poisson completion of $\mathcal{J}_Q(L, K)$ over short boxes saves a factor of $2/3$ in the dual frequency support compared with completing six raw coordinates.
+Thus $[U/Z^2]_{Q^2}$ means the coefficient of degree $2\degp Q-1$ in the remainder of $U(Z^2)^{-1}$ modulo $Q^2$, provided $(Z,Q)=1$. In a product modulus we shall use this notation with the \emph{complementary} factor of $Z$ as modulus. Partial fractions identify the bracket with the sum of the traces of the simple-pole coefficients of $D/B$ at the primes of $B$. In particular the pairing $[DE]_B$ on $R/(B)$ is perfect, since a nonzero remainder can be shifted to degree $\degp B-1$.
 
-\begin{lemma}\label{lem:short-box-dual}
-For all natural numbers $b, u, w \in \mathbb{N}$ (with truncated subtraction on $\mathbb{N}$), the short-box four-dimensional jet dual support satisfies
+Let $X=T^A+X_0$, with $X_0$ uniform in $\V_A$, $A\asymp n$. We use one or two primitive rows $F_i:=L_iX+a_i$ of monic output degree $A+l_i$, where $l_i:=\degp L_i$ and $(L_i,a_i)=1$. In the two-row case require $h_*:=L_1a_2-L_2a_1\ne0$. All degrees are $O(n)$. Given a fixed margin $\eta$, take
 \[
-  \bigl(2 b - (3 u + 3)\bigr) + \bigl(2 b - (3 w + 3)\bigr) \le 3\bigl(b - (u + 1)\bigr) + 3\bigl(b - (w + 1)\bigr).
+ r:=\lfloor\eta n/10^7\rfloor,\quad m_0:=\lceil(A-r)/3\rceil,\quad
+ s:=A-m_0,\quad k_0:=\lfloor r/1000\rfloor,\quad A':=A-9k_0-3 .
 \]
-More precisely, for a modulus $Q$ of degree $g_0$ and packed polynomials $L \in \Pac(\V_{b - u}^3)$, $K \in \Pac(\V_{b - w}^3)$, the dual annihilator of $\Pac(\V_{b - u}^3) \times \Pac(\V_{b - w}^3)$ in the $4 g_0$-dimensional jet space $(R/(Q))^4$ has $\F_3$-dimension at most $\max(0, 2 g_0 - 3(b - u)) + \max(0, 2 g_0 - 3(b - w))$ on each single modulus $Q$ (and $\max(0, 4 g_0 - 3(b - u)) + \max(0, 4 g_0 - 3(b - w))$ across a paired modulus of degree $2 g_0$).
+We work for sufficiently large $n$. An axis is a monic prime $\pi$ of degree $r$. Omit axes dividing a slope or $h_*$, giving them weight zero in the average over all axes. For the other axes put
+\[
+ C_i:=W(\pi L_i,F_i),\qquad
+ \degp C_i\le A+2l_i+r-1,\qquad
+ L_1^2 C_2-L_2^2 C_1=W(\pi L_1L_2,h_*)=:\mathcal H .
+\]
+The last identity applies to two rows. The simple pole of $h_*/(\pi L_1L_2)$ at $\pi$ gives $\mathcal H\ne0$. The linear part of $C_i$ is $L_i^2W(\pi,X_0)$. Its kernel is $\pi\V_{m_0}^3:=\{\pi w^3:w\in\V_{m_0}\}$, since a rational function of zero derivative is a cube (expand in the basis $1,T,T^2$ over $\F_3(T^3)$), and $X_0/\pi$ cannot have a pole of order three. Thus each zero conductor occupies at most one of $3^s$ cosets.
+
+\begin{definition}\label{def:witness}
+Choose disjoint lists of distinct integer degrees in $(r/10,r/4)$ with sums $a,v$, respectively. Write $t:=a+v$, $\Delta:=t-s$. For each degree choose one monic prime avoiding $\pi$, the slopes and, for two rows, $\mathcal H$. Denote the products in the two lists by $Z,Y$ and the set of tuples by $\mathcal T_\pi$. For one row take $Y:=1$ and omit every second-row test. Put
+\[
+ Q:=ZY,\qquad p_0:=3^{-t}\#\mathcal T_\pi,\qquad
+ \omega_\pi(X):=\frac{1}{p_0}\sum_{\mathcal T_\pi}
+        1_{Z\mid C_1}1_{Y\mid C_2}
+        \prod_i 1_{C_i\ne0}1_{\pi\nmid F_i}.
+\]
+Write $\omega:=\mathbb E_\pi\omega_\pi$ and $\omega_\pi^*$ for the count before the last product of truncations.
+\end{definition}
+
+Each positive initial sum used below is at least $5r$ and $O_\eta(r)$. For sum $D$ use $\lceil6D/r\rceil$ slots. Their mean is strictly inside the interval with room $\gg r$. Choose all but the last two as distinct integers within bounded distance of the mean, then vary the last two with prescribed sum to avoid repetitions, including earlier lists. The number of slots is bounded in terms of $\eta$. The identity $\sum_{d\mid j}d\,\#\{\degp P=d\}=3^j$ follows by factoring $T^{3^j}-T$. Hence $p_0^{-1}\ll_\eta n^{O_\eta(1)}$, and excluded axes have proportion $3^{-r+o(n)}$. Each nonzero $C_i$ offers boundedly many choices per slot, so $\omega_\pi$ is polynomially bounded. We repeatedly use $\tau(B)=3^{o(n)}$ uniformly in nonzero $B$ of degree $O(n)$. Indeed primes up to a fixed degree $D$ contribute a polynomial in $n$, the rest at most $2^{O(n/D)}$, and $D$ can be arbitrarily large.
+
+For a linear functional $\xi$ on $\V_A$ write $\xi_j:=\xi(T^j)$ and $\widehat f(\xi):=\mathbb E_{X_0} f(T^A+X_0)\mathbf e(-\xi(X_0))$. Then
+\[
+ \|\omega-1\|_2^2=\sum_{\xi}\left|\mathbb E_\pi\widehat\omega_\pi(\xi)-1_{\xi=0}\right|^2 .
+\]
+Invariance along the entire kernel forces $\xi(\pi\V_{m_0}^3)=0$ for any nonzero coefficient.
+
+Write $H_\xi:=(\xi_{3i+j})_{0\le i<m_0,\,0\le j<r}$.
+
+\begin{lemma}\label{lem:hankel}
+If $H_\xi$ has rank $d$, at most $3^{r-d}$ axes satisfy this annihilation condition. The sum in Parseval's identity over ranks greater than $k_0$ is at most $3^{-k_0+o(n)}$. There are at most $3^{12k_0+4}$ frequencies of rank at most $k_0$. Each admits a monic $p$ of degree at most $3k_0$ with $\xi(p^3\V_{A'})=0$.
 \end{lemma}
 
 \begin{proof}
-Since $2 b - 3 u - 3 \le 3 b - 3 u - 3 = 3(b - (u + 1))$ and $2 b - 3 w - 3 \le 3(b - (w + 1))$ in $\mathbb{N}$, adding the two inequalities gives the stated natural-number bound. For the dual dimension count, the map $\Phi_Q : R^3 \to (R/(Q))^2$ defined by $\Phi_Q(a_0, a_1, a_2) := (\Pac(a_0, a_1, a_2) \bmod Q,\; D_1(\Pac(a_0, a_1, a_2)) \bmod Q) = (a_0^3 + T a_1^3 + T^2 a_2^3 \bmod Q,\; a_1^3 - T a_2^3 \bmod Q)$ is twisted-linear over the Frobenius automorphism on $\F_3$. A dual functional $(\xi_0, \xi_1) \in (R/(Q))^2$ vanishes on $\Phi_Q(\V_m^3)$ if and only if the unique polynomial $\Xi \in \V_{2 g_0}$ representing $\xi_0(F) + \xi_1(D_1(F)) = [T^{-1}](\Xi F / Q^2)$ annihilates all $a_0^3 + T a_1^3 + T^2 a_2^3$ of degree $< 3 m$, which imposes $\min(2 g_0, 3 m)$ linearly independent coefficient conditions on the $2 g_0$ coefficients of $\Xi$, leaving $\max(0, 2 g_0 - 3 m)$ free $\F_3$-parameters on each factor $m \in \{b - u, b - w\}$.
+The $r$ free coefficients of a monic axis solve a system with matrix $H_\xi$ and right side $(-\xi_{3i+r})_i$. The fraction of eligible axes is $O(r)3^{-d}$. Cauchy--Schwarz on this support bounds each squared mean by this fraction times $\mathbb E_\pi|\widehat\omega_\pi(\xi)|^2$. Sum and use Parseval and the truncation bound.
+
+Take a string $(z_0,\ldots,z_D)$ and let $h_j$ be the rank of $(z_{i+l})_{0\le i\le D-j,\,0\le l\le j}$. Transposition gives $h_j=h_{D-j}$. If the kernel in degree $j$ has dimension $d'>0$, regard its vectors as polynomials of degree at most $j$. Both the kernel and its multiple by $T$ lie in the next kernel, and their span has dimension at least $d'+1$ by the largest degree. Hence $h_{j+1}\le h_j$ from the first deficient index onwards. By symmetry the ranks cannot decrease strictly before the middle. In particular if both sides of a Hankel rectangle have length $>k_0$ and rank $\le k_0$, then $h_{k_0}\le k_0$. This argument permits initial and terminal zero strings.
+
+Separate the columns of $H_\xi$ by residue $e=0,1,2$ modulo three. Each rectangle reads the consecutive string $\xi_{e+3i}$ up to index $3(m_0-1)+r-1$ in the original sequence, with both sides longer than $k_0$. The preceding argument gives a nonzero monic recurrence polynomial $p_e^{\rm rec}$ of degree at most $k_0$ on every window of length $k_0+1$ in that string. Put $p:=p_0^{\rm rec}p_1^{\rm rec}p_2^{\rm rec}$, where the superscript distinguishes these three recurrence polynomials from the density. Multiplication by the other two recurrences uses at most $2k_0$ further shifts. Thus $\xi(T^j p^3)=0$ for $j+9k_0\le3(m_0-1)+r-1$, which includes $0\le j<A'$. For fixed $p$, multiplication by $p^3$ on $\V_{A'}$ is injective, leaving $A-A'=9k_0+3$ free coordinates. There are fewer than $3^{3k_0+1}$ choices for $p$.
+\end{proof}
+
+\subsubsection*{The numerator and its phase}
+For a good axis expand the untruncated count by orthogonality at the primes of $Q$. For $P\mid Q$ let $\alpha$ be a root and take the trace from its residue field. At a prime assigned to row $i$ the test, after division by $\pi L_i^2$, is
+\[
+  (X+a_i/L_i)'-(\pi'/\pi)(X+a_i/L_i)=0\bmod P .
+\]
+A multiplier $d_P$ for this equation has principal part
+\[
+ d_P/(T-\alpha)^2-d_P(\pi'/\pi)(\alpha)/(T-\alpha)
+\]
+at $\alpha$ and the conjugate parts at its conjugates. Summing principal parts gives a unique proper fraction $\theta:=H/Q^2$, $\degp H<2t$. The respective coefficients of orders two and one are $H/(Q')^2$ and $H'/(Q')^2-HQ''/(Q')^3$ at $\alpha$. Thus we sum exactly over
+\[
+ Q'H'+((\pi'/\pi)Q'-Q'')H=0\bmod Q,\qquad
+ [T^{-1}]\theta X_0=\xi(X_0)\quad (X_0\in\V_A).
+\]
+The second condition comes from averaging over $X_0$. If $\Phi$ denotes the sum of traced residues of $\theta(T^A+a_i/L_i)$ at the assigned primes, then
+\[
+ \widehat{\omega_\pi^*}(\xi)
+ =\frac{3^{-t}}{p_0}\sum_{(Z,Y)\in\mathcal T_\pi}\ \sum_{H\ {\rm as\ above}}\mathbf e(\Phi).
+\]
+The term $H=0$ contributes exactly $1_{\xi=0}$.
+
+Fix a low rank frequency and its $p$. All witness primes are coprime to $p$ by degree. Define
+\[
+ U:=p^3 H\bmod Q^2,\quad J_0:=(p^3 H-U)/Q^2,\quad \ell:=2t-A'.
+\]
+For $H\ne0$ we have $U\ne0$, $\degp J_0<3\degp p$, and $U\in\V_\ell$ since the first $A'$ negative coefficients of $p^3\theta$ vanish. There is no term if $\ell\le0$. The local equation gives $Q\mid(\pi UQ)''$. This derivative is a cube, hence divisible by $Q^3$ and zero by degree. Conversely the vanishing implies the local equation once $p^3\mid U+J_0Q^2$. A prime $P\mid Q$ dividing $U$ must divide it twice by the same equation. Thus a pole is either double or absent.
+
+Write $a_1/L_1=q_1+b_1/L_1$ by division, and $T^A+q_1=\gamma T^A+q_*$ with $q_*\in\V_A$ and $\gamma\ne0$. Put $D_*:=a_2/L_2-a_1/L_1$. The phase is
+\begin{equation}\label{eq:phase}
+ \Phi=\xi(q_*)+[T^{-1}]\theta\gamma T^A-[b_1\theta]_{L_1}
+          +[D_*U/(p^3Z^2)]_{Y^2}.
+\end{equation}
+Indeed $\theta b_1/L_1$ has no $T^{-1}$ term at infinity, so its residues at $Q$ sum to minus those at $L_1$. The row difference occurs only at $Y$, where $J_0/p^3$ is regular. Omit this last term for a single row. To read $\theta$ modulo $L_1$, first work modulo $L_1p^3$ and then divide by $p^3$, even at shared primes.
+
+Finally write $\pi UQ=C^3+TE^3$ with $C,E\in\V_j$, $j:=\lceil(3t-A'+r)/3\rceil$. In our applications $3t-A'\ge2r$, so $j\ge r$. Each $E$ fixes $C\bmod\pi$ by Frobenius. Each nonzero product has $3^{o(n)}$ factorizations, and for fixed $U,Q$ the numerator $H$ is unique modulo $Q^2$. Thus the absolute mass per frequency, including normalisation, is at most
+\begin{equation}\label{eq:mass}
+ 3^{2j-r-t+o(n)}=3^{\Delta+6k_0+O(1)+o(n)} .
+\end{equation}
+
+
+\subsubsection*{Completion on the actual box}
+For squarefree $B$ of degree $d$ the map $L\bmod B^2\mapsto(L,L')\bmod B$ is a bijection, since its kernel consists of multiples of $B^2$. With two columns the four entries form the jet. Put $x_+:=\max(x,0)$.
+
+\begin{lemma}\label{lem:short-box-dual}
+On an affine box $L_*+R_0\V_H$, with $(R_0,B)=1$ and $H\ge0$, completion modulo $B^2$ uses exactly the frequencies $\xi/R_0\bmod B^2$ with $\xi\in\V_{(2d-H)_+}$. For packed columns of heights at most $u,w$ the total dual dimension is
+\[
+ (2d-3u-3)_++(2d-3w-3)_+\le3(d-u-1)_++3(d-w-1)_+ .
+\]
+\end{lemma}
+\begin{proof}
+Average a Fourier character of numerator $\lambda$ over the box. Apart from the translation phase the result is one if $[\lambda R_0 X]_{B^2}=0$ for every $X\in\V_H$, and zero otherwise. The listed numerators annihilate by degree and exhaust the annihilator by perfect pairing. Packing all triples gives exactly $\V_{3u+3}$ and $\V_{3w+3}$, proving the assertion. In local coordinates the derivative frequency at $\alpha$ is $\xi(\alpha)/(R_0(\alpha)B'(\alpha)^2)$ by the double-pole formula. The same unit multiplies both numerators when both columns use the same $R_0$.
 \end{proof}
 
 \begin{example}\label{ex:jet-dual}
-Take the two distinct degree-$2$ irreducibles $P_1 := T^2 + 1$ and $P_2 := T^2 + T + 2$ ($Q := P_1 P_2$, $\degp Q = 4$), and let $L, K$ range over $\V_6 = \Pac(\V_2^3)$ ($729$ polynomials each). The simple-root condition $P_1 \mid L$, $P_1 \nmid D_1(L)$ selects $81 - 9 = 72$ polynomials $L \in \V_6$, and similarly $P_2 \mid K$, $P_2 \nmid D_1(K)$ selects $72$ polynomials $K \in \V_6$, so the zero-frequency product prediction is $72^2 / 3^{16} = 5184 / 3^{16}$. Exact evaluation of the coupled four-dimensional jet transform over $(R/(Q^2))^2$ yields $4374 / 3^{16}$ instead (a discrepancy of $-810 / 3^{16} \ne 0$), confirming that nonzero dual frequencies in $(R/(Q))^4$ occur in the short-box regime and must be bounded explicitly via Laurent torus sums.
+Take $P:=T^2+1$, $P':=T^2+T+2$ (here the prime denotes a second polynomial), $B:=PP'$ and $Z:=LK'-L'K$. For $L,K\in\V_6$ count the three values of
+\[
+ [L/Z^2]_P-[L/Z^2]_{P'}\quad\text{on }(Z,B)=1 .
+\]
+For each of the $3^{12}$ pairs reduce the two columns and their derivatives at both primes, discard a zero determinant and subtract the linear coefficients of the two remainders. The counts in order $0,1,2$ are $(137268,137214,137214)$. Thus the sum divided by the full box size is $54/3^{12}=4374/3^{16}$. At each prime, fixing a nonzero value row and a nonzero determinant leaves nine derivative rows. Summing a nontrivial linear character of the first value over the nonzero rows gives $-1$ for each determinant. Each complete local sum is therefore $-9\cdot8=-72$. The zero frequency gives $5184/3^{16}$, leaving $-810/3^{16}$ from the other frequencies. The script \texttt{verify.py} also completes both columns over all $3^4$ pairs of numerators in $\V_2^2$.
 \end{example}
 
 \section{Local torus orbits, Laurent exponential sums, and two-stage witnesses}\label{sec:torus}
 
 \subsection{Local scaling orbits and two-dimensional Laurent sums}
 
-Once Cauchy--Schwarz is applied to the Wronskian $Z$ first and the prime-factor restriction on $Z$ is dropped to expand $(b^{(1)}, b^{(2)})$ to a full product box, rescaling $(b^{(1)}, b^{(2)}) \mapsto l_0(b^{(1)}, b^{(2)}) \pmod{P}$ by a unit $l_0 \in K^\times$ of the residue field $K := R / (P)$ multiplies $Z = \Pac(b^{(1)} \times b^{(2)})$ by $l_0^6$ and $V = c^3 L + d_1^3 K$ by $l_0^3$. Consequently, at an unshared prime $P \mid Y$, $P \nmid Z$, the residue phase of $U / Z^2 \pmod{P^2}$ scales by $l_0^3 / (l_0^6)^2 = l_0^{-9}$. In characteristic other than $3$, a ninth-power map can collapse $K^\times$ onto a subgroup of index $9$; in characteristic $3$, by contrast, $9 = 3^2$ is a pure Frobenius power.
+At a prime $P\mid Y$ the two packed columns will have determinant $Z=LK'-L'K$ and a linear combination $V=c^3L+d_1^3K=\pi YU$. Scaling both underlying triples by a lift of a unit $l_0\bmod P$ scales the columns and their derivatives by $l_0^3$ modulo $P^3$, because the derivative of a cube vanishes. Thus $Z$ scales by $l_0^6$ and $V$ by $l_0^3$. At $P\nmid Z$ division by the simple factor of $Y$ leaves $U/Z^2$ scaled by $l_0^{-9}$ modulo $P^2$. The orbit below explains the cancellation in a complete local average. For a short box we also need its nonzero frequencies.
 
 \begin{lemma}\label{lem:orbit-minus-one}
 Let $K$ be a finite field with $\operatorname{char}(K) = 3$.
@@ -387,56 +525,335 @@ Let $K$ be a finite field with $\operatorname{char}(K) = 3$.
 In characteristic $3$, $(x - y)^3 = x^3 - y^3$, so $x \mapsto x^3$ is injective and hence bijective on the finite set $K$. Setting $t$ to the unique element of $K$ with $t^3 = A B^{-1}$ gives $B(w + t)^3 = B(w^3 + t^3) = A + B w^3$, and uniqueness follows because $B(0 + t)^3 = A$ fixes $t^3 = A B^{-1}$. For (b), $u \mapsto u^{-9} = ((u^3)^3)^{-1}$ is the composition of two bijections and field inversion on $K^\times$. Reindexing $v := z u^{-9}$ over $K^\times$ yields $\sum_{u \in K^\times}\psi(z u^{-9}) = \sum_{v \in K^\times}\psi(v) = \sum_{v \in K}\psi(v) - \psi(0) = 0 - 1 = -1$ by character orthogonality.
 \end{proof}
 
-At nonzero dual jet frequencies $(\alpha_0, \alpha_1, \beta_0, \beta_1) \in K^4 \setminus \{0\}$, eliminating the linear fiber over $\det\begin{psmallmatrix} L & K \\ L' & K'\end{psmallmatrix} = Z \in K^\times$ reduces the four-dimensional local Fourier transform of $\psi(z L / Z^2)$ or $\psi(z L' / Z^2)$ to a two-dimensional Laurent exponential sum on $(K^\times)^2$ with phase $f_{\kappa, a_0, b_0}(s, t) := \kappa / (s^2 t) + a_0 s + b_0 t$ (or its $(s, t)$-transpose $\kappa / (s t^2) + a_0 s + b_0 t$). Its Newton polygon $\Delta(f)$ is the triangle in $\R^2$ with vertices $v_1 := (1, 0)$, $v_2 := (0, 1)$, and $v_3 := (-2, -1)$.
 
-\begin{lemma}[Lin--Wan~\cite{LinWan2024}]\label{lem:lin-wan}
-Let $K$ be a finite field of characteristic $3$ and cardinality $q := \lvert K\rvert$, and let $\psi : K \to \C^\times$ be a nontrivial additive character.
-\begin{enumerate}[label=(\alph*),nosep]
-  \item The vertices $v_1 = (1, 0)$, $v_2 = (0, 1)$, $v_3 = (-2, -1)$ satisfy $\det(v_1, v_2) = 1 \not\equiv 0 \pmod{3}$, $\det(v_2, v_3) = -2 \not\equiv 0 \pmod{3}$, $\det(v_3, v_1) = -1 \not\equiv 0 \pmod{3}$, $2\,\mathrm{Area}(\Delta(f)) = \det(v_2 - v_1, v_3 - v_1) = 4$, and $2 v_1 + v_2 + v_3 = (0, 0)$.
-  \item In the degenerate case $b_0 = 0$ with $\kappa \in K^\times$ and arbitrary $a_0 \in K$,
-  \[
-    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s^2 t} + a_0 s\right)\right\rvert \le q.
-  \]
-  \item In the nondegenerate case $\kappa, a_0, b_0 \in K^\times$,
-  \[
-    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s^2 t} + a_0 s + b_0 t\right)\right\rvert \le 4 q, \qquad
-    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s t^2} + a_0 s + b_0 t\right)\right\rvert \le 4 q.
-  \]
-\end{enumerate}
+For the next lemma let $q:=|K|$ and let $\chi$ be a nontrivial additive character on a finite field $K$ of characteristic three. Put
+\[
+ T(\kappa,a_0,b_0):=\sum_{s,t\in K^\times}
+ \chi\bigl(\kappa/(s^2t)+a_0s+b_0t\bigr).
+\]
+
+\begin{lemma}\label{lem:torus}
+For $\kappa\ne0$ we have $|T(\kappa,a_0,b_0)|\le4q$, also with $s,t$ interchanged in the denominator. For $\kappa=0$ the sum equals $(q1_{a_0=0}-1)(q1_{b_0=0}-1)$.
 \end{lemma}
-
 \begin{proof}
-Part (a) is an exact integer determinant evaluation: $\det\begin{psmallmatrix}-1 & -3 \\ 1 & -1\end{psmallmatrix} = 1 - (-3) = 4$. For (b), fix any $s \in K^\times$; as $t$ ranges over $K^\times$, $u := \kappa / (s^2 t)$ ranges bijectively over $K^\times$, so the inner sum over $t$ equals $\sum_{u \in K^\times}\psi(u) = -1$. Summing over $s \in K^\times$ and applying the triangle inequality gives $\lvert -\sum_{s \in K^\times}\psi(a_0 s)\rvert \le q - 1 < q$. For (c), by (a) the origin $(0, 0)$ lies strictly in the interior of $\Delta(f)$ (with positive barycentric weights $(1/2, 1/4, 1/4)$) and none of the three facet determinants is divisible by $\operatorname{char}(K) = 3$, so $f_{\kappa, a_0, b_0}$ is nondegenerate with respect to every facial restriction in characteristic $3$. By Theorem~2.3 of Lin and Wan~\cite{LinWan2024}, the associated $L$-function on $(K^\times)^2$ is a polynomial of degree $2\,\mathrm{Area}(\Delta(f)) = 4$ whose reciprocal roots have complex modulus $\le q^{1/2} \cdot q^{1/2} = q$, giving the bound $4 q$; interchanging $s$ and $t$ gives the second inequality.
+For $\kappa=0$ use orthogonality. For $\kappa\ne0$ and $b_0=0$ the inner sum over $t$ is $-1$ before the factor $\chi(a_0s)$. If $a_0=0$ and $b_0\ne0$, substitute $s^{-1}$ and sum the quadratic phase. With quadratic character $\rho$ and $G:=\sum_x\rho(x)\chi(x)$ this gives
+\[
+ T=\sum_{t\ne0}\chi(b_0t)(\rho(\kappa/t)G-1)=1+\rho(\kappa b_0)G^2 .
+\]
+Indeed $|G|^2=\sum_{u\ne0}\rho(u)\sum_{y\ne0}\chi((u-1)y)=q$.
+
+For three nonzero coefficients the Newton polytope at infinity is the triangle with vertices $(1,0),(0,1),(-2,-1)$. The barycentric coordinates of zero are $(1/2,1/4,1/4)$, so it is interior. On each vertex the logarithmic gradient is nonzero. On each edge the two exponent vectors have determinant $1,2,1$ in cyclic order. They are independent modulo three, so the logarithmic derivatives of the face polynomial have no common torus zero even over the algebraic closure. This checks every face away from zero. The Euclidean area is $2$ and the normalised volume is $4$.
+
+By the nondegenerate torus theorem of Adolphson and Sperber~\cite{AdolphsonSperber1989} and the weight theorem of Denef and Loeser~\cite{DenefLoeser1991}, the signed $L$-function
+\[
+ L(f,z)^{-1}:=\exp\left(-\sum_{j\ge1}S_j(f)z^j/j\right)
+\]
+is a polynomial of degree $2!\operatorname{Area}=4$ with reciprocal roots of weight at most two (pure of weight two here). Here $S_j$ uses the degree-$j$ extension and the trace lift of $\chi$. An arbitrary nontrivial character is obtained from the standard trace character by a nonzero scalar, which preserves the face test. Comparing linear coefficients gives $S_1$ as the sum of four numbers of modulus at most $q$. The transposed case follows by interchanging variables.
 \end{proof}
 
-\subsection{Two-stage prime witnesses and shared-prime collapse}
+\subsubsection*{Eliminating the linear fibre}
+At a prime use $R_v:=(L,K)$, $S_v:=(L',K')$ for the two rows of local values and $z:=\det(R_v,S_v)$. Here the column polynomial $K$ is distinguished from the residue field by context. Add $A_1\cdot R_v+B_1\cdot S_v$ to the phase and divide the complete sum by $q^4$. We need two transforms, both supported on $z\ne0$.
 
-A single-group prime witness testing $Z \mid W(\pi D, f)$ encounters a variance barrier at $d + e = n / 24$. To reach $18(d + e) < n$, we test two disjoint prime-degree bands simultaneously: Group~1 witnesses $Z \mid W(\pi D, f)$ of total degree $a := s + \Delta_0 - v_0$ and Group~2 witnesses $Y \mid W(\pi \lambda M, \lambda f + h)$ of total degree $v_0$, where $s \approx 2 n / 3$ is the dual completion capacity and $\Delta_0 \approx 2(d + e)$ is the excess degree above $s$. When expanding $\mathbb{E}_{b^{(1)}, b^{(2)}}\lvert F(b^{(1)}, b^{(2)})\rvert^2$, two candidate Group~2 divisors $Y, \widetilde{Y}$ may share a divisor $G := \gcd(Y, \widetilde{Y})$ of degree $g \le v_0$. In characteristic $3$, any shared prime divisor of $G$ forces raw (uncurbed) linear dependence between the coefficient pairs $(c, d_1)$ and $(\tilde{c}, \tilde{d}_1)$.
+For $\chi(C\cdot R_v/z^2)$, fixing $R_v\ne0,z\ne0$ leaves a line parallel to $R_v$ in $S_v$. Its sum forces $B_1\cdot R_v=0$. If $B_1\ne0$, choose a generator $R_0$ of its kernel and $S_0$ with $\det(R_0,S_0)=1$. Then $R_v=sR_0$, $S_v=tS_0+lR_0$, $z=st$, and the unnormalised transform is
+\[
+ q\sum_{s,t\ne0}\chi\bigl((C\cdot R_0)/(st^2)+(A_1\cdot R_0)s+(B_1\cdot S_0)t\bigr).
+\]
+The last coefficient is nonzero, so even if $C\cdot R_0=0$ this is $O(q^2)$. For $B_1=0$ it is exactly
+\[
+ q\sum_{z\ne0}\bigl(q^2 1_{A_1+C/z^2=0}-1\bigr).
+\]
+For $C\ne0$ the normalised bound is $O(q^{-2})$ at total frequency zero and $O(q^{-1})$ when $A_1\ne0$ by the two possible roots. For $C=0$ the only exception to $O(q^{-2})$ is total frequency zero, bounded by one.
+
+The second transform has the extra constraint $C\cdot R_v=0$ with $C=(c^3,d_1^3)\ne0$ and phase $\kappa C\cdot S_v/z^2$. Write $R_0:=(-d_1^3,c^3)$, choose $C\cdot S_0=1$, and put $R_v=sR_0$, $S_v=tS_0+lR_0$. Then $z=-st$, so $s,t\ne0$. The $l$-sum vanishes unless $B_1$ is parallel to $C$. In that case the result before normalisation is
+\[
+ qT(\kappa,A_1\cdot R_0,B_1\cdot S_0).
+\]
+Thus the bound is $4q^{-2}$ for $\kappa\ne0$ and $q^{-1}$ for $\kappa=0$, with the same support condition. A zero $C$ cannot give the required simple zero of $c^3L+d_1^3K$ in this second transform.
+
+\subsection{Reduced bases and the two-group second moment}
+For the two-row witness use the following parameters, leaving room for integral degree cutoffs.
+\begin{equation}\label{eq:window}
+ \Delta_0\ge30r,\quad t_0:=s+\Delta_0,\quad v_0:=\Delta_0+1000r,\quad
+ a:=t_0-v_0\ge6v_0+4l_1+500r .
+\end{equation}
+For the initial witness take $t=t_0$, $v=v_0$. The underlying open window is
+$\Delta_0<v_0<(s-\Delta_0-4l_1)/5$.
+Indeed its upper endpoint is equivalent to $a>4v_0+2\Delta_0+4l_1$, so the shortfall $d_0:=(3v_0-a/2+2l_1)_+$ is less than $v_0-\Delta_0$. For $0\le b\le\Delta_0$ this gives $(3b-2v_0+2d_0)_+\le b$. We use the stronger \eqref{eq:window}, where $d_0=0$.
+
+For each low rank coefficient restore the untruncated sum. The two conductors cannot both vanish. At a zero of one conductor the other gives boundedly many choices, so the cost is at most $3^{\max(a,v_0)-s+o(n)}\le3^{-1000r+o(n)}$. Off those cosets the cost of $\pi\mid F_1F_2$ is $3^{-r+o(n)}$ by uniform reduction. The high ranks always use the truncated weight.
+
+Separate the slots of $Y$ where $\theta$ has no pole. At each such prime remove $P$ from $Q$ and $P^2$ from $H$. This preserves the fraction, frequency and phase. Each removed slot sums freely and cancels its own candidate count in $3^{-t_0}/p_0$. Distinct slot degrees prevent any collision. For total removed degree $i$ use
+\[
+ v:=v_0-i,\qquad t:=t_0-i,\qquad \Delta:=\Delta_0-i.
+\]
+For $\Delta\le-r$ use \eqref{eq:mass}. Otherwise $v=\Delta+1000r>999r$ and every prime in $Y$ has a double pole. The first group keeps all its slots, including any absent poles.
+
+Since $Z$ is squarefree, its packed triple is primitive. Apply Lemma~\ref{lem:wronskian-pack} to $V:=\pi YU$, since $(ZV)''=0$. With reduced heights $u\le w$, put
+\[
+ b:=w-u,\quad B_0:=\lceil(\ell+v+r)/3\rceil,\qquad N:=2B_0-\lfloor a/3\rfloor=v+\Delta+r+6k_0+O(1).
+\]
+The representation is
+\[
+ Z=LK'-L'K,\quad V=c^3L+d_1^3K,\qquad
+ (c,d_1)\in\V_{B_0-u}\times\V_{B_0-w}.
+\]
+The independent leading vectors give height $\max(\degp c+u,\degp d_1+w)$. Impose $\degp V<\ell+v+r$ separately at the top. The dimension is $N+(b-N)_+/2$ when $N\ge0$.
+
+Each $Z$ has at least $3^{b+1}$ reduced representations by adding a multiple of degree at most $b$ of the first vector to the second. The whole column box is $\V_{3u+3}\times\V_{3w+3}$ of size $3^{a+O(1)}$. Thus there are at most $3^{a-b+O(1)}$ such $Z$. For $b>\Delta+50r$ count $Y$ as a divisor of $V\ne0$. The absolute exponent after normalisation is at most
+\[
+ N-v-b+(b-N)_+/2+o(n)\le-48r+o(n).
+\]
+If $b>N$ the left side is at most $-v+o(n)$. In the remaining classes $b<N$. To absorb rounding put $\Delta':=\Delta+50r$ and define
+\[
+ C_\pm:=v+\Delta'\pm b,\qquad L_\pm:=(2v-4g\pm3b)_+ ,
+\]
+where $g$ below is the common degree. The coefficient lengths are bounded by $C_\pm/2$. We count with these upper bounds, retaining the original restrictions.
+
+Fix $J_0,u,w$. For a column pair let $\mathcal F(L,K)$ be the sum over $Y,c,d_1$ of $\mathbf e(\Phi)$ with the following tests, denoted collectively by $\mathcal I$:
+\begin{itemize}[nosep]
+\item $Z$ is monic of degree $a$ and invertible at $\pi L_1pY$. Require $\pi Y\mid V$, $\degp V<\ell+v+r$, and $(U,Y)=1$ for $U:=V/(\pi Y)$.
+\item Require $p^3\mid U+J_0 Q^2$ and check that $H:=(U+J_0Q^2)/p^3$ gives the prescribed frequency. The local differential condition follows from $(ZV)''=0$ on the original bases.
+\end{itemize}
+Only the required inverses are retained after extension. In particular restrictions involving $L_2$ at $Z$ can stay in the first Cauchy factor. The sum is unchanged by a reduced basis change because the represented $V$ are identical. Cauchy over the original $Z$ costs $3^{a-b+O(1)}$. In the nonnegative second factor average over at least $3^{b+1}$ representations before enlarging to the full column box. Thus for this part $S$ of the normalised Fourier coefficient,
+\begin{align}
+ |S|^2&\le3^{-2v-2b+o(n)}\mathbb E_{L,K}|\mathcal F(L,K)|^2,\label{eq:cs}\\
+ \mathbb E|\mathcal F|^2
+ &=\sum_{Y,\widetilde Y}\ \sum_{c,d_1,\tilde c,\tilde d_1}
+ \mathbb E_{L,K}\mathcal I\widetilde{\mathcal I}\,
+           \mathbf e(\Phi-\widetilde\Phi).\label{eq:square}
+\end{align}
+Indeed the prefactor comes from $-2t+(a-b)-b+a$. There is no prime factorisation test on the enlarged $Z$.
+
+Condition on the top $30r$ coefficients of each column and its residue modulo $R_0:=\pi^2L_1^2p^6$. The leading terms of $Z,V$ and their degree tests are then fixed, since the displayed boxes exceed the degree cutoffs by only boundedly many coefficients. In $\theta=J_0/p^3+U/(p^3Q^2)$ the second term starts at most at $T^{-A'-1}$. Long division through $T^{-A-1}$ needs at most $9k_0+O(1)$ more digits. The fixed modulus determines $Z\bmod \pi L_1p^3$ by differentiation and $U\bmod L_1p^3$ after division by $\pi$ and the unit $Y$. Thus it also determines the frequency, all tests away from $Y$, and the first three terms of \eqref{eq:phase}. Products of the indicated prime powers retain multiplicities even when $p$ and $L_1$ overlap. The conditioning is a probability average. The two free columns have the form of Lemma~\ref{lem:short-box-dual}, with lengths at least
+\begin{equation}\label{eq:length}
+ a/2\mp3b/2-30r-2r-2l_1-6\degp p-O(1)
+ \ \ge\ 3v\mp3b/2+100r .
+\end{equation}
+
+At $\alpha$ over $P\mid Y$ the tests require $V=0$, $Z\ne0$, $V'\ne0$ in the residue field. The double coefficient of $U/(p^3Q^2)$ there is
+\[
+ \frac{V'(\alpha)}{\pi(\alpha)p(\alpha)^3 Z(\alpha)^2Y'(\alpha)^3}.
+\]
+The simple coefficient is this times $-\pi'/\pi$ by $(ZV)''=0$, an identity for every column pair by packing. Thus the traced residue with $D_*$ multiplies the double coefficient by
+\[
+ D_*'-(\pi'/\pi)D_*=\mathcal H/(\pi L_1^2L_2^2)\ne0\bmod P .
+\]
+This gives precisely the second transform above with $C=(c^3,d_1^3)$, since $V'=C\cdot S_v$. The condition $C\cdot S_v\ne0$ follows from $C\ne0$, $C\cdot R_v=0$ and $z\ne0$. No second derivative of a free column has been treated as independent.
+
+\subsection{Shared primes and the four contributions}
+In \eqref{eq:square} put
+\[
+ G:=(Y,\widetilde Y),\quad g:=\degp G,\quad R_1:=Y/G,\quad R_2:=\widetilde Y/G,\quad
+ K_0:=c\tilde d_1-\tilde c d_1 .
+\]
+At every common prime both coefficient rows annihilate the same nonzero value row. Their determinant is $K_0^3$, so $G\mid K_0$. Since $Y'=G'R_1$ and $\widetilde Y'=G'R_2$ there, the local phases cancel identically exactly when
+\begin{equation}\label{eq:cancel}
+ R_2 c=R_1\tilde c,\qquad R_2d_1=R_1\tilde d_1\bmod P .
+\end{equation}
+Indeed equality of the scaled rows is equivalent to these two equations by injectivity of cubing. A nonzero difference is a nonzero multiple of the same row, so varying $t$ in the fibre gives a nonconstant character. Denote the product of cancelling primes by $H_0$ and its degree by $h_0$.
+
+The joint modulus is $B^2$ with $B:=\lcm(Y,\widetilde Y)$ of degree $2v-g$. Each prime occurs to order two in this modulus, also at shared primes. At the $2(v-g)$ degrees belonging to just one row and the $g-h_0$ noncancelling common degrees the local bound is $4q^{-2}$. On the $h_0$ cancelling degrees a value condition still costs $q^{-1}$. Each complete normalised coefficient is consequently bounded by
+\begin{equation}\label{eq:localcost}
+ 3^{-4v+2g+h_0+o(n)} .
+\end{equation}
+By \eqref{eq:length} the two numerator lengths are at most $L_+/2,L_-/2$. Write the numerators as $\xi,\zeta$ locally in this calculation. The common unit in Lemma~\ref{lem:short-box-dual} and the fibre constraint require
+\begin{equation}\label{eq:support}
+ Y\mid F,\quad \widetilde Y\mid\widetilde F,\qquad
+ F:=d_1^3\xi-c^3\zeta,\quad \widetilde F:=\tilde d_1^3\xi-\tilde c^3\zeta.
+\end{equation}
+These congruences couple the two summands even when $G=1$. We count their simultaneous solutions.
 
 \begin{lemma}\label{lem:two-group-variance}
+Under \eqref{eq:window} the following hold.
 \begin{enumerate}[label=(\alph*),nosep]
-  \item Over any field $K$ of characteristic $3$, if $c, d_1, \tilde{c}, \tilde{d}_1, R_1, R_2 \in K$ satisfy $c^3 R_1 + d_1^3 R_2 = 0$ and $\tilde{c}^3 R_1 + \tilde{d}_1^3 R_2 = 0$ with $(R_1, R_2) \ne (0, 0)$, then $c \tilde{d}_1 - \tilde{c} d_1 = 0$. Moreover, if $R_1 \ne 0$ and $R_2 \ne 0$, then $(R_2^3 c^3 = R_1^3 \tilde{c}^3 \;\text{and}\; R_2^3 d_1^3 = R_1^3 \tilde{d}_1^3)$ holds if and only if $(R_2 c = R_1 \tilde{c} \;\text{and}\; R_2 d_1 = R_1 \tilde{d}_1)$.
-  \item For all integers $v, \Delta, b, g, h_0 \in \Z$ satisfying $0 \le b \le \Delta \le v$ and $0 \le h_0 \le g \le v$, set $C_\pm := v + \Delta \pm b$ and $L_\pm := \max(0, 2 v - 4 g \pm 3 b)$. Then
-  \begin{align*}
-    4\Delta - 4 b - 4 v + 4 h_0 - \min(2 h_0, C_+) - \min(2 h_0, C_-) &\le 2(\Delta - v), \\
-    4\Delta - 4 b - 2(v + \Delta - b) + \max(0, 3 b - 2 v) &\le 2(\Delta - v),
-  \end{align*}
-  and whenever $L_+ > 0$, both $4\Delta - 4 b - 8 v + 4 g + 2 h_0 + L_+ + L_- \le 2(\Delta - v)$ and $4\Delta - 4 b - 6 v + 2 g + 2 h_0 + L_+ \le 2(\Delta - v)$. Furthermore, for every integer $0 \le d_0 \le v - \Delta$, one has $\max(0, 3 b - 2 v + 2 d_0) \le b$.
-  \item For rational parameters $\Delta_0 > 0$ and $v_0, s, l_1 \in \Q$ satisfying $\Delta_0 < v_0 < (s - \Delta_0 - 4 l_1) / 5$, define $a := s + \Delta_0 - v_0$ and $d_0 := \max(0, 3 v_0 - a / 2 + 2 l_1)$. Then $a > 4 v_0 + 2 \Delta_0 + 4 l_1$ and $0 \le d_0 < v_0 - \Delta_0$.
+\item Shared primes force $G\mid K_0$, with cancellation given by \eqref{eq:cancel}.
+\item The four contributions to \eqref{eq:cs} have bounds $3^{E_j/2+o(n)}$ with $E_j\le2(\Delta'-v)$ for $j=0,\parallel,1,2$.
+\item For some $c>0$ one has $\|\omega-1\|_2^2\ll3^{-cn}$ uniformly in the rows.
 \end{enumerate}
 \end{lemma}
-
 \begin{proof}
-For (a), eliminating $(R_1, R_2) \ne (0, 0)$ between the two linear equations in $K$ gives $(c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3) R_j = 0$ for $j \in \{1, 2\}$, so $c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3 = 0$. Since $\operatorname{char}(K) = 3$, $(c \tilde{d}_1 - \tilde{c} d_1)^3 = c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3 = 0$, whence $c \tilde{d}_1 - \tilde{c} d_1 = 0$. Similarly, $(R_2 c - R_1 \tilde{c})^3 = R_2^3 c^3 - R_1^3 \tilde{c}^3$ in characteristic $3$.
+Part (a) was proved above. For (b) write $\Delta$ temporarily for the enlarged $\Delta'$, so $0\le b\le\Delta\le v$. The outer factor in \eqref{eq:cs} and both coefficient pairs give exponent $-2v-2b+2(v+\Delta)=2\Delta-2b$ before counting moduli, frequencies and local factors. We double all exponents in the formulas below.
 
-For (b), consider the first expression $E_0$. Since $C_- \le C_+$, splitting into the three cases $2 h_0 \le C_-$ (giving $E_0 = 4\Delta - 4 b - 4 v \le 2(\Delta - v)$ because $\Delta \le v$ and $b \ge 0$), $C_- < 2 h_0 \le C_+$ (giving $E_0 = 3\Delta - 3 b - 5 v + 2 h_0 \le 3\Delta - 3 b - 3 v \le 2(\Delta - v)$ since $h_0 \le v$ and $\Delta \le v$), and $2 h_0 > C_+$ (giving $E_0 = 2\Delta - 4 b - 6 v + 4 h_0 \le 2\Delta - 2 v$ since $h_0 \le v$) establishes $E_0 \le 2(\Delta - v)$. For the parallel-locus bound $E_\parallel := 2\Delta - 2 b - 2 v + \max(0, 3 b - 2 v)$, if $3 b \le 2 v$ then $E_\parallel = 2(\Delta - v) - 2 b \le 2(\Delta - v)$, while if $3 b > 2 v$ then $E_\parallel = 2\Delta + b - 4 v \le 3\Delta - 4 v \le 2(\Delta - v)$ since $b \le \Delta \le v$. When $L_+ > 0$, we have $L_+ = 2 v - 4 g + 3 b$, so $E_2 := 4\Delta - 4 b - 6 v + 2 g + 2 h_0 + L_+ = 4\Delta - b - 4 v + 2(h_0 - g) \le 4\Delta - 4 v \le 2(\Delta - v)$ because $h_0 \le g$, $b \ge 0$, and $\Delta \le v$. For $E_1 := 4\Delta - 4 b - 8 v + 4 g + 2 h_0 + L_+ + L_-$, if $L_- = 0$ then $E_1 = E_2 + 2(g - v) \le E_2 \le 2(\Delta - v)$ since $g \le v$, while if $L_- = 2 v - 4 g - 3 b > 0$ then $E_1 = 4\Delta - 4 b - 4 v + 2(h_0 - 2 g) \le 4\Delta - 4 v \le 2(\Delta - v)$ since $h_0 \le g$. Finally, for $0 \le d_0 \le v - \Delta$ and $b \le \Delta$, $3 b - 2 v + 2 d_0 \le b + 2(\Delta - v + d_0) \le b$.
+\emph{Nonparallel rows, zero frequency.}
+For $K_0\ne0$ first choose $R_1,R_2,H_0$ in at most $3^{2(v-g)+h_0}$ ways. Given the first coefficient pair, \eqref{eq:cancel} saves $\min(h_0,C_\pm/2)$ in the respective second boxes. The remaining $G/H_0$ divides the now fixed nonzero $K_0$, costing $3^{o(n)}$. Combining with \eqref{eq:localcost} gives
+\[
+ E_0:=4\Delta-4b-4v+4h_0-\min(2h_0,C_+)-\min(2h_0,C_-).
+\]
+This increases weakly with $h_0$. At $v$ the two minima sum to at least $2(v+\Delta)-b$ since $C_-\le2v$ and $C_+\le2v+b$. Thus $E_0\le2(\Delta-v)$.
 
-For (c), $5 v_0 < s - \Delta_0 - 4 l_1$ gives $s + \Delta_0 - v_0 > 4 v_0 + 2 \Delta_0 + 4 l_1$, i.e., $a > 4 v_0 + 2 \Delta_0 + 4 l_1$. Dividing by $2$ yields $a / 2 > 2 v_0 + \Delta_0 + 2 l_1$, so $3 v_0 - a / 2 + 2 l_1 < v_0 - \Delta_0$; since $v_0 - \Delta_0 > 0$, $d_0 = \max(0, 3 v_0 - a / 2 + 2 l_1)$ satisfies $0 \le d_0 < v_0 - \Delta_0$.
+\emph{Parallel rows.}
+For $K_0=0$ count before completion. There are at most $3^{C_++o(n)}$ pairs of nonzero vectors. For $c\tilde d_1\ne0$ choose these two entries and factor their product, and for zero product the vectors lie on the same coordinate axis. The $3^{2v-g}$ possible moduli are offset by the probability $3^{-2v+g}$ of one value equation per prime in the uniform model. The long column covers $B$ and the short column lacks at most $(3b/2-v)_+$ dimensions by \eqref{eq:length}. Its maximum density relative to uniform costs at most three to this power. Consequently
+\[
+ E_\parallel:=-4v-4b+2C_++(3b-2v)_+
+ =2(\Delta-v)-2b+(3b-2v)_+\le2(\Delta-v).
+\]
+
+\emph{Nonparallel rows, nonzero frequency.}
+Now $L_+>0$, and both polynomials in \eqref{eq:support} cannot vanish since their determinant is nonzero. If exactly one vanishes, a nonzero entry of its row determines one numerator from the other. This costs at most $3^{L_+/2}$ choices. The other polynomial specifies its modulus up to $3^{o(n)}$ divisors. Choose $G$ among their divisors and the remaining cofactor freely, at cost $3^{v-g+o(n)}$. Thus
+\[
+ E_1:=4\Delta-4b-6v+2g+2h_0+L_+
+ =4(\Delta-v)-b+2(h_0-g)\le2(\Delta-v).
+\]
+If neither polynomial vanishes, choose both numerators first. Each modulus is then a divisor of a nonzero polynomial of degree $O(n)$, giving
+\[
+ E_2:=4\Delta-4b-8v+4g+2h_0+L_++L_- .
+\]
+When $L_-=0$ this equals $E_1+2(g-v)$. Otherwise the lengths sum to $4v-8g$ and $E_2=4(\Delta-v)-4b+2h_0-4g\le2(\Delta-v)$. These cases exhaust the square, including the ends of the shorter box.
+
+Restore $\Delta'$. Each squared estimate saves at least $950r$ in the exponent before $o(n)$ losses. The number of degree strata is polynomial, and there are boundedly many slot subsets. After taking square roots, the cost of $J_0$ and low frequencies is at most $3^{9k_0+12k_0+4}$. This also leaves exponential savings in the discarded ranges and in the truncation errors. The zero fraction gives one up to the missing axes. Lemma~\ref{lem:hankel} bounds the remaining squared mass, proving (c).
 \end{proof}
 
-\subsection{Macroscopic and fixed-progression exponential bounds}
+\section{Cubic shifts and the two bilinear bounds}\label{sec:burgess}
+\subsection{From the conductor to a squarefree target modulus}
 
-We now assemble Lemmas~\ref{lem:wronskian-pack}, \ref{lem:short-box-dual}, \ref{lem:orbit-minus-one}, \ref{lem:lin-wan}, and~\ref{lem:two-group-variance} to prove Theorem~\ref{thm:macro} and Corollary~\ref{cor:pointwise}.
+We give the common argument for two rows, including the case where the rows arise by squaring a single-row sum. In the latter case the two witnesses have been inserted separately, before squaring. Work with a good axis, primitive rows as in Section~\ref{sec:dual} and $\pi\nmid F_1F_2$. Write
+\[
+ X=X_*+\pi w^3,\quad w\in\V_{m_0},\qquad
+ F_i=A_i+B_iw^3,\quad B_i:=\pi L_i,\qquad C_i=W(B_i,A_i).
+\]
+The witness is constant on each coset. We require $C_i\ne0$ and a total of $t_{\rm tot}$ degrees of witnessed primes, all avoiding their own slopes. We allow divisors of degrees $j_i$ to be summed on the two rows, with $k:=j_1+j_2$, as well as auxiliary divisors of degrees at most $z_0$. The parameters used below satisfy
+\begin{equation}\label{eq:budget}
+ m_0-k\gg_\eta n,\quad t_{\rm tot}\ge2m_0+9r,\quad
+ 4m_0-4r-2k-\bigl(2A+2l_1+2l_2+2r-2-t_{\rm tot}\bigr)\ge12r .
+\end{equation}
+
+\subsubsection*{Exceptional cosets}
+Among primes of degree at least $r/20$ exclude repeated factors of $C_i$ away from $B_i$, and factors there shared with $C_{3-i}$ or $B_{3-i}$. In the shared cases the candidates divide $\mathcal H B_{3-i}$. At a candidate prime $P\nmid B_i$, write $X=T^A+\sum_{j=0}^2T^j x_j^3$ with independent uniform boxes of lengths at least $\lfloor A/3\rfloor$. The matrix of values and first two derivatives of $1,T,T^2$ has determinant $2$. Hence the coefficient rows of $C_i,C_i'$ in the three cubes have rank two modulo $P$, since the coefficients of $X',X''$ respectively are $\pi L_i^2$. One unit column already bounds the probability of a single hit by $3^{-\min(\degp P,\lfloor A/3\rfloor)}$.
+
+For a repeated factor use each possible unit column $\gamma$ of $C_i$ in turn. Then $P$ divides $\gamma C_i'-\gamma'C_i$, which is independent of the corresponding cube. If this choice can occur, a second column in this expression is a nonzero polynomial by the rank test. The probability that the expression is identically zero is at most $3^{-\lfloor A/3\rfloor}$ by fixing all but that second variable. Otherwise list its boundedly many large factors and test the original unit column last. Thus the total excluded probability is exponentially small. All exclusions depend only on the coset. Factors on a row's own slope are constant there. In particular all witnessed primes now give distinct simple nonconstant factors.
+
+\subsubsection*{Divisors and local multiplicities}
+For either row $F$, the terms with $D\mid F$, $\degp D=j$, $N\mid F/D$, $\degp N\le z_0$ and weight $\mu(F/D)$ admit the expansion
+\begin{equation}\label{eq:strip}
+ \sum_{\substack{H\mid F\\ \operatorname{rad} H\mid F/H}}\mu(F/H)
+ \sum_{\substack{E\mid F/H\\\degp E=j-\degp H}}\mu(E)
+ \sum_{\substack{N\mid F/H\\(N,E)=1\\\degp N\le z_0}} ,
+ \qquad D=HE .
+\end{equation}
+The sums act on the original weight evaluated at $HE,N$. For a prime of multiplicity $\nu$ the outer tests force exponent $\nu-1$ in $H$ on nonzero terms. The remaining choice puts zero or one further copy in $D$. This proves the identity even if $H$ and $E$ overlap. For a bare M\"obius sign take $j=0,N=1$.
+
+Choose a small $\kappa>0$ later. Remove $\degp H_i>\kappa n$ on the original full layers, before pairing if necessary. Such an $F_i$ has $S^2\mid F_i$ with $\degp S>\kappa n/2$ by taking exponents $\lfloor\nu/2\rfloor$. On a uniform monic layer the cost is bounded by $\sum_{j>\kappa n/2}3^{-j}$ times the subexponential multiplicities. We specify the layers in each application. Next put $Z_*:=B_1B_2C_1C_2 h_*$. Delete only divisor terms with $\degp(E_i,Z_*)>\kappa n$. Each squarefree candidate dividing $Z_*$ forces one residue of $w$ by Frobenius or has no solution at a slope prime. Thus the cost is $3^{-\min(\kappa n,m_0)+o(n)}$. This deletion imposes no extra restriction on the remaining $w$.
+
+Fix $H_i,N_i$, put $J_i:=(E_i,Z_*H_1H_2N_1N_2)$ and write $E_i=J_i E_i^\circ$. Fix $J_i$ as well. Its degree is at most $3\kappa n+2z_0$ and there are $3^{o(n)}$ choices. The two squarefree $E_i^\circ$ are coprime, since a common prime would divide $h_*$. Put
+\[
+ L_*:=H_1H_2N_1N_2J_1J_2,\quad d_*:=\degp L_*\le8\kappa n+6z_0\le r/100 .
+\]
+Write $w=w_0+L_*u$ with $u\in\V_m$ and $m:=m_0-d_*$.
+Average over $w_0\bmod L_*$ with probability measure. All fixed divisibility tests hold or fail throughout each class. Indeed changes are multiples of $L_*^3$ before division by $H_i$, hence still multiples of $L_*^2$ afterwards. At primes of $L_*$ discard double zeros of $F_i/H_i$ and remove the fixed product $I_i$ of simple zeros, retaining $\mu(I_i)$. Set
+\begin{align*}
+ \widetilde F_i&:=\widetilde A_i+\widetilde B_i u^3
+ :=(A_i+B_iw_0^3+B_i L_*^3u^3)/(H_i I_i),\\
+ \widetilde C_i&:=W(\widetilde B_i,\widetilde F_i)=L_*^3 C_i/(H_i I_i)^2\ne0 .
+\end{align*}
+The new slope vanishes at the removed primes and the new intercept is a unit there. Elsewhere primitivity follows from $(A_i,B_i)=1$. The displayed conductor identity follows by cancellation of the derivative of the common denominator. No witnessed prime is removed, since $d_*<r/10$.
+
+\subsubsection*{Pellet's formula and degree accounting}
+For a monic polynomial $F$ of degree $j$, $\mu(F)=(-1)^j\chi_3(\operatorname{disc} F)$ with $\chi_3(0)=0$. Indeed on distinct roots Frobenius acts on their Vandermonde product by the sign $(-1)^{j-\#\{\text{prime factors}\}}$, and repeated roots give zero.
+
+For $F=\widetilde F_i$, $B=\widetilde B_i$, $C=\widetilde C_i$ we have $\Res(F,C)=\Res(F,B)\Res(F,F')$. Hence
+\[
+ \mu(F)=(-1)^j\chi_3\left(
+ \frac{(-1)^{\binom j2+j\degp C}\operatorname{lc}(C)^j}{\Res(F,B)}
+ \right)\prod_{P^\nu\parallel C}\chi_P(F)^\nu .
+\]
+Here $\chi_P$ is quadratic on the residue field, extended by zero. The norm to $\F_3$ gives this character, and the denominator is nonzero and independent of $u$ by reduction modulo $B$. At $P\nmid B$ write $t_P^3=\widetilde A_i/\widetilde B_i\bmod P$. The local factor is a constant times $\chi_P(u+t_P)^\nu$, preserving its zero even for even $\nu$. At $P\mid B$ the factor is constant.
+
+Choose an integer $b_1\in[r,2r]$ separated by $\gg_\eta n$ from all occurring prime degrees at least $r/2$. There are only $O_\eta(1)$ such degrees, so a gap exists. Take all nonconstant primes of degree at least $b_1$ as targets. They are simple and distinct, and their total degree satisfies
+\[
+ R'\le\degp(C_1C_2)-t_{\rm tot}\le 2A+2(l_1+l_2)+2r-2-t_{\rm tot} .
+\]
+New factors of $L_*$ are small. If $R'<2m-b_1$, add witnessed primes until first reaching this threshold. There are enough by \eqref{eq:budget}, and the overshoot is less than $r/4$. For the squarefree target product $\mathfrak q$ put $R_q:=\degp\mathfrak q$, $E:=E_1^\circ E_2^\circ$, $k':=\degp E\le k$. Then
+\begin{equation}\label{eq:4m}
+ 2m-b_1\le R_q\le4m-2b_1-2k'-5r,\qquad a_0:=m-b_1-k'\gg_\eta n .
+\end{equation}
+For the original targets this follows from \eqref{eq:budget} and $4d_*\le r/25$, and for the enlarged set from $m_0-k\gg_\eta n$ with $2(m_0-k)>10r$ in all applications. The remaining distinct primes can be grouped into $O_\eta(1)$ products $Q_j$ of degree at most $b_1-H_0$ for some $H_0\gg_\eta n$, by the chosen gap and greedy packing (successive groups together exceed capacity). Combine all factors at each such prime into one bounded function. Both the target roots and these small-modulus functions are independent of the remaining divisor pair.
+
+\subsection{A twisted Burgess estimate with composite modulus}\label{sec:moment}
+
+After the preceding restrictions the expression to bound, up to constant phases, is
+\begin{equation}\label{eq:moment}
+ 3^{-m}\sum_{\mathcal D}\beta_{\mathcal D}
+ \sum_{\substack{u\in\V_m\\u\equiv u_E\bmod E}}
+ \psi_*(u)\prod_j f_j(u\bmod Q_j)\prod_{P\mid\mathfrak q}\chi_P(u+t_P).
+\end{equation}
+Here $\mathcal D=(E_1^\circ,E_2^\circ)$ ranges over any admissible pairs of fixed degrees. Each divisor divides $\widetilde F_i$ on its row and is coprime to the slopes and conductors, so the residue $u_E$ is unique. We have $|\beta_{\mathcal D}|\le3^{o(n)}$ and $|f_j|\le1$. The induced twist is additive up to a constant because cubing is $\F_3$-linear. Write $\psi_*=\mathbf e\circ\phi$ with $\phi$ linear on $\V_m$.
+
+\subsubsection*{Multipliers preserving the twist}
+One must ensure that the multiplier space contains units at all targets. First consider all $v_0\in\V_{a_0}$ coprime to $\mathfrak q$. There are $(1-o(1))3^{a_0}$ of them, since each prime removes a fraction $3^{-\min(\degp P,a_0)}$ and $\degp P>r/10$. Partition these units by the linear functional $v\mapsto\phi(Ev_0v)$ on $\V_{b_1}$. For every functional $\lambda$ put $W:=\ker\lambda$. Use the multiplier subspace
+\[
+ \mathcal K_{E,W}:=\{v_0\in\V_{a_0}:Ev_0 W\subset\ker\phi\}.
+\]
+Here units mean multipliers coprime to $\mathfrak q$. For $W=\V_{b_1}$ take its units. For a hyperplane $W$ take its units outside $\mathcal K_{E,\V_{b_1}}$. These disjoint classes exhaust the units, since a nonzero functional has a unique kernel. Average the classes with their actual cardinality weights. Thus each shift box loses at most one dimension, there are at most $3^{b_1}$ possible spaces, and no lower bound on the unit count of any one subspace is needed.
+
+For $v\in W$, translation $u\mapsto u+Ev_0v$ preserves the box, residue and character exactly. Average over eligible multipliers and shifts. By CRT let $t_{\rm crt}$ here denote the common root vector $(t_P)_P$, and write $\chi_{\mathfrak q}:=\prod_{P\mid\mathfrak q}\chi_P$. The target factor becomes
+\[
+ \chi_{\mathfrak q}(Ev_0)\chi_{\mathfrak q}(\xi+v),\qquad
+ \xi:=(u+t_{\rm crt})/(Ev_0)\bmod\mathfrak q .
+\]
+
+\subsubsection*{Counting coincident ratios}
+Let $\nu(\xi)$ count all triples $(\mathcal D,u,v_0)$ giving this ratio, allowing every unit multiplier. Then
+\begin{equation}\label{eq:energy}
+ \sum_\xi\nu(\xi)\le3^{m+a_0},\qquad
+ \sum_\xi\nu(\xi)^2\le3^{m+a_0+o(n)} .
+\end{equation}
+The first count is at most $3^{k'}3^{m-k'}3^{a_0}$. For a fixed ratio the points $(Ev_0,u)$ are collinear over $\F_3(T)$, since any three-point difference determinant vanishes modulo $\mathfrak q$ and has degree $<2m-b_1\le R_q$. Equal first coordinates force equal second coordinates by degree. A single point allows only $3^{o(n)}$ divisor pairs since $E\mid Ev_0\ne0$. Otherwise write the line as $s_0u-r_0Ev_0=W_0$, with $s_0\ne0$ and coefficients of degree $O(n)$ obtained from two points. Then
+\[
+ E_i^\circ\mid \widetilde A_i s_0^3+\widetilde B_i W_0^3 .
+\]
+The polynomial on the right is nonzero since otherwise $\widetilde A_i/\widetilde B_i$ would be a rational cube, contradicting $\widetilde C_i\ne0$. Thus each ratio uses only $3^{o(n)}$ divisor pairs. Cauchy reduces the energy to the sum of the energies for fixed pairs with this loss.
+
+For a fixed pair write $u=u_E+Ex$, $x\in\V_{m-k'}$, taking the reduced representative of $u_E$. With $d_v:=v_0'-v_0$, equality of ratios gives
+\[
+ v_0(x'-x)=d_v\bigl(x+(u_E+t_{\rm crt})/E\bigr)\bmod\mathfrak q .
+\]
+Fix $x,d_v$. The left side has degree $<m-k'+a_0\le R_q$. If the residue is nonzero, factor its representative in $3^{o(n)}$ ways. If $d_v=0$, only the diagonal remains. For nonzero $d_v$ with zero residue the modulus after removing $(d_v,\mathfrak q)$ has degree at least $R_q-a_0\ge m-k'$, so at most one $x$ occurs per difference. The counts are bounded by $3^{m-k'+a_0+o(n)}$ and $3^{2a_0}$ respectively, and $a_0\le m-k'$. Summing proves \eqref{eq:energy}.
+
+\subsubsection*{Differencing and complete moments}
+For a fixed triple put
+\[
+ S:=\mathbb E_{v\in W}\chi_{\mathfrak q}(\xi+v)
+ \prod_j f_j\bigl((u+Ev_0v)\bmod Q_j\bigr).
+\]
+After averaging the translations the absolute value of \eqref{eq:moment} is at most $3^{o(n)}$ times the average of $|S|$ with mass $3^{-m}$ per pair and residue-compatible $u$, and the uniform unit-multiplier measure. For group $j$ difference in the subgroup $W\cap Q_jR$ of dimension at least $H_0-1$. Indeed for a function $f$ invariant under a subgroup $U$ and $|f|\le1$, Cauchy on its cosets gives
+\[
+ |\mathbb E_v f(v)g(v)|^2\le
+ \mathbb E_{h\in U}\mathbb E_v g(v+h)\overline{g(v)}.
+\]
+Iterating, with Cauchy on earlier directions, removes one entire group per step. If there are $D$ groups, then
+\[
+ |S|^{2^D}\le\mathbb E_{\mathbf h}|T_{\mathbf h}(\xi)|,\qquad
+ T_{\mathbf h}(\xi):=\mathbb E_{v\in W}
+ \prod_{\epsilon\in\{0,1\}^D}\chi_{\mathfrak q}(\xi+v+\epsilon\cdot\mathbf h).
+\]
+This includes $D=0$. For fixed $W$ the direction spaces are common to all triples. Distinct vertices coincide modulo some target prime with probability $O_\eta(3^{1-\min(H_0,r/10)})$ by fixing one differing direction last and using $(Q_j,\mathfrak q)=1$. The contribution of these directions is exponentially small under the original probability averages.
+
+For the other directions and any fixed positive integer $J$,
+\begin{equation}\label{eq:complete}
+ \sum_{\xi\bmod\mathfrak q}|T_{\mathbf h}(\xi)|^{2J}
+ \ll_{\eta,J}3^{R_q-J(\min(b_1,r/10)-1)}+3^{R_q/2}.
+\end{equation}
+Expand in $2J$ independent shifts $v_i$. If the product of the translated linear factors is a square at some prime, every copy of the vertex set must share a root with another copy. Join the copies by these coincidences. Each component has size at least two, so a spanning forest has at least $J$ edges. Each edge fixes one shift modulo the prime after its parent, at cost at most $3^{1-\min(b_1,\degp P)}$. Sum over boundedly many forests, vertices and primes, using the trivial complete bound. Otherwise apply the classical one-variable Weil bound at each prime. Explicitly, the squarefree part $f$ of the product has positive degree $d\le 2J2^D$. For $y^2=f(x)$ the genus is $\lfloor(d-1)/2\rfloor$ and there are at most two points at infinity. Counting affine points and applying the Hasse--Weil inequality gives $|\sum_x\chi_P(f(x))|\le(d-1)|P|^{1/2}+1$. Removing even powers changes the sum by at most the number of their roots. CRT gives the second term since the number of target primes is bounded.
+
+For clarity, use the measure on triples that gives each admissible $u,\mathcal D$ mass $3^{-m}$ and averages all unit multipliers. It has mass at most one. Push it to $(W,\xi)$, with masses $\rho_W(\xi)$. By \eqref{eq:energy},
+\[
+ \sum_{W,\xi}\rho_W(\xi)^2\le 3^{-m-a_0+o(n)}.
+\]
+Jensen bounds the $2^D$-th power of the triple average by the bad-direction probability plus $B_{\rm good}:=\sum_{W,\xi}\rho_W(\xi)\mathbb E_{\mathbf h}1_{\rm good}|T_{\mathbf h}(\xi)|$. A second application and Cauchy give
+\[
+ B_{\rm good}^{2J}\le
+ \left(\sum_{W,\xi}\rho_W(\xi)^2\right)
+ \sum_W\mathbb E_{\mathbf h}1_{\rm good}\sum_\xi |T_{\mathbf h}(\xi)|^{2J}.
+\]
+The right side is at most
+\[
+ 3^{-m-a_0+b_1+o(n)}
+ \left(3^{R_q-J(\min(b_1,r/10)-1)}+3^{R_q/2}\right)
+\]
+by \eqref{eq:complete}, averaging the good directions for each $W$ and paying $3^{b_1}$ for their possible spaces.
+By \eqref{eq:4m}, $R_q/2\le m+a_0-5r/2$, so even after paying $b_1\le2r$ the second term saves $r/2$. Take $J$ sufficiently large in terms of $\eta$ for the first term. All powers are fixed. This proves an estimate $O(3^{-c_1n})$ for \eqref{eq:moment}, including its subexponential weights, uniformly for $d_*\le r/100$. Choose $\kappa$ and $c_0$ positive so small that $8\kappa n+6c_0n\le r/100$ for large $n$ and $2\kappa+2c_0<c_1/2$. This pays for the choices of $H_i,N_i$ when $z_0\le c_0n$ and leaves exponential decay after the earlier deletions.
+
+\subsection{The post-summed and fixed-progression estimates}
 
 \begin{theorem}\label{thm:macro}
 Let $\eta \in (0, 1)$ and $A \ge 0$. There exist constants $C > 0$ and $c > 0$, depending only on $\eta$ and $A$, such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every unitary additive character $\psi \in \widehat{\mathcal{A}}$:
@@ -447,32 +864,74 @@ Let $\eta \in (0, 1)$ and $A \ge 0$. There exist constants $C > 0$ and $c > 0$, 
 \end{theorem}
 
 \begin{proof}
-We establish the fixed-progression bound (b) first and then deduce the macroscopic bound (a). Without loss of generality assume $e \le d$ (interchanging $f \leftrightarrow \lambda f + h$ when $d < e$ multiplies $\psi(f - T^n)$ by a constant of modulus $1$). Set $N_0 := n - d - e$, choose a prime-axis degree $r := \lfloor \kappa \eta n\rfloor$ with $\kappa > 0$ small, and let $m := \lceil(N_0 - r)/3\rceil$ and $s := N_0 - m = \tfrac{2}{3}(n - d - e) + O(r)$.
-
-For a monic irreducible $\pi \in \M_r$ with $\pi \nmid D M h$, define $F_1(X) := M X + a_*$ and $F_2(X) := \lambda D X + a_D$ for $X \in \M_{N_0}$, so that $M a_D - \lambda D a_* = h$. By Lemma~\ref{lem:wronskian-pack}(b), the two Wronskians $C_1(X) := W(\pi M, F_1(X))$ and $C_2(X) := W(\pi \lambda D, F_2(X))$ are invariant under cubic shifts $X \mapsto X + \pi w^3$ ($w \in \V_m$) and satisfy
+We first prove (a). In this proof the letter $A$ in the witness construction denotes the length of the variable box, independently of the fixed divisor-weight exponent in the statement. Write $F_1:=f$, $F_2:=\lambda f+h$, $k:=d+e$. For $B\mid\operatorname{rad}h$ use
 \[
-  M^2 C_2(X) - (\lambda D)^2 C_1(X) = W(\pi \lambda D M, h) \ne 0,
+ J_h(f)=\sum_{B\mid\operatorname{rad}h}\mu(B)1_{B\mid f},\qquad
+ 1_{B\mid f}=|B|^{-1}\sum_{u\bmod B}\mathbf e([uf]_B).
 \]
-because $\pi \nmid D M h$ ensures a simple pole of $h / (\pi \lambda D M)$ at $\pi$. Let $\Delta_0 := 2(d + e) + 10 r$ and $l_1 := e = \min(d, e)$. Under $19(d + e) + 6 e \le (1 - \eta)n$,
+Each inner expansion has coefficient norm one and yields another additive twist up to a constant. There are only $3^{o(n)}$ outer terms. Thus it suffices to bound the sum without $J_h$, uniformly in the twist. Write its divisor factor as
 \[
-  s - 6 \cdot 2(d + e) - 4 e = \frac{2(n - d - e)}{3} - 12(d + e) - 4 e + O(r) = \frac{2}{3}\bigl(n - 19(d + e) - 6 e\bigr) + O(r) \ge \frac{2\eta}{3}n + O(r).
+ \mathcal A(f):=\sum_{\substack{D\mid F_1,\ \degp D=d\\ M\mid F_2,\ \degp M=e}}
+ w(D,M)\mu(F_1/D)\mu(F_2/M).
 \]
-Hence the open interval $\bigl(\Delta_0,\, (s - \Delta_0 - 4 l_1)/5\bigr)$ of Lemma~\ref{lem:two-group-variance}(c) has length $\ge (\eta / 10)n$ for $\kappa$ sufficiently small, allowing us to choose an integer Group~2 witness degree $v_0$ inside it and set the Group~1 witness degree to $a := s + \Delta_0 - v_0$.
+Uniformly $|\mathcal A|\le3^{o(n)}$ by the divisor bound. At this stage both divisors are still summed.
 
-Inserting the normalized two-group prime-witness weight testing $Z \mid C_1(X)$ ($\degp Z = a$) and $Y \mid C_2(X)$ ($\degp Y = v_0$) over disjoint prime-degree bands in $[r/10, r/2]$, we bound its $L^2(\M_{N_0})$ distance to $1$ by dual Fourier expansion. High-rank frequencies contribute $O(3^{-c_1 r})$ by Hankel rank stratification of $\xi(\pi \V_m^3) = 0$. At each of the $3^{O(k)}$ low-rank frequencies ($k := \lfloor r / 1000\rfloor$), expressing $Z = \Pac(z_0, z_1, z_2)$ in its reduced unimodular basis $(b^{(1)}, b^{(2)})$ of Lemma~\ref{lem:wronskian-pack}(c) ($u + w = \lfloor a / 3\rfloor$), we apply Cauchy--Schwarz over $Z$ first and drop the prime-band restriction on $Z$ to sum $(b^{(1)}, b^{(2)})$ over the full box $\V_{b_0 - u}^3 \times \V_{b_0 - w}^3$. In the expanded square over $(Y, \widetilde{Y})$, any shared prime factor of $G := \gcd(Y, \widetilde{Y})$ divides the uncurbed cross-determinant $K_0 := c \tilde{d}_1 - \tilde{c} d_1$ on the non-parallel locus by Lemma~\ref{lem:two-group-variance}(a). At unshared primes $P \mid Y / G$, rescaling $(b^{(1)}, b^{(2)}) \mapsto l_0(b^{(1)}, b^{(2)}) \pmod{P}$ induces the exact mean $-1 / (\lvert P\rvert - 1)$ at zero jet frequency by Lemma~\ref{lem:orbit-minus-one}(b), while nonzero four-dimensional jet frequencies (supported on short dual boxes by Lemma~\ref{lem:short-box-dual}) are bounded by $q_P$ in the degenerate case and $4 q_P$ in the nondegenerate case by Lemma~\ref{lem:lin-wan}(b)--(c). Summing over all degree strata $(g, h_0, b)$ via Lemma~\ref{lem:two-group-variance}(b)--(c) caps every variance exponent strictly below $2(\Delta_0 - v_0) - c_2 r$, establishing exponential $L^2$ approximation of the witness weight.
+Take $A:=n$, $L_1:=1,L_2:=\lambda$, $\Delta_0:=2k+30r$, $v_0:=\Delta_0+1000r$, $a:=s-1000r$. The required room in \eqref{eq:window} is
+\[
+ a-6v_0-500r=s-12k-7680r
+ \ge \tfrac23(n-18k)-7680r-1>0 .
+\]
+Lemma~\ref{lem:two-group-variance}(c) and Cauchy give
+\begin{align*}
+ \mathbb E_f\psi(f-T^n)\mathcal A(f)
+ &=\mathbb E_\pi\,3^{-s}\sum_{X_*}\omega_\pi(X_*)\,
+ 3^{-m_0}\sum_{w_1\in\V_{m_0}}\psi(X_*+\pi w_1^3-T^n)
+                    \mathcal A(X_*+\pi w_1^3)\\
+ &\quad+O(\|\omega-1\|_2\|\mathcal A\|_2).
+\end{align*}
+Here $X_*$ represents the $3^s$ cosets. The error is exponentially small. So is the contribution of the exceptional cosets, since the inserted weight is polynomially bounded. Both $F_i$ range over the full monic layer, so the large square deletion of Section~\ref{sec:burgess} applies before conditioning on a coset.
 
-On each surviving cubic shift coset $X_0 + \pi \V_m^3$, characteristic-three Pellet's formula~\cite{ConradPellet} expresses $\mu(F_i(X_0 + \pi w^3))$ up to a coset-constant sign as $\prod_{P^\nu \parallel C_i(X_0)} \chi_P(F_i(X_0 + \pi w^3))^\nu$, where $\chi_P$ is the quadratic residue character modulo $P$. Because $Z \mid C_1(X_0)$ and $Y \mid C_2(X_0)$ extract $t := a + v_0 = s + \Delta_0$ degrees of controlled small prime factors, the residual rough modulus has total degree at most $2(n - d) + 2(n - e) + O(r) - t < 4 m - c_3 r$. Applying Lemma~\ref{lem:orbit-minus-one}(a) to rewrite each local factor $F_i(X_0) + \pi L_i w^3$ as a shifted cube modulo $P$ and completing the character moments~\cite{Burgess1963} over $w \in \V_m$ yields $\lvert P_{D,M}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$, proving (b).
+On each remaining coset take $t_{\rm tot}:=s+2k+30r$. Since $3m_0\in[A-r,A-r+2]$, we have $t_{\rm tot}\ge2m_0+9r$, $m_0-k>10r$ and
+\[
+ 4m_0-4r-2k-(2n+2r-2-t_{\rm tot})
+ =3m_0-n+24r+2\ge23r+2 .
+\]
+Expand the two divisor sums by \eqref{eq:strip} with $N_i=1$, $j_1=d,j_2=e$. After fixing $H_i,J_i,w_0$ as there, the only dependence of the weight on the remaining divisor pair is through
+\[
+ w(H_1J_1E_1^\circ,H_2J_2E_2^\circ)
+ \prod_{i=1}^2\mu(J_iE_i^\circ)\mu(I_i),
+\]
+up to the fixed local constants. In particular this factor is independent of the translated variable. The two congruences combine into the single class $u_E\bmod E$ in \eqref{eq:moment}, with $k'\le k$. The original normalisation is $3^{-d_*}3^{-m}$, the first factor averaging $w_0$. There is no average over divisor pairs to insert or remove. Their number was paid for in \eqref{eq:energy}. Section~\ref{sec:moment} now gives exponential decay after summing all fixed choices. Averaging over cosets and axes, and restoring the initial coprimality expansion, proves (a).
 
-For (a), instead of freezing $(D, M)$ prior to the dual completion, we retain the full variable $f \in \M_n$ ($N_0 = n$, $s = \tfrac{2}{3}n + O(r)$, $l_1 = 0$) and incorporate the divisor factorizations $D \mid f$, $M \mid (\lambda f + h)$ together with the bounded weight $w(D, M)$ ($\lvert w(D, M)\rvert \le (\tau(D)\tau(M))^A = 3^{o(n)}$) inside the witness-weighted sum. Setting $l_1 = 0$ and replacing $n - d - e$ by $n$ in the two-group window condition $s > 6 \cdot 2(d + e) + 4 l_1$ transforms the degree constraint into $\tfrac{2}{3}n > 12(d + e)$, i.e., $18(d + e) < n$. Under $18(d + e) \le (1 - \eta)n$, the witness window $(\Delta_0, (s - \Delta_0)/5)$ has length $\ge (\eta / 9)n$, and Cauchy--Schwarz absorbs $(\tau(D)\tau(M))^A$ into half of the exponential saving $3^{-c n}$.
+For (b) take $A:=n-d-e$ and order the two given rows by increasing slope degree. Each is primitive by $M a_D-\lambda D a_*=h$ and $(DM,h)=1$. The row determinant is $\pm h$, $l_1=\min(d,e)$ and $l_1+l_2=d+e$. Take $k:=0$ and $\Delta_0:=2(d+e)+30r$. This time
+\[
+ a-6v_0-4l_1-500r
+ \ge\tfrac23(n-19(d+e)-6l_1)-7680r-1>0 .
+\]
+The same insertion on the full $X$-layer costs $\|\omega-1\|_2$ at most. In the original order the individual conductor degrees are bounded by
+\[
+ n+e-d+r-1,\qquad n+d-e+r-1.
+\]
+Their leading degree budget is $(n+e-d)+(n+d-e)=2n$. Cancellation of leading terms can only lower the degree. Thus $R'\le2n+2r-2-t_{\rm tot}=2n-t_{\rm tot}+O(r)$, where $t_{\rm tot}:=s+2(d+e)+30r$, and
+\[
+ 4m_0-4r-(2n+2r-2-t_{\rm tot})=3m_0-A+24r+2\ge23r+2.
+\]
+All of \eqref{eq:budget} holds. There are no variable divisors and $m=m_0$. The estimate \eqref{eq:moment} with $E=1$ proves (b). Increasing the constants covers the bounded initial degrees.
 \end{proof}
+
 
 \begin{corollary}\label{cor:pointwise}
 There exist absolute constants $C_0 > 0$ and $c_0 > 0$ such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every $\psi \in \widehat{\mathcal{A}}$, one has $\lvert C_n(\psi; h, \lambda)\rvert \le C_0 \cdot 3^{-c_0 n}$.
 \end{corollary}
 
 \begin{proof}
-At $d = e = 0$, Theorem~\ref{thm:macro}(a) with $\eta := 1/2$ and $w := 1$ gives $\lvert S_{0,0}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$. In $C_n(\psi; h, \lambda) - S_{0,0}(\psi; h, \lambda)$, any nonzero summand has $g_0 := \gcd(f, h)$ monic, nonconstant, and squarefree (since $\mu(f) = 0$ otherwise). Set $\varepsilon_0 := 1/100$. Divisors $g_0 \mid h$ with $\degp g_0 > \varepsilon_0 n$ contribute at most $3^{-n}\sum_{g_0 \mid h,\, \degp g_0 > \varepsilon_0 n} 3^{n - \degp g_0} \le \tau(h)\,3^{-\varepsilon_0 n} \ll 3^{-\varepsilon_0 n / 2}$. For each squarefree $g_0 \mid h$ with $1 \le \degp g_0 \le \varepsilon_0 n$, writing $f = g_0 f_0$ ($f_0 \in \M_{n - \degp g_0}$) yields $\lambda f + h = g_0(\lambda f_0 + h / g_0)$, so $\mu(f)\mu(\lambda f + h) = \mu(f_0)\mu(\lambda f_0 + h / g_0)$ whenever $\gcd(f_0, h) = \gcd(\lambda f_0 + h / g_0, g_0) = 1$ and $0$ otherwise. Expanding $\mathbf{1}_{\gcd(\lambda f_0 + h / g_0, g_0) = 1} = \sum_{E \mid g_0,\, E \mid (\lambda f_0 + h/g_0)} \mu(E)$ reduces the inner sum over $f_0 \in \M_{n - \degp g_0}$ to $\tau(g_0)$ instances of Theorem~\ref{thm:macro}(a)--(b) on degree $n - \degp g_0 \ge (99/100)n$, contributing $O(\tau(h)\max_{g_0\mid h}\tau(g_0)\,3^{-c' n}) = O(3^{-c_0 n})$.
+Use the proof of Theorem~\ref{thm:macro}(a) with $d=e=0$, $\eta:=1/2$ and $w:=1$. The estimate there before restoring $J_h$ is precisely the assertion. Alternatively, the stated coprime estimate alone suffices. Partition by $B:=(f,h)$, necessarily squarefree on nonzero terms. Degrees above $n/2$ cost at most $\tau(h)3^{-n/2}$. For smaller degrees put $f=BX$, $g=B(\lambda X+h/B)$. The exact gcd condition and the two signs give
+\[
+ J_{h/B}(X)\,1_{(B,X)=1}1_{(B,\lambda X+h/B)=1}\,\mu(X)\mu(\lambda X+h/B)
+\]
+on the new layer, since $\mu(B)^2=1$. Expand the two extra indicators by inclusion--exclusion and additive orthogonality as above. Theorem~\ref{thm:macro}(a) at degrees zero now applies with target $h/B\ne0$ and layer length $n-\degp B\ge n/2$. The normalisation contributes $|B|^{-1}$ and the total number of divisor choices is $3^{o(n)}$.
 \end{proof}
+
 
 \begin{example}\label{ex:macro}
 We evaluate Definition~\ref{def:model} and Theorem~\ref{thm:macro} in two concrete regimes.
@@ -483,7 +942,7 @@ We evaluate Definition~\ref{def:model} and Theorem~\ref{thm:macro} in two concre
     \item For the degree-$2$ shift $h = T^2 + T, \lambda = +1$: $C_5(1; T^2 + T, +1) = -\tfrac{15}{243} = -\tfrac{5}{81} \approx -0.0617$, $\lvert C_5(\psi_1; T^2 + T, +1)\rvert^2 = \tfrac{1}{2187} \approx 0.0005$, and at divisor level $(d, e) = (1, 1)$ the bilinear sum vanishes identically: $S_{1,1}(1; T^2 + T, +1) = 0$.
     \item For the Goldbach reflection target $h = 2 T^5, \lambda = -1$ (so $g(f) = 2 f + 2 T^5 \in \M_5$ and $f + g(f) = 2 T^5$): $C_5(1; 2 T^5, -1) = \tfrac{42}{243} = \tfrac{14}{81} \approx 0.1728$ and $\lvert C_5(\psi_1; 2 T^5, -1)\rvert^2 = \tfrac{16}{6561} \approx 0.0024$.
   \end{itemize}
-  \item \emph{Macroscopic versus fixed-progression budget at $n = 180$.} Take $n = 180$ and margin $\eta = 1/10$, so $(1 - \eta)n = 162$. Theorem~\ref{thm:macro}(a) covers all pairs $(d, e)$ with $d + e \le 9$, including the diagonal point $(d, e) = (4, 4)$ ($18 \cdot 8 = 144 \le 162$) and asymmetric pairs such as $(9, 0)$. By contrast, along an individual pre-fixed progression $(D, M)$, Theorem~\ref{thm:macro}(b) requires $19(d + e) + 6\min(d, e) \le 162$, which at $d = e = 4$ evaluates to $19 \cdot 8 + 6 \cdot 4 = 176 > 162$ and restricts the diagonal to $d = e \le 3$ ($25 \cdot 3 = 75 \le 162$). Absorbing $(D, M)$ into the post-summed variables therefore strictly enlarges the admissible diagonal at $n = 180$ from $d = 3$ to $d = 4$.
+  \item \emph{Macroscopic versus fixed-progression budget at $n = 180$.} Take $n = 180$ and margin $\eta = 1/10$, so $(1 - \eta)n = 162$. Theorem~\ref{thm:macro}(a) covers all pairs $(d, e)$ with $d + e \le 9$, including the diagonal point $(d, e) = (4, 4)$ ($18 \cdot 8 = 144 \le 162$) and asymmetric pairs such as $(9, 0)$. By contrast, along an individual pre-fixed progression $(D, M)$, Theorem~\ref{thm:macro}(b) requires $19(d + e) + 6\min(d, e) \le 162$, which at $d = e = 4$ evaluates to $19 \cdot 8 + 6 \cdot 4 = 176 > 162$ and restricts the diagonal to $d = e \le 3$ ($44 \cdot 3 = 132 \le 162$). Absorbing $(D, M)$ into the post-summed variables therefore strictly enlarges the admissible diagonal at $n = 180$ from $d = 3$ to $d = 4$.
 \end{enumerate}
 \end{example}
 
@@ -496,7 +955,7 @@ While Theorem~\ref{thm:macro}(a) provides exponential saving for $d + e < n / 18
 Let $x \ge y \ge 0$ and $z \ge 0$ be degree parameters with $x + y < n$. After factoring out fixed divisors of degrees $x$ and $y$, the remaining cubic-shift dimension is $m := (n - x - y) / 3$, while the single-row Wronskian witness budget extracts $t := m + 2 x + 2 z$ degrees of small prime factors at dual completion excess $\Delta_1 := t - 2 m = 2 x + 2 z - m$. Applying the four-dimensional value-derivative jet completion of Lemma~\ref{lem:short-box-dual} to the single-row witness requires twice the excess $2 \Delta_1$ to stay strictly below both the non-shared dual capacity $t - 4 x$ and the coupled $(D, M)$ dispersion budget $x + y$.
 
 \begin{lemma}\label{lem:branch4-polyhedron}
-For all rational numbers $n, x, y, z \in \Q$, define $m := (n - x - y) / 3$, $t := m + 2 x + 2 z$, and $\Delta_1 := t - 2 m$. Then
+For rational $n,x,y,z$ with the parameters above,
 \[
   2 \Delta_1 < \min(t - 4 x,\; x + y) \iff \bigl(7 x + y + 2 z < n \;\text{and}\; 11 x - y + 12 z < 2 n\bigr).
 \]
@@ -507,9 +966,127 @@ Similarly, the macroscopic inequality $2 n / 3 > 6 \cdot 2(d + e)$ is equivalent
 Substituting $\Delta_1 = t - 2 m = 2 x + 2 z - m$ gives $2 \Delta_1 - (t - 4 x) = t - 4 m + 4 x = 6 x + 2 z - 3 m = 6 x + 2 z - (n - x - y) = 7 x + y + 2 z - n$, so $2 \Delta_1 < t - 4 x$ holds if and only if $7 x + y + 2 z < n$. Likewise, $3(2 \Delta_1 - (x + y)) = 3(4 x + 4 z - 2 m - x - y) = 9 x - 3 y + 12 z - 2(n - x - y) = 11 x - y + 12 z - 2 n$, so $2 \Delta_1 < x + y$ holds if and only if $11 x - y + 12 z < 2 n$. The remaining two equivalences follow by multiplying through by $3 / 2$.
 \end{proof}
 
+\subsection{Four estimates for the single-row witness}\label{sec:branches}
+
+Use Definition~\ref{def:single}. Fix $M$ and a unit class $D\bmod M$. Choose $a_*\in\V_y$ satisfying $\lambda D a_*+h=0\bmod M$, and put
+\[
+ A:=n-x-y,\quad X=a_*+M X_0,\quad X_0\in\M_A,\quad
+ a_D:=(\lambda D a_*+h)/M,\qquad G=\lambda D X_0+a_D .
+\]
+For $M=1$ this means $a_*=0$. The row is primitive. Use the one-row witness of Definition~\ref{def:witness} with $\pi\nmid Dh$ and
+\[
+ t:=\lfloor A/3\rfloor+2x+2z+10r,\qquad
+ \Delta:=t-s=2x+2z-A/3+29r/3+O(1).
+\]
+Its primes need only avoid $D$ and $\pi$. Recall the parameters $A',k_0,\ell$ of Section~\ref{sec:dual}. We prove
+\begin{equation}\label{eq:singleL2}
+ 3^{-x-y}\sum_{D,M}^{*}\mathbb E_{X_0}|\mathbb E_\pi\omega_\pi(X_0)-1|^2\ll3^{-cn},
+\end{equation}
+where the star imposes $(D,M)=(DM,h)=1$ and the witness tests $Q\mid W(\pi\lambda D,G)$. Every branch gives $A\ge6z+\eta n$ using $y\le x$. We have $3t-A'\ge2r$. Lemma~\ref{lem:hankel} handles high ranks. For $\Delta\le-r$ the untruncated nonzero part satisfies \eqref{eq:mass} and restoring the zero conductor costs at most $3^{t-s+o(n)}$. Removing $\pi\mid G$ elsewhere costs $3^{-r+o(n)}$. These estimates suffice even after summing the low ranks.
+
+Suppose $\Delta>-r$. Then $x>100r$ by the lower bound on $A$. For each low frequency call a whole prime power of $D$ bad if its exponent is at least two or its prime divides $p$. Discard labels with bad degree $>r$ using the bounded truncated weight. If the repeated part exceeds $r/2$ there is $S^2\mid D$ with $\degp S>r/6$. If the $p$-supported part exceeds $r/2$, it has a divisor of degree in $(r/2,r/2+3k_0]$ supported on $p$. There are $3^{o(n)}$ such divisors: for each fixed $\epsilon>0$ their count is at most
+$3^{\epsilon O(n)}\prod_{P\mid p}(1-|P|^{-\epsilon})^{-1}$, and the product is $3^{o(n)}$ since the number of prime divisors is $o(n)$. Let $\epsilon$ decrease to zero. Thus the discarded proportion is $\le3^{-r/6+o(n)}$. Every remaining $D$ has a simple prime, so $G/(\pi\lambda D)$ cannot be a cube. Its conductor never vanishes. The untruncated error is now polynomially bounded, and a first absolute moment bound suffices for its second moment.
+
+The proper part of $G/(\lambda D)$ has numerator $c_D:=\lambda^{-1}h/M\bmod D$ over $D$, a unit. The polynomial part has leading term $\lambda^{-1}T^A$. Up to a label phase, \eqref{eq:phase} gives the error
+\begin{equation}\label{eq:label}
+ b(D,M):=\frac{3^{-t}}{p_0}
+ \sum_{\substack{Q,H\ne0\\(D,Q)=1}}
+ \mathbf e\left([T^{-1}]\theta\lambda^{-1}T^A-[c_D\theta]_D\right)
+\end{equation}
+over the prescribed fractions at this frequency. In particular
+$[c_D\theta]_D=[c_D(U/Q^2+J_0)]_{Dp^3}$ by first computing modulo $Dp^3$. We can pull the label-dependent density into the weight at polynomial cost. Below all label sums are normalised by their full sizes. We estimate the square of the first absolute moment, uniformly at each good axis, allowing zero weights for omitted labels.
+
+\subsubsection*{Branch I. Completion for fixed numerator}
+For each $D$ maximise over the unit numerator $c_D$ and linearise the absolute value with a scalar of modulus one. Fix $J_0$ and put $j:=\lceil(t+\ell+r)/3\rceil$, $W:=2j$. Cauchy in $(U,Q)$ costs at most $3^{W+o(n)}$ choices by the factorisation in \eqref{eq:mass}. In the resulting nonnegative square retain $(\pi UQ)''=0$ but extend $Q$ to all $Z\in\V_{t+1}$ satisfying that equation. Keep the unit tests $(Z,Dp)=1$ inside the label sum. Here $U$ and $Q$ fix the numerator, the infinity phase and the frequency test. The $J_0$ term in the finite phase is label-only, so all other label dependence is through $\mathbf e(-[c_D U/Z^2]_{Dp^3})$ and the unit test. The outside factor is $3^{W-2t+o(n)}$. For each $0\ne U\in\V_\ell$ the enlarged $Z$ form a linear space.
+
+Open the square in $D,\widetilde D$ and take $B':=p^3\lcm(D,\widetilde D)$, $g:=\degp(D,\widetilde D)$. Let $E$ be the product of good simple primes occurring on just one side and absent from the other. Then $\degp E\ge2x-2g-2r$, $\degp B'\le2x-g+9k_0$. At $P\mid E/(E,U)$ each unnormalised additive Fourier coefficient of the inverse-square phase is bounded by $3|P|^{1/2}$. Indeed the phase on units is $a/X^2+bX$, $a\ne0$. For $b=0$ use a quadratic Gauss sum after inversion. Otherwise the one-dimensional nondegenerate torus theorem used in Lemma~\ref{lem:torus} applies to $[-2,1]$, with both endpoint exponents nonzero modulo three. Bound every remaining prime power by its full size. Orthogonality on the image of the linear space modulo $B'$ averages complete transforms over its annihilator. Thus the absolute sum in $Z$ is at most
+\[
+ z_U(B')\,3^{x+r+9k_0+o(n)} |(E,U)|^{1/2},
+\]
+where $z_U(B')$ counts kernel vectors, including zero.
+
+For the zero vector, sum $|(E,U)|^{1/2}$ by expanding over divisors of $E$. Each divisor $S$ costs a proportion at most $|S|^{-1}$ among nonzero $U$, giving $3^{\ell+o(n)}$. For a nonzero kernel vector both labels divide $Z$. Factor $\pi UZ=C^3+TE_1^3$, $C,E_1\in\V_j$. A prime of $(E,U)$ divides the product twice, hence divides $E_1$ by differentiation and then $C$. Each nonzero product allows $3^{o(n)}$ choices for $U,Z,D,\widetilde D$. Moreover
+\[
+ \sum_{(C,E_1)\ne(0,0)}|(C,E_1)|^{1/2}
+ \le3^{2j}\sum_{i<j}3^{-i/2}\ll3^W
+\]
+by summing common divisors. With label normalisation this gives $3^{W-2x+o(n)}$. Restoring at most $3^{9k_0}$ choices of $J_0$ before squaring, we obtain
+\[
+ \left(3^{-x-y}\sum^*|b(D,M)|\right)^2
+ \le3^{2(W-t)+r+27k_0+o(n)}(3^{x+\ell-W}+3^{-x}).
+\]
+Since $W=2t-2A'/3+2r/3+O(1)$, the two exponents are
+$5x+4z-A$ and $3x+4z-2A/3$ up to $30r+O(1)+o(n)$. These are $6x+y+4z-n$ and $(11x+2y+12z-2n)/3$. Both have the claimed margin in Branch I.
+
+\subsubsection*{Branch II. Orthogonality in the label}
+For fixed $D$ the map $M\mapsto c_D$ is injective, since $h$ is a unit and a difference of distinct monic $M$ has degree $<y\le x$. Apply Cauchy to the label average and enlarge the sum of squares over $M$ to all residues $c\bmod D$. Orthogonality costs $3^{x-y}$ and forces
+\[
+ D\mid H\widetilde Q^2-\widetilde H Q^2 .
+\]
+For unequal fractions the right side is nonzero, so only $3^{o(n)}$ choices of $D$ survive out of $3^x$. The squared mass from \eqref{eq:mass} therefore gives exponent $2\Delta-y+12k_0+o(n)$. For equal fractions let $B$ be the reduced pole product. The nonzero proper part of $p^3\theta$ has denominator $B^2$ and degree $<-A'$, hence $\degp B>A'/2$. Every representation requires $B\mid Q$, and fixing $Q$ fixes $H$. The normalised multiplicity is at most $3^{-A'/2+o(n)}$. Multiplying by one absolute mass gives exponent $x-y-A'/2+\Delta+6k_0+o(n)$. In Branch II,
+\[
+ A\ge6x-3y/2+6z+\eta n\ge 9x/2+6z+\eta n ,
+\]
+so $2\Delta-y\le-2\eta n/3+20r+O(1)$ and $x-y-A/2+\Delta=3x-y+2z-5A/6+O(10r+1)$ is also negative with linear margin.
+
+\subsubsection*{Branches III and IV. The common square}
+Linearise separately for each pair $(D,M)$ and fix $J_0$. Now $Z=Q$, $V=\pi U$. Use the reduced bases of Section~\ref{sec:torus} with
+\[
+ b:=w-u,\quad B_0:=\lceil(\ell+r)/3\rceil,\quad
+ N:=2B_0-\lfloor t/3\rfloor=\Delta+r+6k_0+O(1),\quad
+ L_*:=N+(b-N)_+/2 .
+\]
+Here $N>0$ for large $n$. For $b>N+100r$ the first moment is at most $3^{L_*-b+o(n)}\le3^{-50r+o(n)}$ by counting $Z$ and coefficient pairs. For the rest use Cauchy on $(Z,V)$ with all label-independent phases and restrictions in the first factor. Each pair has at least $3^{b+1}$ basis representations with its corresponding coefficient vector, which may change with the basis. As in \eqref{eq:cs}, the first count costs $3^{t-b+L_*+O(1)}$ and the enlarged second count $3^{t+L_*-b+O(1)}$. Thus the squared bound is $3^{2L_*-2b+o(n)}$ times the box average of
+\begin{equation}\label{eq:singleSquare}
+ 1_{\pi\mid V}\left|3^{-x-y}\sum_{D,M} a_{D,M}1_{(Z,Dp)=1}
+ \mathbf e(-[c_D U/Z^2]_{Dp^3})\right|^2 ,
+\end{equation}
+where $|a_{D,M}|\le1$ after polynomial losses. Keep $(c,d_1)\ne(0,0)$ and extend the columns before opening the square.
+
+For labels $(D,M),(\widetilde D,\widetilde M)$ write $G_0:=(D,\widetilde D)$, $g:=\degp G_0$, $D_0:=D/G_0$, $\widetilde D_0:=\widetilde D/G_0$. Freeze both columns modulo $\pi^2p^6$ times the squares of both bad parts. This costs at most $8r$ digits per column and handles division by $\pi$, differentiation and every bad prime power. Primes in either bad part are removed from both sides, of total degree at most $2r$. On the remaining simple primes of the lcm the phase is the first transform of Section~\ref{sec:torus}. At a prime occurring on one side its row is nonzero unless $P\mid(c,d_1)$. At a shared prime outside this gcd the coefficient cancels precisely when
+\[
+ c_D\widetilde D_0=c_{\widetilde D}D_0\bmod P,
+ \qquad\text{equivalently}\qquad D_0 M=\widetilde D_0\widetilde M\bmod P .
+\]
+The first equation follows by using the common denominator, and the second by substituting $c_D$.
+
+Let $h_0$ count the degrees covered by $(c,d_1)$ first and $b_0\le g$ the remaining cancelling degrees. For fixed coefficients the relative label count is at most
+\begin{equation}\label{eq:labels}
+ 3^{-g-h_0-\min(b_0,y)+o(n)}.
+\end{equation}
+Indeed distribute divisors of the nonzero gcd among $G_0,D_0,\widetilde D_0$ on these disjoint good parts. Their total degrees before the conditions sum to $2x-g$, and the prescribed divisibility costs $h_0$. Choose the cancellation product among divisors of $G_0$, then fix $M$. The last congruence specifies $\widetilde M$ modulo that product, saving $\min(b_0,y)$. This includes the case of one zero coefficient. The active degree $l$ satisfies $l\ge2x-g-h_0-b_0-2r$.
+
+\emph{Branch III.} Here $A\ge0.95n$, $t>s-r$ and $2\Delta\le x+y-2\eta n/3+20r+O(1)$. Thus $b\le N+100r\le x+y+110r$ and
+$u=(\lfloor t/3\rfloor-b)/2>2x+10r$.
+The columns cover every remaining jet uniformly. Use at least $|P|^{-1}$ saving per active prime up to bounded constants, by the zero-frequency transform. With \eqref{eq:labels} the exponent is at most
+\[
+ -l-g-h_0-\min(b_0,y)\le -2x+b_0-\min(b_0,y)+2r\le-x-y+2r .
+\]
+Since $2L_*-2b\le2N$, this proves exponential decay.
+
+\emph{Branch IV.} Complete on the short columns. At inactive primes with zero total frequency use one. Both numerators are then divisible by the square of their product, so divide this square out before counting frequencies. At the other inactive primes use $O(|P|^{-2})$. The remaining modulus degree $j$ lies in $[l,2x-g]$, with $3^{o(n)}$ choices of subsets. By Lemma~\ref{lem:short-box-dual} the numerator lengths are bounded by
+\[
+ H_\pm:=(2j-t/2\pm3b/2+10r)_+ .
+\]
+For a nonzero numerator pair let $B$ be the product of active primes where both derivative frequencies vanish. Both numerators are divisible by $B$. A nonzero one has length $>\degp B$, so counting multiples in the longer box pays exactly the possible $|B|$ loss from the first transform. For the all-zero pair every active prime admits the stronger bound directly. Hence the box exponent is at most
+\[
+ -2j+H_++H_-\le-\min(2j,t-2j)+3b/2+20r .
+\]
+This follows by distinguishing zero, one or two positive lengths. Combining the $2j$ saving with \eqref{eq:labels} gives at least
+$4x-g-h_0-2b_0+\min(b_0,y)-4r\ge x+y-4r$,
+since $h_0\le2x-g-b_0$ and $b_0\le x$. The other saving is at least $t-4x$. Finally $2L_*-2b+3b/2\le2N+100r$ even when $b>N$. Thus the squared exponent is bounded by
+\[
+ 2\Delta-\min(x+y,t-4x)+O(150r+1)+o(n).
+\]
+Replacing $t$ by $A/3+2x+2z$ and $\Delta$ by $2x+2z-A/3$ gives the two main exponents $(11x-y+12z-2n)/3$ and $7x+y+2z-n$. Branch IV makes both strictly negative with linear margin.
+
+In all four cases the rounding, fixed moduli and the costs $9k_0$ for $J_0$ and $12k_0+4$ for frequencies in the first moment use less than $500r+o(n)$ in the main squared bounds. The separate discarded ranges save at least $r/6+o(n)$ in the first moment before these two costs. Polynomial boundedness of the truncated coefficients converts the first moment to a second moment, and Jensen in the axes and Parseval give \eqref{eq:singleL2}.
+
 \subsection{Four-branch Selberg assembly}
 
-To pass from single-row variable-divisor bounds to the four-term bilinear correlation $S_{d,e}(\psi; h, \lambda)$ on $[0, 1/6 - \sigma]^2$, we telescope the four-fold indicator product via an algebraic identity and normalize the Selberg sieve weights by their diagonal quadratic form.
+To pass from single-row variable-divisor bounds to the four-term bilinear correlation $S_{d,e}(\psi; h, \lambda)$ on $[0, 1/6 - \sigma]^2$, we telescope the four-fold product via an algebraic identity and normalize the Selberg sieve weights by their diagonal quadratic form.
+
+For positive weights $\varphi$ on a finite nonempty set $E$ put $G:=\sum_{r\in E}\varphi(r)^{-1}$ and $\rho_r:=\varphi(r)^{-1}/G$.
 
 \begin{lemma}\label{lem:selberg-quadratic}
 \begin{enumerate}[label=(\alph*),nosep]
@@ -517,7 +1094,7 @@ To pass from single-row variable-divisor bounds to the four-term bilinear correl
   \[
     1 - B_1 B_2 B_3 B_4 = (1 - B_1) + B_1(1 - B_2) + B_1 B_2(1 - B_3) + B_1 B_2 B_3(1 - B_4).
   \]
-  \item Let $E$ be a finite nonempty index set and let $\varphi : E \to (0, \infty)$ be positive weights with harmonic sum $G := \sum_{r \in E} \varphi(r)^{-1}$. Then $G > 0$, and the normalized weights $\rho_r := \varphi(r)^{-1} / G$ satisfy $\sum_{r \in E}\rho_r = 1$ and
+  \item The harmonic sum $G$ is positive, and the weights above satisfy $\sum_{r \in E}\rho_r = 1$ and
   \[
     \sum_{r \in E} \varphi(r)\,\rho_r^2 = G^{-1}.
   \]
@@ -525,12 +1102,12 @@ To pass from single-row variable-divisor bounds to the four-term bilinear correl
 \end{lemma}
 
 \begin{proof}
-Expanding the right-hand side of (a) cancels $-B_1 + B_1$, $-B_1 B_2 + B_1 B_2$, and $-B_1 B_2 B_3 + B_1 B_2 B_3$. For (b), since $E$ is nonempty and $\varphi(r)^{-1} > 0$ for each $r \in E$, $G > 0$. Summing $\varphi(r)(\varphi(r)^{-1} / G)^2 = \varphi(r)^{-1} / G^2$ over $r \in E$ gives $G / G^2 = G^{-1}$.
+Expanding the right-hand side of (a) cancels $-B_1 + B_1$, $-B_1 B_2 + B_1 B_2$, and $-B_1 B_2 B_3 + B_1 B_2 B_3$. For (b), since $E$ is nonempty and $\varphi(r)^{-1} > 0$ for each $r \in E$, $G > 0$. Summing $\varphi(r)(\varphi(r)^{-1} / G)^2 = \varphi(r)^{-1} / G^2$ over $r \in E$ gives $G / G^2 = G^{-1}$. For any real weights $x_r$ of sum one, Cauchy gives $1\le G\sum_r\varphi(r)x_r^2$, proving minimality.
 \end{proof}
 
 \begin{theorem}\label{thm:singlerow}
 \begin{enumerate}[label=(\alph*),nosep]
-  \item For every $\eta \in (0, 1)$, there exist constants $C_1, B_1, c_1 > 0$ such that for every $(x, y, z) \in \mathcal{B}_\eta(n)$ with $y \le x$, the single-row variable-divisor correlation of degrees $(x, y)$ against an auxiliary modulus level $z$ is bounded by $C_1 n^{B_1} 3^{-(x - y)/2} + C_1 \cdot 3^{-c_1 n}$ uniformly over $\psi \in \widehat{\mathcal{A}}$ and admissible $(h, \lambda)$.
+  \item For every $\eta\in(0,1)$ and fixed $B\ge0$ there are $C_1,B_1,c_0,c_1>0$ such that for $(x,y,z)\in\mathcal B_\eta(n)$ and $0\le z_0\le c_0n$ the sum of Definition~\ref{def:single} satisfies $|\mathcal S_{x,y,z}|\le C_1 n^{B_1}3^{-(x-y)/2}+C_1 3^{-c_1n}$ uniformly in all admissible weights, targets and characters.
   \item For every $\sigma \in (0, 1/6)$, there exists $C_{\mathrm{sieve}}(\sigma) > 0$ such that whenever $n \ge 2$ and $\max(d, e) \le (1/6 - \sigma)n$, every admissible $(h, \lambda)$ and $\psi \in \widehat{\mathcal{A}}$ satisfy
   \[
     \lvert S_{d,e}(\psi; h, \lambda)\rvert \le C_{\mathrm{sieve}}(\sigma)\left(\frac{\log n}{n}\right)^4.
@@ -539,10 +1116,57 @@ Expanding the right-hand side of (a) cancels $-B_1 + B_1$, $-B_1 B_2 + B_1 B_2$,
 \end{theorem}
 
 \begin{proof}
-For (a), Branches I, II, and III correspond respectively to direct single-row dual completion, asymmetric $M$-retention completion, and joint $(D, M)$ short-divisor completion ($x \le n / 40$). On Branch IV, Lemma~\ref{lem:branch4-polyhedron} implies $2 \Delta_1 \le (1 - \eta)\min(t - 4 x, x + y) - c_0 \eta n$; applying the four-dimensional value-derivative jet Fourier transform (Lemma~\ref{lem:short-box-dual}) and bounding off-diagonal $(D, D')$ fibers by square-root Weil cancellation gains $3^{-(x - y)/2}$ from the diagonal collision density up to divisor-power factors $n^{B_1}$, plus an exponential tail $O(3^{-c_1 n})$ from the witness $L^2$ approximation.
+For (a), insert the witness by \eqref{eq:singleL2}. Its error is exponentially small by Cauchy and the uniform divisor bound. Delete large $H$ as in \eqref{eq:strip} before pairing. Indeed each original $f$ has $3^{o(n)}$ divisors $D$ and $g=MG$ ranges over the complete layer. For fixed $M$ the quotient $G$ is uniform with normalising mass $3^{-y}$, whose sum over $M$ is one.
 
-For (b), fix $\varepsilon := \min(1/100, \sigma / 2)$ and set $r_1 := \lfloor \varepsilon n\rfloor$. When $\min(d, e) < r_1 / 2$, either $\max(d, e) \le r_1$, in which case $18(d + e) \le 36 r_1 \le (1/2)n$ and Theorem~\ref{thm:macro}(a) yields exponential decay $O(3^{-c n})$, or $r_1 < \max(d, e) \le (1/6 - \sigma)n$, in which case $(x, y, z) := (\max(d, e), \min(d, e), 0)$ satisfies $x - y \ge r_1 / 2$ and $6 x + y \le (1 - 5\sigma)n$ (Branch~I), so part~(a) again yields $O(3^{-c' n})$. Assume now that $d, e \ge r_1 / 2$, choose a rough-prime cutoff $Y_0 := \lceil C_0 \log_3 n\rceil$ ($C_0$ large) and a Selberg sieve level $j := \lfloor c_2 \sigma n\rfloor$ ($c_2 > 0$ small so that $4 j \le n - d - e$ and $14 j + 6\max(d, e) \le (1 - 3\sigma)n$), and let $\mathcal{B}(V) := (\sum_{a \in \mathcal{E},\, a \mid V}\lambda_a)^2 = \sum_{E \mid V} c_E$ be the upper-bound Selberg sieve envelope supported on squarefree products $\mathcal{E}$ of degree $\le j$ of primes $P \nmid h$ with $\degp P \in [Y_0, \lfloor j / 4\rfloor]$. Expanding $1 - \prod_{i=1}^4 \mathcal{B}(V_i)$ across $(V_1, V_2, V_3, V_4) := (D, f / D, M, (\lambda f + h) / M)$ via Lemma~\ref{lem:selberg-quadratic}(a) expresses $S_{d,e}(\psi; h, \lambda)$ as a nonnegative four-fold sieve envelope plus four signed remainder sums indexed by nontrivial divisors $E \mid V_i$ of degree $x := \degp E \in [Y_0, 2 j]$, paired with $y := 0$ and opposite divisor degree $z := e$ ($i = 1, 2$) or $z := d$ ($i = 3, 4$). Since $7 x + 6 z \le 14 j + 6\max(d, e) \le (1 - 3\sigma)n$, every remainder triple $(x, 0, z)$ lies in Branch~II of $\mathcal{B}_{3\sigma}(n)$, and part~(a) with $x - y = x \ge C_0 \log_3 n$ bounds each signed remainder by $O(n^{B_1} 3^{-x / 2}) = O(n^{-10})$ for $C_0$ sufficiently large. On the main envelope, $n - d - e \ge 4 j$ allows Chinese remainder decoupling of the four factors up to total variation $O(n 3^{-Y_0}) = O(n^{-10})$, and each of the four Selberg quadratic forms contributes $G^{-1} \ll Y_0 / j \ll (\log n) / n$ by Lemma~\ref{lem:selberg-quadratic}(b), yielding $O_\sigma((\log n / n)^4)$ overall.
+The new average has measure $3^{-x-y}\sum_{D,M}^*\mathbb E_{\pi,X_0}$. Group $D$ by its unit residue $a\bmod M$. In each group $X=a_*+MX_0$ is fixed, and the number of candidate $D$ before exclusions is $3^{x-y}$. Write $U_D:=\beta(D)\psi(DX-T^n)\omega_{\pi,D}(X_0)W_M^*(G_D)$ with omitted terms set to zero. Cauchy gives a bound for the squared sum by the product
+\[
+ \left(3^{-2y}\sum_{M,a}\mathbb E_{X_0}|\alpha(X)|^2\right)
+ \left(3^{-2y}\sum_{M,a}\mathbb E_{\pi,X_0}
+       \left|3^{y-x}\sum_{D\equiv a\bmod M} U_D\right|^2\right).
+\]
+The first factor is polynomial since $a\mapsto a_*$ permutes unit classes. For the diagonal of the second, keep $|W_M^*|^2$ intact. The extra normalisation is $3^{y-x}$. The remaining mean is polynomial by counting $D\mid f$, $M\mid g$ and applying Cauchy to divisor moments on each complete layer. Indeed $\tau^j\le\tau_{2^j}$ for integral $j$ by prime powers, and the mean of the ordered $k$-factor count in degree $n$ is $\binom{n+k-1}{k-1}$ by choosing the degrees.
+
+For distinct labels $D_1,D_2$ in the same class,
+\[
+ D_2G_1-D_1G_2=h(D_2-D_1)/M\ne0.
+\]
+The product of twists is a constant times an additive character of $X_0$. Exclude axes dividing $M(D_2-D_1)$ at cost $3^{-r+o(n)}$. The row determinant is a nonzero unit multiple of the displayed expression. Each row has $t$ witnessed degrees. After the exceptional cosets are removed they are disjoint. Use Section~\ref{sec:burgess} with $l_1=l_2=x$, $k=2z$, $t_{\rm tot}=2t$. The required inequalities follow from
+\begin{align*}
+ 4m_0-4r-4z-2(A+r+2x-1-t)&\ge38r/3-O(1),\\
+ 2m_0-4z&\ge2\eta n/3-2r/3,\qquad 2t\ge2m_0+9r .
+\end{align*}
+Expansion \eqref{eq:strip} now retains both auxiliary divisors $N_i$. The weight and its conjugate depend only on the divisor labels. Thus \eqref{eq:moment} gives exponential decay uniformly for $z_0\le c_0n$. The pair count is already normalised. Taking square roots proves (a).
+
+For (b), choose $\epsilon:=\min(1/100,\sigma/2)$ and $r_1:=\lfloor\epsilon n\rfloor$. If $\min(d,e)<r_1/2$ and $\max(d,e)\le r_1$, use Theorem~\ref{thm:macro}(a). Otherwise in this small-minimum case orient the larger degree as $x$, put $y:=\min(d,e)$ and $z:=0$. Interchanging $f,g$ changes the target to $-\lambda^{-1}h$ and preserves the twist class. We have $6x+y\le(1-5\sigma)n$ and $x-y>r_1/2$. Apply (a), Branch I, with $\alpha(X):=J_h(X)\mu(X)$ and unit remaining weights, $z_0=0$. This handles both axes.
+
+Suppose $d,e\ge r_1/2$. Take $Y_0:=\lceil C_0\log_3 n\rceil$ and $j:=\lfloor c_2 n\rfloor$ with $c_2$ sufficiently small that $2j\le\min(d,e,c_0n)$, $4j\le n-d-e$ and $14j+6\max(d,e)\le(1-3\sigma)n$, using (a) with margin $3\sigma$. Use primes $P\nmid h$ in $[Y_0,\lfloor j/4\rfloor]$ by degree. Let $\mathcal E$ consist of their squarefree products of degree at most $j$, including $1$. Define
+\begin{align*}
+ \varphi(r)&:=\prod_{P\mid r}(|P|-1),\quad G_*:=\sum_{r\in\mathcal E}\varphi(r)^{-1},\\
+ \lambda_a&:=\frac{|a|}{G_*}\sum_{\substack{r\in\mathcal E\\a\mid r}}
+ \frac{\mu(r/a)\mu(r)}{\varphi(r)},\qquad
+ \mathcal B(V):=\left(\sum_{\substack{a\in\mathcal E\\a\mid V}}\lambda_a\right)^2
+ =\sum_{E\mid V}c_E .
+\end{align*}
+Then $\lambda_1=c_1=1$, $|\lambda_a|\le|a|/\varphi(a)\le\tau(a)$ and $|c_E|\le\tau(E)^4$. Nonconstant terms have degree in $[Y_0,2j]$. For independent prime hits of probability $|P|^{-1}$, the mean is
+\[
+ \sum_{a,b}\frac{\lambda_a\lambda_b}{|\lcm(a,b)|}
+ =\sum_{r\in\mathcal E}\varphi(r)
+ \left(\sum_{r\mid a}\lambda_a/|a|\right)^2=1/G_* .
+\]
+The first equality expands $|(a,b)|$ over common divisors. Inversion gives the inner sum $\mu(r)/(G_*\varphi(r))$.
+
+The unrestricted Euler product $\prod_P(1-|P|^{-1})^{-1}\asymp j/Y_0$ follows by summing the prime count by degree, losing $O(n3^{-Y_0})$ in the logarithm from $P\mid h$. Under its normalised weights the expected degree is $\sum_P\degp P/|P|\le j/4$. Markov's inequality retains at least three quarters of the mass, so $G_*^{-1}\ll Y_0/n$.
+
+Write $f=DU$, $g=MF$ and apply Lemma~\ref{lem:selberg-quadratic}(a) to the envelopes in order $D,U,M,F$. Each signed remainder extracts a nonconstant $E$ with coefficient $-c_E$ and $x:=\degp E$, $y:=0$. In the first term use $X=(D/E)U$, with coefficient $\sum_{D'\mid X,\,\degp D'=d-x}\mu(X/D')$. In the second use $X=D(U/E)$ with coefficient $\sum_{D\mid X,\,\degp D=d}\mathcal B(D)\mu(X/D)$ and the extracted weight includes $\mu(E)$. The replacement $\mu(EU')=\mu(E)\mu(U')$ can fail only at $P^2\mid f$ with $\degp P\ge Y_0$. The third and fourth terms are these two formulas with sides exchanged and $d$ replaced by $e$. Their opposite weights are $k(1,B_1,N):=\mathcal B(B_1)c_N$, $z=d$, $z_0=2j$, encoding both previous envelopes. In the first two terms $z=e$, $z_0=0$. The coprimality indicator splits over $E,X$. All factors have fixed divisor-power bounds. Large repeated primes on either side have probability $O(3^{-Y_0})$ by summing $|P|^{-2}$, so Cauchy and divisor moments absorb these exceptions. Branch II applies since $7x+6z\le(1-3\sigma)n$. Taking $C_0$ large pays for all polynomial losses, including the sum over $x$, leaving $O(n^{-10})$.
+
+Bound the remaining signed term by the product of the four nonnegative envelopes. Fix coprime $D,M$ with $(DM,h)=1$, drop $J_h$, and average $U,F$ on their progression with mass $3^{-d-e}$. Each expanded term sees a modulus of degree at most $4j$, so CRT gives exactly its expectation in the product of local joint laws. At $P\nmid DM$ the two hits occupy distinct residues, and at $P\mid DM$ one hit is impossible. Hence the total variation distance of this product law from independent hits is
+\[
+ \ll\sum_{\degp P\ge Y_0}|P|^{-2}
+   +\sum_{\substack{P\mid DM\\\degp P\ge Y_0}}|P|^{-1}\ll n3^{-Y_0}.
+\]
+In either law an envelope at $k$ hits is at most $9^k$ by the divisor bound on $\lambda_a$, so fixed moments are polynomial by multiplying $1+O(|P|^{-1})$ over primes. Cauchy on a coupling bounds the expectation error by $O(n^{-10})$ for sufficiently large $C_0$. This gives $G_*^{-2}$ for the inner pair up to that error. Remove outer coprimality restrictions by positivity. The complete layers for $D,M$ each give $G_*^{-1}$ exactly since $d,e\ge2j$. The resulting $G_*^{-4}+O(n^{-10})$ proves (b).
 \end{proof}
+
 
 \begin{example}\label{ex:branch4}
 Set $n = 200$ and consider the integer degree triple $(x, y, z) = (18, 14, 17)$ (normalized ratios $x / n = 0.0900$, $y / n = 0.0700$, $z / n = 0.0850$, plotted in Figure~\ref{fig:regions}(b)). Evaluating the four branch systems of Definition~\ref{def:matrix}(i):
@@ -561,9 +1185,11 @@ Exhaustive enumeration over all integer triples $1 \le x \le 200$, $0 \le y \le 
 
 To estimate off-diagonal entries of the signed factor matrix $A(\psi; h, \sigma)$, we must evaluate correlations of two general monic linear forms $F_1(X) = a X + b$ and $F_2(X) = c X + d$ as $X$ ranges over $\M_N$, without assuming $\gcd(a, c) = 1$, $\gcd(a d - c b, a c) = 1$, or $\degp b < \degp a$. Two exact algebraic reductions normalize any such pair: Euclidean division shifts $X$ within $\M_N$ while preserving the resultant $a d - c b$, and M\"obius inversion over $\gcd(A_i, F_i^0)$ strips static non-coprime factors without introducing squarefree-leakage errors.
 
+For $a,b,c,d,X\in R$ with $a$ monic put $q:=b\;\mathrm{div}\;a$, $r:=b\bmod a$, $X':=X+q$ and $d':=d-cq$.
+
 \begin{lemma}\label{lem:shift-and-strip}
 \begin{enumerate}[label=(\alph*),nosep]
-  \item Let $a, b, c, d, X \in R$ with $a$ monic, and define $q := b \;\mathrm{div}\; a$, $r := b \bmod a$, $X' := X + q$, and $d' := d - c q$. Then $a X + b = a X' + r$, $c X + d = c X' + d'$, $\degp r < \degp a$, and $a d' - c r = a d - c b$. Moreover, if $\degp b < N + \degp a$, then $\degp q < N$, so $X \mapsto X + q$ is a bijection from $\M_N$ onto $\M_N$ multiplying $\psi(X - T^N)$ by $\overline{\psi(q)}$.
+  \item With the preceding notation, $a X + b = a X' + r$, $c X + d = c X' + d'$, $\degp r < \degp a$, and $a d' - c r = a d - c b$. Moreover, if $\degp b < N + \degp a$, then $\degp q < N$, so $X \mapsto X + q$ is a bijection from $\M_N$ onto $\M_N$ with $\psi(X-T^N)=\overline{\psi(q)}\psi(X'-T^N)$.
   \item For every pair of nonzero monic polynomials $A, F_0 \in R$ (and analogously for positive integers $A, F_0 \ge 1$), one has
   \[
     \mu(A F_0) = \mu(A)\,\mu(F_0)\sum_{\substack{E \text{ monic} \\ E \mid \gcd(A, F_0)}} \mu(E).
@@ -572,7 +1198,7 @@ To estimate off-diagonal entries of the signed factor matrix $A(\psi; h, \sigma)
 \end{lemma}
 
 \begin{proof}
-For (a), Euclidean division by monic $a$ gives $b = a q + r$ with $\degp r < \degp a$, whence $a X + b = a(X + q) + r$, $c X + d = c(X + q) + (d - c q)$, and $a(d - c q) - c r = a d - c(a q + r) = a d - c b$. If $\degp b < N + \degp a$, then $\degp q = \degp b - \degp a < N$, so $q \in \V_N$ and $\M_N + q = T^N + (\V_N + q) = \M_N$.
+For (a), Euclidean division by monic $a$ gives $b = a q + r$ with $\degp r < \degp a$, whence $a X + b = a(X + q) + r$, $c X + d = c(X + q) + (d - c q)$, and $a(d - c q) - c r = a d - c(a q + r) = a d - c b$. If $\degp b < N + \degp a$, then $\degp q < N$ (including $q=0$), so $q \in \V_N$ and $\M_N + q = T^N + (\V_N + q) = \M_N$.
 
 For (b), let $g := \gcd(A, F_0)$ be the monic greatest common divisor. If $g = 1$, the sum over monic divisors $E \mid 1$ reduces to $\mu(1) = 1$, and multiplicativity of $\mu$ on coprime arguments gives $\mu(A F_0) = \mu(A)\mu(F_0)$. If $g \ne 1$, then $g$ has at least one monic irreducible factor $P$, so $P^2 \mid A F_0$ and $\mu(A F_0) = 0$; simultaneously, $\sum_{E \mid g}\mu(E) = 0$ for every nonconstant monic $g$, so the right-hand side also equals $0$.
 \end{proof}
@@ -581,13 +1207,15 @@ For (b), let $g := \gcd(A, F_0)$ be the monic greatest common divisor. If $g = 1
 
 Replacing $\mu$ by the completely multiplicative Liouville function $\lambda_{\mathrm{L}}$ rests on the square-divisor sieve decomposition and an explicit rational antidifference controlling the divisor-squared geometric series over $\F_3[T]$.
 
+For $m\in\mathbb N$ set $F_{\mathrm{ser}}(m):=(3m^2+9m+9)/(2\cdot3^m)$.
+
 \begin{lemma}\label{lem:liouville-series}
 \begin{enumerate}[label=(\alph*),nosep]
   \item Every nonzero monic polynomial $F \in R$ (and every integer $n \ge 1$) satisfies
   \[
     \lambda_{\mathrm{L}}(F) = \sum_{\substack{D \text{ monic} \\ D^2 \mid F}} \mu(F / D^2).
   \]
-  \item Define $F_{\mathrm{ser}}(m) := (3 m^2 + 9 m + 9) / (2 \cdot 3^m)$ for $m \in \mathbb{N}$. Then $F_{\mathrm{ser}}(0) = 9 / 2$, $F_{\mathrm{ser}}(m) - F_{\mathrm{ser}}(m + 1) = (m + 1)^2 3^{-m}$ for every $m \in \mathbb{N}$, and every $U \in \mathbb{N}$ satisfies
+  \item One has $F_{\mathrm{ser}}(0) = 9 / 2$, $F_{\mathrm{ser}}(m) - F_{\mathrm{ser}}(m + 1) = (m + 1)^2 3^{-m}$ for every $m \in \mathbb{N}$, and every $U \in \mathbb{N}$ satisfies
   \[
     \sum_{m=0}^U (m + 1)^2 3^{-m} = \frac{9}{2} - \frac{3(U + 1)^2 + 9(U + 1) + 9}{2 \cdot 3^{U+1}} < \frac{9}{2},
   \]
@@ -614,6 +1242,8 @@ Telescoping from $m = 0$ to $U$ yields $F_{\mathrm{ser}}(0) - F_{\mathrm{ser}}(U
 
 Passing from pointwise cell cancellation to operator-norm and multi-shift mean-square estimates uses two finite-dimensional linear-algebraic inequalities: the complex Schur test and the dual Bessel bound for almost-orthogonal vectors.
 
+On $\C^{N_{\rm pts}}$ use $\langle f,g\rangle:=N_{\rm pts}^{-1}\sum_x\overline{f(x)}g(x)$ and $\|f\|_2^2:=\langle f,f\rangle$.
+
 \begin{lemma}\label{lem:schur-bessel}
 \begin{enumerate}[label=(\alph*),nosep]
   \item Let $A \in \C^{m \times n}$ be a complex matrix whose row and column $L^1$ norms satisfy $\sum_{s=1}^n \lvert A_{r,s}\rvert \le R_1$ for all $r$ and $\sum_{r=1}^m \lvert A_{r,s}\rvert \le R_2$ for all $s$ ($R_1, R_2 \ge 0$). Then for every $v \in \C^n$,
@@ -621,7 +1251,7 @@ Passing from pointwise cell cancellation to operator-norm and multi-shift mean-s
     \sum_{r=1}^m \left\lvert\sum_{s=1}^n A_{r,s} v_s\right\rvert^2 \le R_1 R_2 \sum_{s=1}^n \lvert v_s\rvert^2.
   \]
   Furthermore, whenever $0 < \delta' < 1$, $\eta \ge 0$, $(1 + \delta')\eta \le \delta' / 2$, and $0 \le i \le \eta l$, one has $2 i + (1 - \delta')(l - i) \le (1 - \delta' / 2) l$.
-  \item Let $\C^{N_{\mathrm{pts}}}$ ($N_{\mathrm{pts}} \ge 1$) carry the normalized inner product $\langle f, g\rangle := N_{\mathrm{pts}}^{-1}\sum_{x=1}^{N_{\mathrm{pts}}}\overline{f(x)}g(x)$ and squared norm $\lVert f\rVert_2^2 := \langle f, f\rangle$. If $u_1, \dots, u_K \in \C^{N_{\mathrm{pts}}}$ ($K \ge 1$) satisfy $\lVert u_j\rVert_2^2 \le 1$ for all $j$ and $\lvert\langle u_i, u_j\rangle\rvert \le \varepsilon_{\mathrm{off}}$ for all $i \ne j$ ($\varepsilon_{\mathrm{off}} \ge 0$), then for all $z \in \C^K$ and $v \in \C^{N_{\mathrm{pts}}}$,
+  \item If $u_1, \dots, u_K \in \C^{N_{\mathrm{pts}}}$ ($K \ge 1$) satisfy $\lVert u_j\rVert_2^2 \le 1$ for all $j$ and $\lvert\langle u_i, u_j\rangle\rvert \le \varepsilon_{\mathrm{off}}$ for all $i \ne j$ ($\varepsilon_{\mathrm{off}} \ge 0$), then for all $z \in \C^K$ and $v \in \C^{N_{\mathrm{pts}}}$,
   \begin{gather*}
     \left\lVert\sum_{j=1}^K z_j u_j\right\rVert_2^2 \le \bigl(1 + (K - 1)\varepsilon_{\mathrm{off}}\bigr)\sum_{j=1}^K \lvert z_j\rvert^2, \\
     \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + \varepsilon_{\mathrm{off}}\right)\lVert v\rVert_2^2.
@@ -662,15 +1292,19 @@ Cancelling $S$ when $S > 0$ (the case $S = 0$ is immediate) and dividing by $K$ 
 
 \begin{theorem}\label{thm:liouville}
 \begin{enumerate}[label=(\alph*),nosep]
+  \item There are absolute $\varepsilon_0,\delta_0,C_0>0$ such that for all primitive or imprimitive monic output rows $aX+b,cX+d$ of degrees $N+\degp a,N+\degp c$ on $\M_N$, $N\ge1$, with $ac\ne0$, $ad-bc\ne0$ and $\max(\degp a,\degp c)\le\varepsilon_0N$, every additive twist satisfies
+  \[
+  \left|\mathbb E_{X\in\M_N}\psi(X-T^N)\mu(aX+b)\mu(cX+d)\right|\le C_0 3^{-\delta_0N}.
+  \]
   \item There exist absolute constants $\varepsilon_1 > 0$, $\delta_1 > 0$, and $C_1 > 0$ such that for every integer $N \ge 1$, every pair of functions $(g_1, g_2) \in \{\mu, \lambda_{\mathrm{L}}\}^2$, every tuple $a, b, c, d \in R$ with $a, c \ne 0$, $a d - c b \ne 0$, $\max(\degp a, \degp c) \le \varepsilon_1 N$, and $(a X + b, c X + d) \in \M_{N + \degp a} \times \M_{N + \degp c}$ for all $X \in \M_N$, and every $\psi \in \widehat{\mathcal{A}}$,
   \[
     \left\lvert 3^{-N}\sum_{X \in \M_N} \psi(X - T^N)\,g_1(a X + b)\,g_2(c X + d)\right\rvert \le C_1 \cdot 3^{-\delta_1 N}.
   \]
-  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l := n - k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i := k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
+  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l=n-k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i = k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
   \[
     \bigl\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\bigr\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}.
   \]
-  \item For any $K \ge 1$ pairwise non-proportional admissible linear forms $F_j(X) = a_j X + b_j$ on $\M_N$ with $\degp a_j \le \varepsilon_1 N$, unit vectors $u_j(X) := \psi_j(X)\lambda_{\mathrm{L}}(F_j(X))$, and any $v : \M_N \to \C$ under the normalized inner product $\langle f, g\rangle := 3^{-N}\sum_{X \in \M_N}\overline{f(X)}g(X)$,
+  \item For $K\ge1$ pairwise non-proportional forms as in Section~1.2 with $\degp a_j\le\varepsilon_1 N$, their associated vectors $u_j$ and any $v:\M_N\to\C$ satisfy
   \[
     \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + C_1 \cdot 3^{-\delta_1 N}\right)\lVert v\rVert_2^2.
   \]
@@ -678,13 +1312,22 @@ Cancelling $S$ when $S > 0$ (the case $S = 0$ is immediate) and dividing by $K$ 
 \end{theorem}
 
 \begin{proof}
-For (a), start with $(g_1, g_2) = (\mu, \mu)$. Extract $A_1 := \gcd(a, b)$ and $A_2 := \gcd(c, d)$, writing $F_i(X) = A_i F_i^0(X)$ with primitive linear forms $F_i^0$. Applying Lemma~\ref{lem:shift-and-strip}(b) expands $\mu(F_1)\mu(F_2)$ into $\tau(A_1)\tau(A_2) = 3^{o(N)}$ congruence sub-progressions indexed by $E_i \mid A_i$, each normalizing via Lemma~\ref{lem:shift-and-strip}(a) to a primitive small-slope pair with resultant $\tilde{h} \ne 0$. Repeating the two-stage Wronskian proof of Theorem~\ref{thm:macro}(b) with $C_1(X) := W(\pi a_0, F_1^0(X))$ and $C_2(X) := W(\pi c_0, F_2^0(X))$ — since CRT is never taken between $a_0$ and $c_0$, any common factors among $a_0, c_0, \tilde{h}$ are handled simply by choosing $\pi, Z, Y$ coprime to $a_0 c_0 \tilde{h}$ — yields exponential saving $O(3^{-\delta_0 N})$ for $\max(\degp a, \degp c) \le \varepsilon_0 N$.
+For (a) first assume primitive rows. With $A:=N$, $\eta:=1/2$, $l_1:=\degp a,l_2:=\degp c$ use the proof of Theorem~\ref{thm:macro}(b) directly on the two rows. In fact for $\max(l_1,l_2)\le\varepsilon_0 N$, $\varepsilon_0:=10^{-7}$, we have
+\[
+ s-12(l_1+l_2)-4l_1-7680r\ge(2/3-28\varepsilon_0)N-7680r-1>0 .
+\]
+Use $\Delta_0:=2(l_1+l_2)+30r$, $k:=0$. The conductor sum is bounded by $2N+2(l_1+l_2)+2r-2$, so the last margin of \eqref{eq:budget} is again $3m_0-N+24r+2$. Neither the residue transfer in \eqref{eq:phase} nor the shifted moment requires coprime slopes. The nonzero determinant suffices. If $a$ is not monic the leading coefficient $\gamma$ in \eqref{eq:phase} already accounts for it.
 
-When $g_1 = \lambda_{\mathrm{L}}$ or $g_2 = \lambda_{\mathrm{L}}$, factor out $A_i$ via complete multiplicativity $\lambda_{\mathrm{L}}(A_i F_i^0) = \lambda_{\mathrm{L}}(A_i)\lambda_{\mathrm{L}}(F_i^0)$ and expand each $\lambda_{\mathrm{L}}(F_i^0)$ via Lemma~\ref{lem:liouville-series}(a). Set $\varepsilon_1 := \varepsilon_0 / 100$ and $u := \lfloor \varepsilon_1 N\rfloor$. Any pair $(D_1, D_2)$ with $\max(\degp D_1, \degp D_2) > u$ satisfies $\gcd(D_i, a_0) = 1$, so $D_i^2 \mid F_i^0(X)$ hits at most $3^{N - \min(2\degp D_i, N)}$ elements $X \in \M_N$, contributing $O(3^{-u + o(N)})$ overall. On the main range $\degp D_1, \degp D_2 \le u$, setting $B := \lcm(D_1, D_2)$ ($m := \degp B \le 2 u$) and $L := B^2 = \lcm(D_1^2, D_2^2)$ ($j := 2 m \le 4 u \le N / 2$) parametrizes simultaneous solutions by $X = X_* + L Y$ ($Y \in \M_{N - 2m}$), producing two non-proportional linear forms of slope degrees $\le \varepsilon_1 N + 4 u \le \varepsilon_0(N - 2m)$. Writing $D_1 = G D_1'$, $D_2 = G D_2'$ with $\gcd(D_1', D_2') = 1$ gives $B = G D_1' D_2'$ of degree $m = \degp G + \degp D_1' + \degp D_2'$; since there are $\binom{m + 2}{2} \le (m + 1)^2$ degree decompositions and $3^m$ monic triples of total degree $m$, summing the $(\mu, \mu)$ bound $C_0 \cdot 3^{-2m} \cdot 3^{-\delta_0(N - 2m)}$ over all pairs $(D_1, D_2)$ of $\lcm$-degree $m \le 2 u$ is majorized by $\sum_{m=0}^{2u} C_0 (m + 1)^2 3^{-m} \cdot 3^{-\delta_0(N - 2m)} \le \tfrac{9}{2} C_0 \cdot 3^{-(\delta_0 / 2)N}$ by Lemma~\ref{lem:liouville-series}(b).
+In general put $A_1:=(a,b)$, $A_2:=(c,d)$ and $F_i^0:=F_i/A_i$. The determinant is divided by $A_1 A_2$ and remains nonzero. By Lemma~\ref{lem:shift-and-strip}(b) each extra condition $E_i\mid F_i^0(X)$ for $E_i\mid A_i$ is an affine linear test and has an additive character expansion of coefficient norm at most one. The $3^{o(N)}$ divisor choices can be absorbed by decreasing the exponent. This proves (a) for some $\delta_0>0$.
 
-For (b), let $r, s \in \M_k$ with $G := \gcd(r, s)$ and $i := k - \degp G \le \eta_0 l$ ($l = n - k$). If $r \mid f$ and $s \mid (\sigma f + h)$, then $G \mid h$, so $A_{r,s}(\psi; h, \sigma) = 0$ whenever $G \nmid h$. When $G \mid h$, write $r = G r_0$, $s = G s_0$ with $r_0, s_0 \in \M_i$ and $\gcd(r_0, s_0) = 1$. Every simultaneous solution $f = r m$, $\sigma f + h = s b$ ($f \in \M_n$) corresponds uniquely to $X \in \M_{l - i}$ via $m = s_0 X + m_0$ and $b = \sigma r_0 X + (\sigma r_0 m_0 + h / G) / s_0$, where $m_0 \in \V_i$ satisfies $s_0 \mid (\sigma r_0 m_0 + h / G)$; both linear forms in $X$ are monic of degree $l$ with resultant $h / G \ne 0$. Choosing $\eta_0 > 0$ so that $\eta_0 / (1 - \eta_0) \le \varepsilon_1$ gives $i \le \varepsilon_1(l - i)$, so part (a) yields $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_1 \cdot 3^{(1 - \delta_1)(l - i)}$. For each fixed $r \in \M_k$ and $0 \le i \le \eta_0 l$, there are at most $3^i$ monic divisors $r_0 \in \M_i$ of $r$ and $3^i$ choices of $s_0 \in \M_i$, hence at most $3^{2i}$ retained neighbors $s$ at level $i$ (and symmetrically for columns). Choosing $\eta_0$ so that $(1 + \delta_1)\eta_0 \le \delta_1 / 2$, Lemma~\ref{lem:schur-bessel}(a) bounds every row and column $L^1$ sum of $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ by $\sum_{0 \le i \le \eta_0 l} C_1 \cdot 3^{2 i + (1 - \delta_1)(l - i)} \le C_2 \cdot 3^{(1 - \delta'')l}$ ($\delta'' := \delta_1 / 3$) and yields $\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}$.
+For (b) remove contents of Liouville rows by complete multiplicativity and of M\"obius rows as above. Expand each primitive Liouville row by Lemma~\ref{lem:liouville-series}(a), taking $D_i=1$ on a M\"obius row. Put $\varepsilon_1:=\varepsilon_0/100$ and $u:=\lfloor\varepsilon_1 N\rfloor$. For a divisor of degree $j>u$ on either row, primitivity forces coprimality with its slope. Thus $D_i^2\mid F_i^0$ has probability at most $3^{-\min(2j,N)}$. Summing over $3^j$ choices up to $j\le(1+\varepsilon_1)N/2$ gives $O(3^{-u})$ by splitting at $N/2$. The other row costs $3^{o(N)}$.
 
-For (c), $\lVert u_j\rVert_2^2 = 1$ on $\M_N$, and for $i \ne j$ non-proportionality $a_i b_j - a_j b_i \ne 0$ and part (a) give $\lvert\langle u_i, u_j\rangle\rvert \le C_1 \cdot 3^{-\delta_1 N}$. Applying Lemma~\ref{lem:schur-bessel}(b) with $\varepsilon_{\mathrm{off}} := C_1 \cdot 3^{-\delta_1 N}$ completes the proof.
+For the remaining pairs put $B:=\lcm(D_1,D_2)$ and $m:=\degp B\le2u$. Compatible congruences give one class $X=X_*+B^2Y$ with $Y\in\M_{N-2m}$. Each quotient $F_i^0/D_i^2$ is a monic output row of slope degree at most $\varepsilon_1N+4u\le\varepsilon_0(N-2m)$. Its joint determinant is the old one times $B^2/(D_1D_2)^2$, hence nonzero. The twist pulls back to an additive character times a constant. Each pair therefore costs $C_0 3^{-2m-\delta_0(N-2m)}$ by (a). Writing $D_i=GD_i'$ with $G:=(D_1,D_2)$ gives $B=GD_1'D_2'$, so there are at most $\binom{m+2}{2}3^m\le(m+1)^2 3^m$ pairs. Lemma~\ref{lem:liouville-series}(b) bounds the sum by $(9/2)C_0 3^{-\delta_0 N/2}$. Reduce $\delta_1$ to absorb the tail and all content choices, using common constants for all sign pairs.
+
+
+For (c), let $r, s \in \M_k$ with $G := \gcd(r, s)$ and $i := k - \degp G \le \eta_0 l$ ($l = n - k$). If $r \mid f$ and $s \mid (\sigma f + h)$, then $G \mid h$, so $A_{r,s}(\psi; h, \sigma) = 0$ whenever $G \nmid h$. When $G \mid h$, write $r = G r_0$, $s = G s_0$ with $r_0, s_0 \in \M_i$ and $\gcd(r_0, s_0) = 1$. Every simultaneous solution $f = r m$, $\sigma f + h = s b$ ($f \in \M_n$) corresponds uniquely to $X \in \M_{l - i}$ via $m = s_0 X + m_0$ and $b = \sigma r_0 X + (\sigma r_0 m_0 + h / G) / s_0$, where $m_0 \in \V_i$ satisfies $s_0 \mid (\sigma r_0 m_0 + h / G)$; both linear forms in $X$ are monic of degree $l$ with resultant $h / G \ne 0$. Choosing $\eta_0 > 0$ so that $\eta_0 / (1 - \eta_0) \le \varepsilon_1$ gives $i \le \varepsilon_1(l - i)$, so part (b) yields $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_1 \cdot 3^{(1 - \delta_1)(l - i)}$. For each fixed $r \in \M_k$ and $0 \le i \le \eta_0 l$, there are at most $3^i$ monic divisors $r_0 \in \M_i$ of $r$ and $3^i$ choices of $s_0 \in \M_i$, hence at most $3^{2i}$ retained neighbors $s$ at level $i$ (and symmetrically for columns). Choosing $\eta_0$ so that $(1 + \delta_1)\eta_0 \le \delta_1 / 2$, Lemma~\ref{lem:schur-bessel}(a) bounds every row and column $L^1$ sum of $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ by $\sum_{0 \le i \le \eta_0 l} C_1 \cdot 3^{2 i + (1 - \delta_1)(l - i)} \le C_2 \cdot 3^{(1 - \delta'')l}$ ($\delta'' := \delta_1 / 3$) and yields $\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}$.
+
+For (d), $\lVert u_j\rVert_2^2 = 1$ on $\M_N$, and for $i \ne j$ non-proportionality $a_i b_j - a_j b_i \ne 0$ and part (b) give $\lvert\langle u_i, u_j\rangle\rvert \le C_1 \cdot 3^{-\delta_1 N}$. Applying Lemma~\ref{lem:schur-bessel}(b) with $\varepsilon_{\mathrm{off}} := C_1 \cdot 3^{-\delta_1 N}$ completes the proof.
 \end{proof}
 
 \begin{example}\label{ex:matrix}
@@ -701,42 +1344,30 @@ The results above show that over the smallest odd-characteristic polynomial ring
 
 Two concrete boundaries of the present mechanism remain open over fixed $\F_3[T]$:
 \begin{enumerate}[label=\arabic*.,nosep]
-  \item \emph{Pointwise three-point correlations at fixed shifts.} Theorem~\ref{thm:liouville}(c) controls the mean square of three-point correlations over $K$ distinct third shifts via the off-diagonal Gram bound $O(3^{-\delta_1 N})$, giving power saving when $K$ grows exponentially. For a single fixed triple such as $(f, f + 1, f + 2)$, however, Example~\ref{ex:3pt-deficit} shows that differentiating along a single axis $\pi w^3$ produces $3 n$ degrees of Wronskian modulus against $2 n$ degrees of single-axis analytic capacity. Overcoming that $+1.0 n$ rough-factor deficit requires a multi-axis or higher-jet bilinear witness that simultaneously preserves all three Pellet discriminants.
-  \item \emph{Bilinear divisor correlations across the balanced square $[1/6, 1/2)^2$.} Theorem~\ref{thm:singlerow}(b) establishes the four-term Selberg bound $O((\log n / n)^4)$ up to $d, e \le (1/6 - \sigma)n$, and Theorem~\ref{thm:liouville}(b) gives exponential operator-norm saving for factor matrices of arbitrary degree $k < n$ on the retained near-diagonal stratum $k - \degp\gcd(r, s) \le \eta_0(n - k)$. Extending signed cancellation across the full off-diagonal factor matrix $k - \degp\gcd(r, s) > \eta_0(n - k)$ when $k \in [n/6, n/2)$ remains an open problem.
+  \item \emph{Pointwise three-point correlations at fixed shifts.} Theorem~\ref{thm:liouville}(d) controls the mean square of three-point correlations over $K$ distinct third shifts via the off-diagonal Gram bound $O(3^{-\delta_1 N})$, giving power saving when $K$ grows exponentially. For a single fixed triple such as $(f, f + 1, f + 2)$, however, Example~\ref{ex:3pt-deficit} shows that differentiating along a single axis $\pi w^3$ produces $3 n$ degrees of Wronskian modulus against $2 n$ degrees of single-axis analytic capacity. Overcoming that $+1.0 n$ rough-factor deficit requires a multi-axis or higher-jet bilinear witness that simultaneously preserves all three Pellet discriminants.
+  \item \emph{Bilinear divisor correlations across the balanced square $[1/6, 1/2)^2$.} Theorem~\ref{thm:singlerow}(b) establishes the four-term Selberg bound $O((\log n / n)^4)$ up to $d, e \le (1/6 - \sigma)n$, and Theorem~\ref{thm:liouville}(c) gives exponential operator-norm saving for factor matrices of arbitrary degree $k < n$ on the retained near-diagonal stratum $k - \degp\gcd(r, s) \le \eta_0(n - k)$. Extending signed cancellation across the full off-diagonal factor matrix $k - \degp\gcd(r, s) > \eta_0(n - k)$ when $k \in [n/6, n/2)$ remains an open problem.
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem{AdolphsonSperber1989}
+A.~Adolphson and S.~Sperber,
+\emph{Exponential sums and Newton polyhedra: cohomology and estimates},
+Ann.\ of Math.\ (2) \textbf{130} (1989), no.~2, 367--406.
 
-\bibitem{Burgess1963}
-D.~A.~Burgess,
-\emph{On character sums and $L$-series. II},
-Proc.\ London Math.\ Soc.\ (3) \textbf{13} (1963), 524--536.
-
-\bibitem{ConradPellet}
-K.~Conrad,
-\emph{Stickelberger's theorem and Pellet's formula in characteristic~$p$},
-Expository notes, Univ.\ of Connecticut; cf.\ A.-E.~Pellet, C.\ R.\ Acad.\ Sci.\ Paris \textbf{86} (1878), 1071--1072.
-
-\bibitem{LinWan2024}
-W.~Lin and D.~Wan,
-\emph{$L$-functions of toric exponential sums over finite fields},
-J.\ Number Theory \textbf{262} (2024), 1--24 (Theorem~2.3).
+\bibitem{DenefLoeser1991}
+J.~Denef and F.~Loeser,
+\emph{Weights of exponential sums, intersection cohomology, and Newton polyhedra},
+Invent.\ Math.\ \textbf{106} (1991), 275--294.
 
 \bibitem{Mangerel2024}
 A.~P.~Mangerel,
-\emph{Binary correlations of multiplicative functions with large pretentious distance},
-Preprint (2024), arXiv:2404.12117.
+\emph{On a Goldbach-type problem for the Liouville function},
+preprint (2024), \href{https://arxiv.org/abs/2404.12117}{arXiv:2404.12117}.
 
 \bibitem{SawinShusterman2022}
 W.~Sawin and M.~Shusterman,
 \emph{On the Chowla and twin primes conjectures over $\F_q[T]$},
 Ann.\ of Math.\ (2) \textbf{196} (2022), no.~2, 457--506.
-
-\bibitem{Tao2016}
-T.~Tao,
-\emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations},
-Forum Math.\ Pi \textbf{4} (2016), e8, 1--36.
-
 \end{thebibliography}
 
 \end{document}
