@@ -1,0 +1,17 @@
+name = "fq_char3_exp_two_point_chowla"
+version = "0.1.0"
+defaultTargets = ["FqChar3ExpChowla"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FqChar3ExpChowla"
+srcDir = "lean"
+globs = ["FqChar3ExpChowla", "FqChar3ExpChowla.+"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false

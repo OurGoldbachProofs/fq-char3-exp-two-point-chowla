@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newenvironment{restated}[2]{%
+  \par\medskip\noindent\textbf{#1~\ref{#2}.}\itshape\ignorespaces
+}{\par\medskip}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\Pac}{\mathcal{P}}
+\DeclareMathOperator{\degp}{deg}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{Pointwise Exponential Two-Point M\"obius and Liouville Correlations over $\mathbb{F}_3[T]$}
+\author{Anon.}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whether two-point M\"obius and Liouville correlations exhibit power saving over a fixed finite field $\F_q[T]$ without growing $q$ remains open in small characteristic, where monodromy methods require $q \ge 3^6 = 729$ when $\operatorname{char}(\F_q) = 3$.
+Over the fixed ternary polynomial ring $\F_3[T]$, we establish pointwise exponential cancellation of order $O(3^{-c n})$ for every fixed nonzero shift or reflection target $h$ and every additive character twist, without averaging over $h$.
+Exponential cancellation holds throughout the macroscopic bilinear divisor region $18(d + e) \le (1 - \eta)n$, while a four-branch single-row variable-divisor estimate yields the four-term Selberg sieve bound $O((\log n / n)^4)$ on $[0, 1/6 - \sigma]^2$.
+The proof replaces six independent residue classes by a four-dimensional value-derivative jet built from a Frobenius-packed polynomial Wronskian basis, pairs two-stage prime witnesses with characteristic-three Pellet discriminants, and bounds nonzero dual frequencies via two-dimensional Laurent torus sums.
+Extending the method to arbitrary non-proportional small-slope linear forms transfers exponential cancellation to the Liouville function and yields a strict $2 \to 2$ operator-norm power saving for the retained signed factor matrix.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $q$ be a prime power and let $\mu$ denote the M\"obius function on the polynomial ring $\F_q[T]$. For a fixed nonzero shift $h \in \F_q[T]$ of degree at most $n$ and a sign $\lambda \in \{+1, -1\}$, the two-point correlation
+\[
+  q^{-n}\sum_{f \in \M_n} \mu(f)\,\mu(\lambda f + h)
+\]
+governs both the binary Chowla problem ($\lambda = +1$) and the binary Goldbach reflection parity correlation ($\lambda = -1$, $\degp h = n$) over $\M_n$, the set of monic polynomials of degree $n$. When the base field size $q$ is taken sufficiently large relative to the characteristic $p$ and tuple size $k$, Sawin and Shusterman~\cite{SawinShusterman2022} proved power-saving cancellation under the condition $q > 4 e^2 k^2 p^2$. At $p = 3$ and $k = 2$, this threshold evaluates to $4 e^2 \cdot 4 \cdot 9 \approx 266.0132$, forcing $q \ge 3^6 = 729$ and leaving the five fixed ternary fields $\F_3, \F_9, \F_{27}, \F_{81}, \F_{243}$ outside the reach of large-$q$ monodromy.
+
+In fixed characteristic $3$, two concrete obstructions block direct differential and sieve approaches. First, the second Hasse derivative vanishes identically on cubes and on products $(a^3 + T b^3)(c^3 + T d^3)$ satisfying $a d + b c = 0$, causing the classical van der Corput differencing kernel to degenerate along a high-dimensional subspace. Second, taking a static Wronskian against the coordinate $T$ annihilates the middle Frobenius branch $T b^3$: one has $T F' - F = -(a^3 - T^2 c^3)$ for $F = a^3 + T b^3 + T^2 c^3$, so square factors can enter or leave $F$ through $b$ without altering $T F' - F$. We overcome both obstructions over fixed $\F_3[T]$ by decomposing kernel vectors in a moving unimodular Frobenius-packed basis whose cross product recovers the polynomial Wronskian, compressing six modulo-$P$ coordinates into a four-dimensional value-derivative jet, and coupling two-stage prime witnesses with characteristic-three Pellet discriminants.
+
+\subsection{Background, model, and geometric regions}
+
+Throughout the paper we work over the fixed ternary polynomial ring $R := \F_3[T]$ equipped with the $k$-th Hasse derivatives $D_k : R \to R$, defined on monomials by $D_k(T^m) := \binom{m}{k} T^{m-k} \pmod{3}$; in particular $D_1(F) = F'$ is the usual formal derivative and $2 D_2(F) = F''$, so $D_2(F) = -F''$ in characteristic $3$. For each integer $j \ge 0$, we set
+\[
+  \V_j := \{u \in R : \degp u < j\}, \qquad \M_j := T^j + \V_j, \qquad \lvert F\rvert := 3^{\degp F}\quad (F \ne 0),
+\]
+with the convention $\degp 0 := -\infty$ and $\V_0 := \{0\}$. The polynomial M\"obius and Liouville functions $\mu, \lambda_{\mathrm{L}} : R \to \{-1, 0, 1\}$ are defined for $F \ne 0$ by $\lambda_{\mathrm{L}}(F) := (-1)^{\Omega(F)}$, where $\Omega(F)$ counts monic irreducible factors of $F$ with multiplicity, and $\mu(F) := \lambda_{\mathrm{L}}(F)$ if $F$ is squarefree and $\mu(F) := 0$ otherwise, with $\mu(0) := \lambda_{\mathrm{L}}(0) := 0$. The divisor-count function on monic polynomials is $\tau(F) := \#\{D \in \bigcup_{j \ge 0}\M_j : D \mid F\}$.
+
+\begin{definition}\label{def:model}
+Fix integers $n \ge 1$ and $d, e \ge 0$, a sign $\lambda \in \{+1, -1\} \subset \F_3^\times$, and a nonzero target polynomial $h \in R \setminus \{0\}$ such that $g(f) := \lambda f + h$ belongs to $\M_n$ whenever $f \in \M_n$ (equivalently, $\degp h < n$ when $\lambda = +1$, and $h \in 2 T^n + \V_n$ when $\lambda = -1$).
+\begin{enumerate}[label=(\roman*),nosep]
+  \item A unitary additive character on $R$ is a map $\psi : R \to \C$ satisfying $\psi(0) = 1$, $\psi(u + v) = \psi(u)\psi(v)$, and $\lvert\psi(u)\rvert = 1$ for all $u, v \in R$; we denote the set of all such characters by $\widehat{\mathcal{A}}$.
+  \item The coprimality indicator $J_h : R \to \{0, 1\}$ is defined by $J_h(f) := 1$ if $\gcd(f, h) = 1$ and $J_h(f) := 0$ otherwise.
+  \item For a joint weight $w : \M_d \times \M_e \to \C$, the divisor-weighted bilinear M\"obius correlation is
+  \begin{align*}
+    S_{d,e}(\psi; h, \lambda, w) &:= 3^{-n}\sum_{f \in \M_n} \psi(f - T^n)\,J_h(f) \\
+    &\qquad \times \sum_{\substack{D \in \M_d \\ D \mid f}}\sum_{\substack{M \in \M_e \\ M \mid (\lambda f + h)}}
+      w(D, M)\,\mu(f / D)\,\mu((\lambda f + h) / M).
+  \end{align*}
+  When $w(D, M) = 1$ identically, we write $\Gamma_d(f) := \sum_{D \in \M_d,\, D \mid f} \mu(f / D)$ and set
+  \[
+    S_{d,e}(\psi; h, \lambda) := S_{d,e}(\psi; h, \lambda, 1) = 3^{-n}\sum_{f \in \M_n}\psi(f - T^n)\,J_h(f)\,\Gamma_d(f)\,\Gamma_e(\lambda f + h).
+  \]
+  \item The untrimmed two-point M\"obius correlation at $d = e = 0$ is
+  \[
+    C_n(\psi; h, \lambda) := 3^{-n}\sum_{f \in \M_n} \psi(f - T^n)\,\mu(f)\,\mu(\lambda f + h).
+  \]
+  \item Given coprime monic divisors $D \in \M_d$ and $M \in \M_e$ with $d + e \le n$, $\gcd(D, M) = \gcd(D M, h) = 1$, and affine progression intercepts $a_*, a_D \in R$ satisfying $M a_D = \lambda D a_* + h$ and $(M X + a_*, \lambda D X + a_D) \in \M_{n-d} \times \M_{n-e}$ for all $X \in \M_{n-d-e}$, the fixed-progression correlation is
+  \[
+    P_{D,M}(\psi; h, \lambda) := 3^{-(n-d-e)}\sum_{X \in \M_{n-d-e}} \psi(X - T^{n-d-e})\,\mu(M X + a_*)\,\mu(\lambda D X + a_D).
+  \]
+\end{enumerate}
+\end{definition}
+
+To treat variable single-row sieve weights and operator norms on factorizations $f = r m$, $\sigma f + h = s b$ with $r, s \in \M_k$, we also define the admissible four-branch single-row degree region and the retained signed factor matrix.
+
+\begin{definition}\label{def:matrix}
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For real margin $\eta \in (0, 1)$, degree $n \ge 1$, and nonnegative integers $x, y, z$ with $y \le x \le n$, the four-branch admissible set $\mathcal{B}_\eta(n)$ consists of all triples $(x, y, z)$ satisfying at least one of the following four systems:
+  \begin{align*}
+    \text{(Branch I)}\quad & \max\!\left(6x + y + 4z,\; \tfrac{11}{2}x + y + 6z\right) \le (1 - \eta)n, \\
+    \text{(Branch II)}\quad & 7x - \tfrac{1}{2}y + 6z \le (1 - \eta)n, \\
+    \text{(Branch III)}\quad & x \le \tfrac{1}{40}n \quad\text{and}\quad \tfrac{11}{2}x - \tfrac{1}{2}y + 6z \le (1 - \eta)n, \\
+    \text{(Branch IV)}\quad & 7x + y + 2z \le (1 - \eta)n \quad\text{and}\quad \tfrac{11}{2}x - \tfrac{1}{2}y + 6z \le (1 - \eta)n.
+  \end{align*}
+  \item For $0 \le k < n$, $l := n - k$, $\eta_0 > 0$, $\sigma \in \{+1, -1\}$, nonzero $h \in R$ with $\sigma \M_n + h = \M_n$, and $\psi \in \widehat{\mathcal{A}}$, the signed factor matrix $A(\psi; h, \sigma)$ on $\M_k \times \M_k$ has entries
+  \[
+    A_{r,s}(\psi; h, \sigma) := \sum_{\substack{f \in \M_n \\ r \mid f,\; s \mid (\sigma f + h)}}
+      \psi(f - T^n)\,\lambda_{\mathrm{L}}(f / r)\,\lambda_{\mathrm{L}}((\sigma f + h) / s),
+  \]
+  and its $\eta_0$-retained truncation $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ is defined by $A^{\mathrm{ret},\eta_0}_{r,s}(\psi; h, \sigma) := A_{r,s}(\psi; h, \sigma)$ when $k - \degp\gcd(r, s) \le \eta_0 l$ and $A^{\mathrm{ret},\eta_0}_{r,s}(\psi; h, \sigma) := 0$ otherwise.
+\end{enumerate}
+\end{definition}
+
+Figure~\ref{fig:regions} illustrates the two geometric mechanisms established below. The left panel compares the macroscopic exponential triangle $18(d + e) < n$ (where summing over $(D, M)$ absorbs divisor degrees back into the full $n$-dimensional polynomial variable), the fixed-progression region $19(d + e) + 6\min(d, e) < n$, and the four-term Selberg square $[0, 1/6)^2$. The right panel displays the slice $y / n = 0.0700$ ($y = 14$ at $n = 200$) in the single-row plane $(x / n, z / n)$, showing how the Wronskian--Poisson Branch IV opens an uncovered wedge containing $(x / n, z / n) = (0.0900, 0.0850)$. Table~\ref{tab:comparison} summarizes how Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} compare with prior large-$q$ monodromy bounds.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Left Panel: Macroscopic (d/n, e/n) regions
+  \begin{scope}[shift={(0,0)}]
+    % Selberg square [0, 1/6)^2 -> 1/6 * 24 = 4.0
+    \fill[blue!8] (0,0) rectangle (4.0,4.0);
+    \draw[blue!60!black, dashed, thick] (0,4.0) -- (4.0,4.0) -- (4.0,0);
+    % Macroscopic 18(d+e) < n -> intercept 1/18 * 24 = 1.3333
+    \fill[green!22!teal!25] (0,0) -- (1.3333,0) -- (0,1.3333) -- cycle;
+    \draw[teal!80!black, thick] (1.3333,0) -- (0,1.3333);
+    % Fixed progression 19(d+e) + 6 min(d,e) < n:
+    % intercepts (1/19, 0) -> 1.2632, diagonal (1/44, 1/44) -> 0.5455
+    \fill[orange!35] (0,0) -- (1.2632,0) -- (0.5455,0.5455) -- (0,1.2632) -- cycle;
+    \draw[orange!85!black, thick] (1.2632,0) -- (0.5455,0.5455) -- (0,1.2632);
+    % Diagonal line d = e
+    \draw[gray!65, dotted] (0,0) -- (4.6,4.6);
+
+    % Axes
+    \draw[->, thick] (0,0) -- (5.3,0) node[right] {\small $d/n$};
+    \draw[->, thick] (0,0) -- (0,5.1) node[above] {\small $e/n$};
+
+    % Ticks
+    \draw (1.3333,0.07) -- (1.3333,-0.07) node[below, font=\scriptsize] {$\tfrac{1}{18}$};
+    \draw (4.0,0.07) -- (4.0,-0.07) node[below, font=\scriptsize] {$\tfrac{1}{6}$};
+    \draw (0.07,1.3333) -- (-0.07,1.3333) node[left, font=\scriptsize] {$\tfrac{1}{18}$};
+    \draw (0.07,4.0) -- (-0.07,4.0) node[left, font=\scriptsize] {$\tfrac{1}{6}$};
+
+    % Key vertices
+    \fill[red!75!black] (0,0) circle (2.0pt);
+    \node[anchor=south west, font=\scriptsize, text=red!75!black] at (0.03,0.02) {$(0,0)$};
+    \fill[teal!80!black] (0.6667,0.6667) circle (1.7pt);
+    \draw[<-, thin, teal!80!black] (0.72,0.72) -- (1.55,1.45)
+      node[right, font=\scriptsize, align=left] {$18(d+e)<n$\\diag.\ $(\tfrac{1}{36},\tfrac{1}{36})$};
+    \draw[<-, thin, orange!85!black] (0.50,0.92) -- (1.55,2.35)
+      node[right, font=\scriptsize, align=left] {fixed $(D,M)$:\\$19(d+e)+6\min<n$};
+    \node[font=\scriptsize, text=blue!65!black, align=center] at (2.75,3.45)
+      {4-term Selberg\\$O((\log n / n)^4)$};
+    \node[font=\footnotesize\bfseries] at (2.55,-0.85) {(a) Bilinear divisor plane $(d/n, e/n)$};
+  \end{scope}
+
+  % Right Panel: Single-row slice at y/n = 0.0700 (n=200, y=14), scale 34 cm per unit
+  \begin{scope}[shift={(7.4,0)}]
+    \fill[gray!18] (2.38,0) -- (2.38,3.088) -- (4.517,1.030) -- (4.76,0.907) -- (4.76,0) -- cycle;
+    \fill[red!18] (2.38,3.088) -- (2.38,3.683) -- (3.850,2.336) -- (4.080,1.530) -- cycle;
+
+    \draw[gray!75!black, dashed, thick] (2.38,3.088) -- (4.76,0.907);
+    \draw[purple!80!black, dotted, thick] (2.38,3.088) -- (4.76,0.312);
+    \draw[red!75!black, thick] (2.38,3.683) -- (3.850,2.336) -- (4.517,0);
+    \draw[gray!55, thin] (2.38,0) -- (2.38,4.6);
+
+    % Witness point (x/n, z/n) = (0.0900, 0.0850) -> (3.06, 2.89)
+    \fill[red!80!black] (3.06,2.89) circle (2.2pt);
+    \draw[<-, thin, red!80!black] (3.13,2.95) -- (3.65,3.85)
+      node[above, font=\scriptsize, align=center] {witness $(18,14,17)$\\$(0.0900, 0.0850)$};
+
+    \node[font=\scriptsize, text=red!75!black, align=center] at (1.20,4.15)
+      {Branch IV\\new wedge};
+    \draw[->, thin, red!75!black] (1.85,3.95) -- (2.72,3.15);
+    \node[font=\scriptsize, text=gray!65!black, align=center] at (3.45,1.15)
+      {Branches I--II};
+
+    \draw[->, thick] (0,0) -- (5.3,0) node[right] {\small $x/n$};
+    \draw[->, thick] (0,0) -- (0,5.1) node[above] {\small $z/n$};
+
+    \draw (0.85,0.07) -- (0.85,-0.07) node[below, font=\scriptsize] {$\tfrac{1}{40}$};
+    \draw[blue!55!black, dashdotted] (0.85,0) -- (0.85,4.1);
+    \draw (2.38,0.07) -- (2.38,-0.07) node[below, font=\scriptsize] {$0.07$};
+    \draw (3.06,0.07) -- (3.06,-0.07) node[below, font=\scriptsize] {$0.09$};
+    \draw (4.517,0.07) -- (4.517,-0.07) node[below, font=\scriptsize] {$0.13$};
+    \draw (0.07,2.89) -- (-0.07,2.89) node[left, font=\scriptsize] {$0.085$};
+    \draw (0.07,3.683) -- (-0.07,3.683) node[left, font=\scriptsize] {$0.108$};
+
+    \node[font=\footnotesize\bfseries] at (2.55,-0.85) {(b) Single-row slice $y/n = 0.0700$ ($x \ge y$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Admissible degree regions over $\F_3[T]$: (a) macroscopic post-summed exponential triangle $18(d+e)<n$, fixed-progression polygon $19(d+e)+6\min(d,e)<n$, and four-term Selberg square $[0,1/6)^2$; (b) slice $y/n = 0.0700$ showing the Wronskian--Poisson Branch IV wedge and the grid witness $(18,14,17)$ at $n=200$.}
+\label{fig:regions}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Result & Base field & Target \& twist & Divisor / slope regime & Bound \\
+\midrule
+Sawin--Shusterman~\cite{SawinShusterman2022} & $\F_q[T]$, $q \ge 729$ & fixed $h$, $\psi = 1$ & $d = e = 0$ & $O_q(q^{-c n})$ \\
+Thm.~\ref{thm:macro}(a), Cor.~\ref{cor:pointwise} & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $18(d + e) \le (1 - \eta)n$ & $O_{\eta,A}(3^{-c_\eta n})$ \\
+Theorem~\ref{thm:macro}(b) & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $19(d+e)+6\min(d,e) \le (1-\eta)n$ & $O_\eta(3^{-c'_\eta n})$ \\
+Theorem~\ref{thm:singlerow} & fixed $\F_3[T]$ & fixed $h$, all $\psi$ & $\max(d,e) \le (\tfrac{1}{6} - \sigma)n$ & $O_\sigma((\log n / n)^4)$ \\
+Theorem~\ref{thm:liouville} & fixed $\F_3[T]$ & $a d - c b \ne 0$, all $\psi$ & $\degp a, \degp c \le \varepsilon_1 N$ ($\mu$ or $\lambda_{\mathrm{L}}$) & $O(3^{-\delta_1 N})$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of two-point M\"obius and Liouville bounds in characteristic $3$ ($p = 3, k = 2$).}
+\label{tab:comparison}
+\end{table}
+
+\subsection{Main theorems}
+
+Our first main theorem establishes uniform exponential cancellation across the macroscopic bilinear triangle $18(d + e) \le (1 - \eta)n$ with arbitrary divisor-power-bounded joint weights, as well as along any individual coprime divisor progression $(D, M)$ in $19(d + e) + 6\min(d, e) \le (1 - \eta)n$.
+
+\begin{restated}{Theorem}{thm:macro}
+Let $\eta \in (0, 1)$ and $A \ge 0$. There exist constants $C > 0$ and $c > 0$, depending only on $\eta$ and $A$, such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every unitary additive character $\psi \in \widehat{\mathcal{A}}$:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Whenever $d, e \ge 0$ satisfy $18(d + e) \le (1 - \eta)n$ and $w : \M_d \times \M_e \to \C$ satisfies $\lvert w(D, M)\rvert \le (\tau(D)\tau(M))^A$ for all $(D, M) \in \M_d \times \M_e$, one has $\lvert S_{d,e}(\psi; h, \lambda, w)\rvert \le C \cdot 3^{-c n}$.
+  \item Whenever $d, e \ge 0$ satisfy $19(d + e) + 6\min(d, e) \le (1 - \eta)n$ and $(D, M) \in \M_d \times \M_e$ satisfies $\gcd(D, M) = \gcd(D M, h) = 1$, one has $\lvert P_{D,M}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$.
+\end{enumerate}
+\end{restated}
+
+Specializing Theorem~\ref{thm:macro}(a) to $d = e = 0$ and partitioning $\gcd(f, h)$ over squarefree divisors of $h$ removes the indicator $J_h(f)$ without losing exponential decay.
+
+\begin{restated}{Corollary}{cor:pointwise}
+There exist absolute constants $C_0 > 0$ and $c_0 > 0$ such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every $\psi \in \widehat{\mathcal{A}}$, one has $\lvert C_n(\psi; h, \lambda)\rvert \le C_0 \cdot 3^{-c_0 n}$.
+\end{restated}
+
+At finite degree $n = 5$ ($\lvert\M_5\rvert = 243$), exact enumeration for the twin shift $h = 1$ ($\lambda = +1$), the quadratic shift $h = T^2 + T$ ($\lambda = +1$), and the Goldbach reflection target $h = 2 T^5$ ($\lambda = -1$) already exhibits strong cancellation: $C_5(1; 1, +1) = 4/27 \approx 0.1481$, $C_5(1; T^2 + T, +1) = -5/81 \approx -0.0617$, and $C_5(1; 2T^5, -1) = 14/81 \approx 0.1728$, while under the additive character $\psi_1(u) := e^{2\pi i(u_0 + u_1)/3}$ their squared moduli drop to $7/6561 \approx 0.0011$, $1/2187 \approx 0.0005$, and $16/6561 \approx 0.0024$; see Example~\ref{ex:macro}.
+
+To control sieve weights far beyond $1/18$, we next treat single-row variable-divisor correlations over the four-branch polytope $\mathcal{B}_\eta(n)$ of Definition~\ref{def:matrix}(i) and assemble them via a four-factor Selberg telescoping identity up to level $1/6 - \sigma$.
+
+\begin{restated}{Theorem}{thm:singlerow}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every $\eta \in (0, 1)$, there exist constants $C_1, B_1, c_1 > 0$ such that for every $(x, y, z) \in \mathcal{B}_\eta(n)$ with $y \le x$, the single-row variable-divisor correlation of degrees $(x, y)$ against an auxiliary modulus level $z$ is bounded by $C_1 n^{B_1} 3^{-(x - y)/2} + C_1 \cdot 3^{-c_1 n}$ uniformly over $\psi \in \widehat{\mathcal{A}}$ and admissible $(h, \lambda)$.
+  \item For every $\sigma \in (0, 1/6)$, there exists $C_{\mathrm{sieve}}(\sigma) > 0$ such that whenever $n \ge 2$ and $\max(d, e) \le (1/6 - \sigma)n$, every admissible $(h, \lambda)$ and $\psi \in \widehat{\mathcal{A}}$ satisfy
+  \[
+    \lvert S_{d,e}(\psi; h, \lambda)\rvert \le C_{\mathrm{sieve}}(\sigma)\left(\frac{\log n}{n}\right)^4.
+  \]
+\end{enumerate}
+\end{restated}
+
+At $n = 200$, the triple $(x, y, z) = (18, 14, 17)$ satisfies Branch IV ($7 \cdot 18 + 14 + 2 \cdot 17 = 174 < 200$ and $\tfrac{11}{2}\cdot 18 - \tfrac{1}{2}\cdot 14 + 6 \cdot 17 = 194 < 200$) while violating Branches I, II, and III ($215 \ge 200$, $221 \ge 200$, and $18 > 5$), representing one of $538$ integer grid points newly covered by Branch IV; see Example~\ref{ex:branch4}.
+
+Finally, in Section~\ref{sec:liouville} we extend exponential cancellation from $(f, \lambda f + h)$ to arbitrary non-proportional small-slope monic linear forms $(a X + b, c X + d)$ (allowing $\gcd(a, c) \ne 1$ and $\gcd(a d - c b, a c) \ne 1$), transfer the estimate from $\mu$ to the completely multiplicative Liouville function $\lambda_{\mathrm{L}}$, and deduce a strict $2 \to 2$ operator-norm power saving on $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ together with a multi-shift Bessel inequality.
+
+\begin{restated}{Theorem}{thm:liouville}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item There exist absolute constants $\varepsilon_1 > 0$, $\delta_1 > 0$, and $C_1 > 0$ such that for every integer $N \ge 1$, every pair of functions $(g_1, g_2) \in \{\mu, \lambda_{\mathrm{L}}\}^2$, every tuple $a, b, c, d \in R$ with $a, c \ne 0$, $a d - c b \ne 0$, $\max(\degp a, \degp c) \le \varepsilon_1 N$, and $(a X + b, c X + d) \in \M_{N + \degp a} \times \M_{N + \degp c}$ for all $X \in \M_N$, and every $\psi \in \widehat{\mathcal{A}}$,
+  \[
+    \left\lvert 3^{-N}\sum_{X \in \M_N} \psi(X - T^N)\,g_1(a X + b)\,g_2(c X + d)\right\rvert \le C_1 \cdot 3^{-\delta_1 N}.
+  \]
+  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l := n - k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i := k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
+  \[
+    \bigl\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\bigr\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}.
+  \]
+  \item For any $K \ge 1$ pairwise non-proportional admissible linear forms $F_j(X) = a_j X + b_j$ on $\M_N$ with $\degp a_j \le \varepsilon_1 N$, unit vectors $u_j(X) := \psi_j(X)\lambda_{\mathrm{L}}(F_j(X))$, and any $v : \M_N \to \C$ under the normalized inner product $\langle f, g\rangle := 3^{-N}\sum_{X \in \M_N}\overline{f(X)}g(X)$,
+  \[
+    \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + C_1 \cdot 3^{-\delta_1 N}\right)\lVert v\rVert_2^2.
+  \]
+\end{enumerate}
+\end{restated}
+
+\subsection{Lean formalisation}
+
+We have formalised all algebraic, Frobenius--Wronskian, local torus orbit, variance polyhedral, Selberg quadratic, Euclidean shift, M\"obius GCD-stripping, Liouville square-sieve, series-antidifference, and Schur/Gram--Bessel results of Sections~\ref{sec:wronskian}--\ref{sec:liouville}, as well as the complete deduction of Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} and Corollary~\ref{cor:pointwise}, in Lean~\texttt{v4.36.0} with \texttt{mathlib} revision \texttt{fc4f59e577feb1\allowbreak a4956671bc04ac\allowbreak 18aaaf8cd842}. The project compiles without warnings and none of the proofs uses \texttt{sorryAx}. The formal deductions of Theorems~\ref{thm:macro}, \ref{thm:singlerow}, and~\ref{thm:liouville} take the nondegenerate Laurent torus estimate of Lin and Wan~\cite[Theorem~2.3]{LinWan2024} and the composite Pellet--Burgess character-moment bounds as explicit typed hypotheses in \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} (bridged without loss from the eight-lemma community bundle \texttt{FqChar3ExpChowla.\allowbreak Community.\allowbreak CommunityHarvestBundle}), declaring no custom \texttt{axiom}; inspection via \texttt{\#print\allowbreak\ axioms} verifies that every theorem relies solely on \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. The Lean codebase and exact rational verification script are archived in \texttt{OurGoldbachProofs/\allowbreak fq-char3-exp-\allowbreak two-point-\allowbreak chowla}.
+
+\section{Frobenius packing and the polynomial Wronskian basis}\label{sec:wronskian}
+
+To capture second-derivative vanishing in characteristic $3$ without losing one of the three residue classes of exponents modulo $3$, we decompose every polynomial in $R = \F_3[T]$ uniquely into its three Frobenius cube branches. Set
+\[
+  \Pac(b_0, b_1, b_2) := b_0^3 + T b_1^3 + T^2 b_2^3 \qquad (b_0, b_1, b_2 \in R),
+\]
+and for any $A, B \in R$ define their polynomial Wronskian by $W(A, B) := A\,D_1(B) - D_1(A)\,B$.
+
+\subsection{Cube-branch packing and cross-product Wronskians}
+
+Because $D_1(u^3) = 0$ and $D_2(u^3) = 0$ for every $u \in R$, differentiating $\Pac(b_0, b_1, b_2)$ acts purely on the powers $1, T, T^2$. This collapses both the second-derivative kernel equation and the Wronskian of two packed vectors into bilinear forms in $(b_0, b_1, b_2)$.
+
+\begin{lemma}\label{lem:wronskian-pack}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For all $a_0, a_1, a_2, b_0, b_1, b_2 \in R$, one has
+  \[
+    D_2\bigl(\Pac(a_0, a_1, a_2)\,\Pac(b_0, b_1, b_2)\bigr) = 0 \iff a_2 b_0 + a_1 b_1 + a_0 b_2 = 0,
+  \]
+  and
+  \[
+    W\bigl(\Pac(a_0, a_1, a_2),\, \Pac(b_0, b_1, b_2)\bigr)
+      = \Pac(a_0 b_1 - a_1 b_0,\; a_2 b_0 - a_0 b_2,\; a_1 b_2 - a_2 b_1).
+  \]
+  \item In any commutative ring $\mathcal{R}$ satisfying $3 = 0$ equipped with an additive derivation $D : \mathcal{R} \to \mathcal{R}$ and Wronskian $W_D(A, B) := A\,D(B) - D(A)\,B$, every $w \in \mathcal{R}$ satisfies $D(w^3) = 0$; moreover, whenever $L_1 F_2 - L_2 F_1 = h$ in $\mathcal{R}$, every $\pi, w \in \mathcal{R}$ satisfies
+  \begin{gather*}
+    W_D\bigl(\pi L_1,\, F_1 + \pi L_1 w^3\bigr) = W_D(\pi L_1, F_1), \\
+    L_1^2 W_D(\pi L_2, F_2) - L_2^2 W_D(\pi L_1, F_1) = W_D(\pi L_1 L_2, h).
+  \end{gather*}
+  \item Over any Euclidean domain $\mathcal{E}$, every primitive triple $(z_0, z_1, z_2) \in \mathcal{E}^3$ extends to a matrix $M \in \mathrm{SL}_3(\mathcal{E})$ whose second and third columns $b^{(1)}, b^{(2)}$ satisfy $(z_2, z_1, z_0) \cdot b^{(j)} = 0$ ($j = 1, 2$) and have cross product $(b^{(1)}_0 b^{(2)}_1 - b^{(1)}_1 b^{(2)}_0,\; b^{(1)}_2 b^{(2)}_0 - b^{(1)}_0 b^{(2)}_2,\; b^{(1)}_1 b^{(2)}_2 - b^{(1)}_2 b^{(2)}_1) = (z_0, z_1, z_2)$. For $Z = \Pac(z_0, z_1, z_2) \in R$ of degree $a \ge 1$ with $\gcd(z_0, z_1, z_2) = 1$, degree reduction produces a basis $(b^{(1)}, b^{(2)})$ of heights $u \le w$ with $u + w = \lfloor a / 3\rfloor$ such that $Z = W(\Pac(b^{(1)}), \Pac(b^{(2)}))$ and every solution $V \in R$ to $D_2(Z V) = 0$ has the unique representation $V = c^3 \Pac(b^{(1)}) + d_1^3 \Pac(b^{(2)})$ with $c, d_1 \in R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), expand $\Pac(a_0, a_1, a_2)\Pac(b_0, b_1, b_2) = a_0^3 b_0^3 + T(a_0^3 b_1^3 + a_1^3 b_0^3) + T^2(a_2^3 b_0^3 + a_1^3 b_1^3 + a_0^3 b_2^3) + T^3(a_1^3 b_2^3 + a_2^3 b_1^3) + T^4 a_2^3 b_2^3$. Since $D_2$ is $\F_3$-linear and $D_2(T^{3k + r} u^3) = \binom{3k + r}{2} T^{3k + r - 2} u^3$ equals $T^{3k} u^3$ when $r = 2$ and $0$ when $r \in \{0, 1\}$ (noting $\binom{3k}{2} \equiv \binom{3k+1}{2} \equiv 0 \pmod{3}$ and $\binom{3k+2}{2} \equiv 1 \pmod{3}$), applying $D_2$ leaves $(a_2^3 b_0^3 + a_1^3 b_1^3 + a_0^3 b_2^3) = (a_2 b_0 + a_1 b_1 + a_0 b_2)^3$. Because $R$ is an integral domain, a cube vanishes if and only if its base vanishes. Similarly, $D_1(\Pac(a_0, a_1, a_2)) = a_1^3 + 2 T a_2^3 = a_1^3 - T a_2^3$, so
+\begin{align*}
+  W\bigl(\Pac(a), \Pac(b)\bigr)
+  &= (a_0^3 + T a_1^3 + T^2 a_2^3)(b_1^3 - T b_2^3) - (a_1^3 - T a_2^3)(b_0^3 + T b_1^3 + T^2 b_2^3) \\
+  &= (a_0^3 b_1^3 - a_1^3 b_0^3) + T(a_2^3 b_0^3 - a_0^3 b_2^3) + T^2(a_1^3 b_2^3 - a_2^3 b_1^3),
+\end{align*}
+which equals $\Pac(a_0 b_1 - a_1 b_0,\, a_2 b_0 - a_0 b_2,\, a_1 b_2 - a_2 b_1)$ since $(x - y)^3 = x^3 - y^3$ in characteristic $3$.
+
+For (b), the Leibniz rule gives $D(w^3) = w D(w^2) + D(w) w^2 = 3 w^2 D(w) = 0$. Thus $D(F_1 + \pi L_1 w^3) = D(F_1) + D(\pi L_1) w^3$, and substituting into $W_D(\pi L_1, F_1 + \pi L_1 w^3)$ cancels $(\pi L_1) D(\pi L_1) w^3$. Expanding $L_1^2 W_D(\pi L_2, F_2) - L_2^2 W_D(\pi L_1, F_1)$ and substituting $D(h) = L_1 D(F_2) + D(L_1) F_2 - L_2 D(F_1) - D(L_2) F_1$ together with $D(\pi L_1 L_2) = D(\pi) L_1 L_2 + \pi D(L_1) L_2 + \pi L_1 D(L_2)$ yields $(\pi L_1 L_2) D(h) - D(\pi L_1 L_2)(L_1 F_2 - L_2 F_1) = W_D(\pi L_1 L_2, h)$.
+
+For (c), let $g := \gcd(z_1, z_2)$ in $\mathcal{E}$. Choose B\'ezout coefficients $u_1, u_2 \in \mathcal{E}$ with $u_1(z_1 / g) + u_2(z_2 / g) = 1$ (taking $(z_1/g, z_2/g) := (1, 0)$ if $z_1 = z_2 = 0$, in which case $z_0$ is a unit), and then $v_0, v_1 \in \mathcal{E}$ with $v_0 g + v_1 z_0 = 1$ by primitivity of $(z_0, z_1, z_2)$. Composing the resulting two unimodular $2 \times 2$ blocks produces $M \in \mathrm{SL}_3(\mathcal{E})$ whose cofactor row along the first column is $(z_2, z_1, z_0)$; Laplace expansion gives $\det M = 1$, orthogonality of columns $2$ and $3$ to $(z_2, z_1, z_0)$, and the cross-product identity. Over $R = \F_3[T]$, two-dimensional polynomial lattice reduction cancels top-degree dependencies between $b^{(1)}$ and $b^{(2)}$ until their leading coefficient vectors are linearly independent, giving $u + w = \max_i \degp z_i = \lfloor a / 3\rfloor$ and $\Pac(c b^{(1)} + d_1 b^{(2)}) = c^3 \Pac(b^{(1)}) + d_1^3 \Pac(b^{(2)})$.
+\end{proof}
+
+\subsection{Moving derivatives and the static-axis obstruction}
+
+Before passing to Fourier analysis, we verify why the moving basis $(L, K) := (\Pac(b^{(1)}), \Pac(b^{(2)}))$ of Lemma~\ref{lem:wronskian-pack}(c) cannot be replaced by a static Wronskian against $T$, and why a single cubic differencing axis fails for three-point fixed shifts.
+
+\begin{proposition}\label{prop:obstruction}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every $a, b, c \in R$, the packed polynomial $F := \Pac(a, b, c) = a^3 + T b^3 + T^2 c^3$ satisfies $D_1(F) = b^3 - T c^3$, $F - T D_1(F) = a^3 - T^2 c^3$, and $W(T, F) = -(a^3 - T^2 c^3)$, independent of $b$.
+  \item Setting $A := T^2 + T + 1$, $g_0 := A^3 + T^2$, and $g_1 := A^3 + T + T^2$ in $\M_6$, one has $W(T, g_0) = W(T, g_1)$, $T \mid D_1(g_0)$, $T \nmid D_1(g_1)$, $\mu(g_0) = -1$, and $\mu(g_1) = +1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) follows immediately from $D_1(a^3) = D_1(b^3) = D_1(c^3) = 0$, $D_1(T) = 1$, and $D_1(T^2) = 2 T = -T$ in $\F_3[T]$, whence $W(T, F) = T D_1(F) - F = -(a^3 - T^2 c^3)$. For (b), $g_0 = \Pac(A, 0, 1)$ and $g_1 = \Pac(A, 1, 1)$ share $a = A$ and $c = 1$, so $W(T, g_0) = W(T, g_1)$ by (a). Moreover $D_1(g_0) = -T$ is divisible by $T$, whereas $D_1(g_1) = 1 - T$ is not divisible by $T$. Factoring over $\F_3[T]$ gives $g_0 = T^6 + 2 T^2 + 1$ (irreducible of degree $6$, so $\mu(g_0) = -1$) and $g_1 = (T^2 + 1)(T^4 + 2 T^2 + T + 1)$ (product of two distinct irreducibles of degrees $2$ and $4$, so $\mu(g_1) = +1$).
+\end{proof}
+
+\begin{example}\label{ex:3pt-deficit}
+Consider three fixed shifts $h_0 := 0, h_1 := 1, h_2 := 2$ at degree $n = 7$ along a single irreducible axis $\pi := T^2 + 1$ ($\degp \pi = 2$), which affords $m_0 := \lceil(7 - 2)/3\rceil = 2$ cubic shift parameters $w \in \V_{m_0}$ in $f \mapsto f + \pi w^3$. Evaluating on $f := T^7 + T^4 + 2 T^3 + 2 T \in \M_7$ yields three squarefree shifts $f + h_i$ coprime to $\pi$, whose Wronskians $C_i := W(\pi, f + h_i)$ have monic irreducible degree profiles $(2, 3, 3)$, $(1, 7)$, and $(1, 7)$, with $\prod_{i=0}^2 C_i$ squarefree. The rough prime factors of degree greater than $2$ contribute total modulus degree $R := 3 + 3 + 7 + 7 = 20$, exceeding the four-moment Burgess capacity $4 m_0 = 8$ by $12$ degrees (asymptotically a $+1.0 n$ deficit: $3 n$ of Wronskian modulus against $4(n/3) + 2(n/3) = 2 n$ of single-axis analytic capacity).
+\end{example}
+
+\subsection{Four-dimensional value-derivative jets and short-box dual dimension}
+
+In the bilinear dual sum of Section~\ref{sec:torus}, the two packed basis polynomials $L := \Pac(b^{(1)})$ and $K := \Pac(b^{(2)})$ vary over boxes of heights $b - u - 1$ and $b - w - 1$, meaning $b^{(1)} \in \V_{b - u}^3$ and $b^{(2)} \in \V_{b - w}^3$. Modulo a squarefree polynomial $Q$ of degree $g_0$, each triple $b^{(j)} \pmod{Q}$ initially appears to occupy $3 g_0$ dimensions ($6 g_0$ in total). However, the local Wronskian $Z = L K' - L' K \pmod{Q}$ and residue phase $[U / Z^2]_{Q^2}$ depend on $(L, K)$ modulo $Q$ exclusively through the four-dimensional value-derivative jet
+\[
+  \mathcal{J}_Q(L, K) := \bigl(L \bmod Q,\; D_1(L) \bmod Q,\; K \bmod Q,\; D_1(K) \bmod Q\bigr) \in (R / (Q))^4.
+\]
+Crucially, because $L = (b^{(1)}_0)^3 + T(b^{(1)}_1)^3 + T^2(b^{(1)}_2)^3$ has degree $< 3(b - u)$, Poisson completion of $\mathcal{J}_Q(L, K)$ over short boxes saves a factor of $2/3$ in the dual frequency support compared with completing six raw coordinates.
+
+\begin{lemma}\label{lem:short-box-dual}
+For all natural numbers $b, u, w \in \mathbb{N}$ (with truncated subtraction on $\mathbb{N}$), the short-box four-dimensional jet dual support satisfies
+\[
+  \bigl(2 b - (3 u + 3)\bigr) + \bigl(2 b - (3 w + 3)\bigr) \le 3\bigl(b - (u + 1)\bigr) + 3\bigl(b - (w + 1)\bigr).
+\]
+More precisely, for a modulus $Q$ of degree $g_0$ and packed polynomials $L \in \Pac(\V_{b - u}^3)$, $K \in \Pac(\V_{b - w}^3)$, the dual annihilator of $\Pac(\V_{b - u}^3) \times \Pac(\V_{b - w}^3)$ in the $4 g_0$-dimensional jet space $(R/(Q))^4$ has $\F_3$-dimension at most $\max(0, 2 g_0 - 3(b - u)) + \max(0, 2 g_0 - 3(b - w))$ on each single modulus $Q$ (and $\max(0, 4 g_0 - 3(b - u)) + \max(0, 4 g_0 - 3(b - w))$ across a paired modulus of degree $2 g_0$).
+\end{lemma}
+
+\begin{proof}
+Since $2 b - 3 u - 3 \le 3 b - 3 u - 3 = 3(b - (u + 1))$ and $2 b - 3 w - 3 \le 3(b - (w + 1))$ in $\mathbb{N}$, adding the two inequalities gives the stated natural-number bound. For the dual dimension count, the map $\Phi_Q : R^3 \to (R/(Q))^2$ defined by $\Phi_Q(a_0, a_1, a_2) := (\Pac(a_0, a_1, a_2) \bmod Q,\; D_1(\Pac(a_0, a_1, a_2)) \bmod Q) = (a_0^3 + T a_1^3 + T^2 a_2^3 \bmod Q,\; a_1^3 - T a_2^3 \bmod Q)$ is twisted-linear over the Frobenius automorphism on $\F_3$. A dual functional $(\xi_0, \xi_1) \in (R/(Q))^2$ vanishes on $\Phi_Q(\V_m^3)$ if and only if the unique polynomial $\Xi \in \V_{2 g_0}$ representing $\xi_0(F) + \xi_1(D_1(F)) = [T^{-1}](\Xi F / Q^2)$ annihilates all $a_0^3 + T a_1^3 + T^2 a_2^3$ of degree $< 3 m$, which imposes $\min(2 g_0, 3 m)$ linearly independent coefficient conditions on the $2 g_0$ coefficients of $\Xi$, leaving $\max(0, 2 g_0 - 3 m)$ free $\F_3$-parameters on each factor $m \in \{b - u, b - w\}$.
+\end{proof}
+
+\begin{example}\label{ex:jet-dual}
+Take the two distinct degree-$2$ irreducibles $P_1 := T^2 + 1$ and $P_2 := T^2 + T + 2$ ($Q := P_1 P_2$, $\degp Q = 4$), and let $L, K$ range over $\V_6 = \Pac(\V_2^3)$ ($729$ polynomials each). The simple-root condition $P_1 \mid L$, $P_1 \nmid D_1(L)$ selects $81 - 9 = 72$ polynomials $L \in \V_6$, and similarly $P_2 \mid K$, $P_2 \nmid D_1(K)$ selects $72$ polynomials $K \in \V_6$, so the zero-frequency product prediction is $72^2 / 3^{16} = 5184 / 3^{16}$. Exact evaluation of the coupled four-dimensional jet transform over $(R/(Q^2))^2$ yields $4374 / 3^{16}$ instead (a discrepancy of $-810 / 3^{16} \ne 0$), confirming that nonzero dual frequencies in $(R/(Q))^4$ occur in the short-box regime and must be bounded explicitly via Laurent torus sums.
+\end{example}
+
+\section{Local torus orbits, Laurent exponential sums, and two-stage witnesses}\label{sec:torus}
+
+\subsection{Local scaling orbits and two-dimensional Laurent sums}
+
+Once Cauchy--Schwarz is applied to the Wronskian $Z$ first and the prime-factor restriction on $Z$ is dropped to expand $(b^{(1)}, b^{(2)})$ to a full product box, rescaling $(b^{(1)}, b^{(2)}) \mapsto l_0(b^{(1)}, b^{(2)}) \pmod{P}$ by a unit $l_0 \in K^\times$ of the residue field $K := R / (P)$ multiplies $Z = \Pac(b^{(1)} \times b^{(2)})$ by $l_0^6$ and $V = c^3 L + d_1^3 K$ by $l_0^3$. Consequently, at an unshared prime $P \mid Y$, $P \nmid Z$, the residue phase of $U / Z^2 \pmod{P^2}$ scales by $l_0^3 / (l_0^6)^2 = l_0^{-9}$. In characteristic other than $3$, a ninth-power map can collapse $K^\times$ onto a subgroup of index $9$; in characteristic $3$, by contrast, $9 = 3^2$ is a pure Frobenius power.
+
+\begin{lemma}\label{lem:orbit-minus-one}
+Let $K$ be a finite field with $\operatorname{char}(K) = 3$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item The cube map $x \mapsto x^3$ is a field automorphism of $K$; for every $A, B \in K$ with $B \ne 0$, there exists a unique $t \in K$ such that $A + B w^3 = B(w + t)^3$ for all $w \in K$.
+  \item The map $u \mapsto u^{-9}$ is a bijection of $K^\times$ onto itself, and for every nontrivial additive character $\psi : K \to \C^\times$ and every $z \in K^\times$,
+  \[
+    \sum_{u \in K^\times} \psi(z u^{-9}) = -1.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In characteristic $3$, $(x - y)^3 = x^3 - y^3$, so $x \mapsto x^3$ is injective and hence bijective on the finite set $K$. Setting $t$ to the unique element of $K$ with $t^3 = A B^{-1}$ gives $B(w + t)^3 = B(w^3 + t^3) = A + B w^3$, and uniqueness follows because $B(0 + t)^3 = A$ fixes $t^3 = A B^{-1}$. For (b), $u \mapsto u^{-9} = ((u^3)^3)^{-1}$ is the composition of two bijections and field inversion on $K^\times$. Reindexing $v := z u^{-9}$ over $K^\times$ yields $\sum_{u \in K^\times}\psi(z u^{-9}) = \sum_{v \in K^\times}\psi(v) = \sum_{v \in K}\psi(v) - \psi(0) = 0 - 1 = -1$ by character orthogonality.
+\end{proof}
+
+At nonzero dual jet frequencies $(\alpha_0, \alpha_1, \beta_0, \beta_1) \in K^4 \setminus \{0\}$, eliminating the linear fiber over $\det\begin{psmallmatrix} L & K \\ L' & K'\end{psmallmatrix} = Z \in K^\times$ reduces the four-dimensional local Fourier transform of $\psi(z L / Z^2)$ or $\psi(z L' / Z^2)$ to a two-dimensional Laurent exponential sum on $(K^\times)^2$ with phase $f_{\kappa, a_0, b_0}(s, t) := \kappa / (s^2 t) + a_0 s + b_0 t$ (or its $(s, t)$-transpose $\kappa / (s t^2) + a_0 s + b_0 t$). Its Newton polygon $\Delta(f)$ is the triangle in $\R^2$ with vertices $v_1 := (1, 0)$, $v_2 := (0, 1)$, and $v_3 := (-2, -1)$.
+
+\begin{lemma}[Lin--Wan~\cite{LinWan2024}]\label{lem:lin-wan}
+Let $K$ be a finite field of characteristic $3$ and cardinality $q := \lvert K\rvert$, and let $\psi : K \to \C^\times$ be a nontrivial additive character.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item The vertices $v_1 = (1, 0)$, $v_2 = (0, 1)$, $v_3 = (-2, -1)$ satisfy $\det(v_1, v_2) = 1 \not\equiv 0 \pmod{3}$, $\det(v_2, v_3) = -2 \not\equiv 0 \pmod{3}$, $\det(v_3, v_1) = -1 \not\equiv 0 \pmod{3}$, $2\,\mathrm{Area}(\Delta(f)) = \det(v_2 - v_1, v_3 - v_1) = 4$, and $2 v_1 + v_2 + v_3 = (0, 0)$.
+  \item In the degenerate case $b_0 = 0$ with $\kappa \in K^\times$ and arbitrary $a_0 \in K$,
+  \[
+    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s^2 t} + a_0 s\right)\right\rvert \le q.
+  \]
+  \item In the nondegenerate case $\kappa, a_0, b_0 \in K^\times$,
+  \[
+    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s^2 t} + a_0 s + b_0 t\right)\right\rvert \le 4 q, \qquad
+    \left\lvert\sum_{s \in K^\times}\sum_{t \in K^\times} \psi\!\left(\frac{\kappa}{s t^2} + a_0 s + b_0 t\right)\right\rvert \le 4 q.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is an exact integer determinant evaluation: $\det\begin{psmallmatrix}-1 & -3 \\ 1 & -1\end{psmallmatrix} = 1 - (-3) = 4$. For (b), fix any $s \in K^\times$; as $t$ ranges over $K^\times$, $u := \kappa / (s^2 t)$ ranges bijectively over $K^\times$, so the inner sum over $t$ equals $\sum_{u \in K^\times}\psi(u) = -1$. Summing over $s \in K^\times$ and applying the triangle inequality gives $\lvert -\sum_{s \in K^\times}\psi(a_0 s)\rvert \le q - 1 < q$. For (c), by (a) the origin $(0, 0)$ lies strictly in the interior of $\Delta(f)$ (with positive barycentric weights $(1/2, 1/4, 1/4)$) and none of the three facet determinants is divisible by $\operatorname{char}(K) = 3$, so $f_{\kappa, a_0, b_0}$ is nondegenerate with respect to every facial restriction in characteristic $3$. By Theorem~2.3 of Lin and Wan~\cite{LinWan2024}, the associated $L$-function on $(K^\times)^2$ is a polynomial of degree $2\,\mathrm{Area}(\Delta(f)) = 4$ whose reciprocal roots have complex modulus $\le q^{1/2} \cdot q^{1/2} = q$, giving the bound $4 q$; interchanging $s$ and $t$ gives the second inequality.
+\end{proof}
+
+\subsection{Two-stage prime witnesses and shared-prime collapse}
+
+A single-group prime witness testing $Z \mid W(\pi D, f)$ encounters a variance barrier at $d + e = n / 24$. To reach $18(d + e) < n$, we test two disjoint prime-degree bands simultaneously: Group~1 witnesses $Z \mid W(\pi D, f)$ of total degree $a := s + \Delta_0 - v_0$ and Group~2 witnesses $Y \mid W(\pi \lambda M, \lambda f + h)$ of total degree $v_0$, where $s \approx 2 n / 3$ is the dual completion capacity and $\Delta_0 \approx 2(d + e)$ is the excess degree above $s$. When expanding $\mathbb{E}_{b^{(1)}, b^{(2)}}\lvert F(b^{(1)}, b^{(2)})\rvert^2$, two candidate Group~2 divisors $Y, \widetilde{Y}$ may share a divisor $G := \gcd(Y, \widetilde{Y})$ of degree $g \le v_0$. In characteristic $3$, any shared prime divisor of $G$ forces raw (uncurbed) linear dependence between the coefficient pairs $(c, d_1)$ and $(\tilde{c}, \tilde{d}_1)$.
+
+\begin{lemma}\label{lem:two-group-variance}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Over any field $K$ of characteristic $3$, if $c, d_1, \tilde{c}, \tilde{d}_1, R_1, R_2 \in K$ satisfy $c^3 R_1 + d_1^3 R_2 = 0$ and $\tilde{c}^3 R_1 + \tilde{d}_1^3 R_2 = 0$ with $(R_1, R_2) \ne (0, 0)$, then $c \tilde{d}_1 - \tilde{c} d_1 = 0$. Moreover, if $R_1 \ne 0$ and $R_2 \ne 0$, then $(R_2^3 c^3 = R_1^3 \tilde{c}^3 \;\text{and}\; R_2^3 d_1^3 = R_1^3 \tilde{d}_1^3)$ holds if and only if $(R_2 c = R_1 \tilde{c} \;\text{and}\; R_2 d_1 = R_1 \tilde{d}_1)$.
+  \item For all integers $v, \Delta, b, g, h_0 \in \Z$ satisfying $0 \le b \le \Delta \le v$ and $0 \le h_0 \le g \le v$, set $C_\pm := v + \Delta \pm b$ and $L_\pm := \max(0, 2 v - 4 g \pm 3 b)$. Then
+  \begin{align*}
+    4\Delta - 4 b - 4 v + 4 h_0 - \min(2 h_0, C_+) - \min(2 h_0, C_-) &\le 2(\Delta - v), \\
+    4\Delta - 4 b - 2(v + \Delta - b) + \max(0, 3 b - 2 v) &\le 2(\Delta - v),
+  \end{align*}
+  and whenever $L_+ > 0$, both $4\Delta - 4 b - 8 v + 4 g + 2 h_0 + L_+ + L_- \le 2(\Delta - v)$ and $4\Delta - 4 b - 6 v + 2 g + 2 h_0 + L_+ \le 2(\Delta - v)$. Furthermore, for every integer $0 \le d_0 \le v - \Delta$, one has $\max(0, 3 b - 2 v + 2 d_0) \le b$.
+  \item For rational parameters $\Delta_0 > 0$ and $v_0, s, l_1 \in \Q$ satisfying $\Delta_0 < v_0 < (s - \Delta_0 - 4 l_1) / 5$, define $a := s + \Delta_0 - v_0$ and $d_0 := \max(0, 3 v_0 - a / 2 + 2 l_1)$. Then $a > 4 v_0 + 2 \Delta_0 + 4 l_1$ and $0 \le d_0 < v_0 - \Delta_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), eliminating $(R_1, R_2) \ne (0, 0)$ between the two linear equations in $K$ gives $(c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3) R_j = 0$ for $j \in \{1, 2\}$, so $c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3 = 0$. Since $\operatorname{char}(K) = 3$, $(c \tilde{d}_1 - \tilde{c} d_1)^3 = c^3 \tilde{d}_1^3 - \tilde{c}^3 d_1^3 = 0$, whence $c \tilde{d}_1 - \tilde{c} d_1 = 0$. Similarly, $(R_2 c - R_1 \tilde{c})^3 = R_2^3 c^3 - R_1^3 \tilde{c}^3$ in characteristic $3$.
+
+For (b), consider the first expression $E_0$. Since $C_- \le C_+$, splitting into the three cases $2 h_0 \le C_-$ (giving $E_0 = 4\Delta - 4 b - 4 v \le 2(\Delta - v)$ because $\Delta \le v$ and $b \ge 0$), $C_- < 2 h_0 \le C_+$ (giving $E_0 = 3\Delta - 3 b - 5 v + 2 h_0 \le 3\Delta - 3 b - 3 v \le 2(\Delta - v)$ since $h_0 \le v$ and $\Delta \le v$), and $2 h_0 > C_+$ (giving $E_0 = 2\Delta - 4 b - 6 v + 4 h_0 \le 2\Delta - 2 v$ since $h_0 \le v$) establishes $E_0 \le 2(\Delta - v)$. For the parallel-locus bound $E_\parallel := 2\Delta - 2 b - 2 v + \max(0, 3 b - 2 v)$, if $3 b \le 2 v$ then $E_\parallel = 2(\Delta - v) - 2 b \le 2(\Delta - v)$, while if $3 b > 2 v$ then $E_\parallel = 2\Delta + b - 4 v \le 3\Delta - 4 v \le 2(\Delta - v)$ since $b \le \Delta \le v$. When $L_+ > 0$, we have $L_+ = 2 v - 4 g + 3 b$, so $E_2 := 4\Delta - 4 b - 6 v + 2 g + 2 h_0 + L_+ = 4\Delta - b - 4 v + 2(h_0 - g) \le 4\Delta - 4 v \le 2(\Delta - v)$ because $h_0 \le g$, $b \ge 0$, and $\Delta \le v$. For $E_1 := 4\Delta - 4 b - 8 v + 4 g + 2 h_0 + L_+ + L_-$, if $L_- = 0$ then $E_1 = E_2 + 2(g - v) \le E_2 \le 2(\Delta - v)$ since $g \le v$, while if $L_- = 2 v - 4 g - 3 b > 0$ then $E_1 = 4\Delta - 4 b - 4 v + 2(h_0 - 2 g) \le 4\Delta - 4 v \le 2(\Delta - v)$ since $h_0 \le g$. Finally, for $0 \le d_0 \le v - \Delta$ and $b \le \Delta$, $3 b - 2 v + 2 d_0 \le b + 2(\Delta - v + d_0) \le b$.
+
+For (c), $5 v_0 < s - \Delta_0 - 4 l_1$ gives $s + \Delta_0 - v_0 > 4 v_0 + 2 \Delta_0 + 4 l_1$, i.e., $a > 4 v_0 + 2 \Delta_0 + 4 l_1$. Dividing by $2$ yields $a / 2 > 2 v_0 + \Delta_0 + 2 l_1$, so $3 v_0 - a / 2 + 2 l_1 < v_0 - \Delta_0$; since $v_0 - \Delta_0 > 0$, $d_0 = \max(0, 3 v_0 - a / 2 + 2 l_1)$ satisfies $0 \le d_0 < v_0 - \Delta_0$.
+\end{proof}
+
+\subsection{Macroscopic and fixed-progression exponential bounds}
+
+We now assemble Lemmas~\ref{lem:wronskian-pack}, \ref{lem:short-box-dual}, \ref{lem:orbit-minus-one}, \ref{lem:lin-wan}, and~\ref{lem:two-group-variance} to prove Theorem~\ref{thm:macro} and Corollary~\ref{cor:pointwise}.
+
+\begin{theorem}\label{thm:macro}
+Let $\eta \in (0, 1)$ and $A \ge 0$. There exist constants $C > 0$ and $c > 0$, depending only on $\eta$ and $A$, such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every unitary additive character $\psi \in \widehat{\mathcal{A}}$:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Whenever $d, e \ge 0$ satisfy $18(d + e) \le (1 - \eta)n$ and $w : \M_d \times \M_e \to \C$ satisfies $\lvert w(D, M)\rvert \le (\tau(D)\tau(M))^A$ for all $(D, M) \in \M_d \times \M_e$, one has $\lvert S_{d,e}(\psi; h, \lambda, w)\rvert \le C \cdot 3^{-c n}$.
+  \item Whenever $d, e \ge 0$ satisfy $19(d + e) + 6\min(d, e) \le (1 - \eta)n$ and $(D, M) \in \M_d \times \M_e$ satisfies $\gcd(D, M) = \gcd(D M, h) = 1$, one has $\lvert P_{D,M}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish the fixed-progression bound (b) first and then deduce the macroscopic bound (a). Without loss of generality assume $e \le d$ (interchanging $f \leftrightarrow \lambda f + h$ when $d < e$ multiplies $\psi(f - T^n)$ by a constant of modulus $1$). Set $N_0 := n - d - e$, choose a prime-axis degree $r := \lfloor \kappa \eta n\rfloor$ with $\kappa > 0$ small, and let $m := \lceil(N_0 - r)/3\rceil$ and $s := N_0 - m = \tfrac{2}{3}(n - d - e) + O(r)$.
+
+For a monic irreducible $\pi \in \M_r$ with $\pi \nmid D M h$, define $F_1(X) := M X + a_*$ and $F_2(X) := \lambda D X + a_D$ for $X \in \M_{N_0}$, so that $M a_D - \lambda D a_* = h$. By Lemma~\ref{lem:wronskian-pack}(b), the two Wronskians $C_1(X) := W(\pi M, F_1(X))$ and $C_2(X) := W(\pi \lambda D, F_2(X))$ are invariant under cubic shifts $X \mapsto X + \pi w^3$ ($w \in \V_m$) and satisfy
+\[
+  M^2 C_2(X) - (\lambda D)^2 C_1(X) = W(\pi \lambda D M, h) \ne 0,
+\]
+because $\pi \nmid D M h$ ensures a simple pole of $h / (\pi \lambda D M)$ at $\pi$. Let $\Delta_0 := 2(d + e) + 10 r$ and $l_1 := e = \min(d, e)$. Under $19(d + e) + 6 e \le (1 - \eta)n$,
+\[
+  s - 6 \cdot 2(d + e) - 4 e = \frac{2(n - d - e)}{3} - 12(d + e) - 4 e + O(r) = \frac{2}{3}\bigl(n - 19(d + e) - 6 e\bigr) + O(r) \ge \frac{2\eta}{3}n + O(r).
+\]
+Hence the open interval $\bigl(\Delta_0,\, (s - \Delta_0 - 4 l_1)/5\bigr)$ of Lemma~\ref{lem:two-group-variance}(c) has length $\ge (\eta / 10)n$ for $\kappa$ sufficiently small, allowing us to choose an integer Group~2 witness degree $v_0$ inside it and set the Group~1 witness degree to $a := s + \Delta_0 - v_0$.
+
+Inserting the normalized two-group prime-witness weight testing $Z \mid C_1(X)$ ($\degp Z = a$) and $Y \mid C_2(X)$ ($\degp Y = v_0$) over disjoint prime-degree bands in $[r/10, r/2]$, we bound its $L^2(\M_{N_0})$ distance to $1$ by dual Fourier expansion. High-rank frequencies contribute $O(3^{-c_1 r})$ by Hankel rank stratification of $\xi(\pi \V_m^3) = 0$. At each of the $3^{O(k)}$ low-rank frequencies ($k := \lfloor r / 1000\rfloor$), expressing $Z = \Pac(z_0, z_1, z_2)$ in its reduced unimodular basis $(b^{(1)}, b^{(2)})$ of Lemma~\ref{lem:wronskian-pack}(c) ($u + w = \lfloor a / 3\rfloor$), we apply Cauchy--Schwarz over $Z$ first and drop the prime-band restriction on $Z$ to sum $(b^{(1)}, b^{(2)})$ over the full box $\V_{b_0 - u}^3 \times \V_{b_0 - w}^3$. In the expanded square over $(Y, \widetilde{Y})$, any shared prime factor of $G := \gcd(Y, \widetilde{Y})$ divides the uncurbed cross-determinant $K_0 := c \tilde{d}_1 - \tilde{c} d_1$ on the non-parallel locus by Lemma~\ref{lem:two-group-variance}(a). At unshared primes $P \mid Y / G$, rescaling $(b^{(1)}, b^{(2)}) \mapsto l_0(b^{(1)}, b^{(2)}) \pmod{P}$ induces the exact mean $-1 / (\lvert P\rvert - 1)$ at zero jet frequency by Lemma~\ref{lem:orbit-minus-one}(b), while nonzero four-dimensional jet frequencies (supported on short dual boxes by Lemma~\ref{lem:short-box-dual}) are bounded by $q_P$ in the degenerate case and $4 q_P$ in the nondegenerate case by Lemma~\ref{lem:lin-wan}(b)--(c). Summing over all degree strata $(g, h_0, b)$ via Lemma~\ref{lem:two-group-variance}(b)--(c) caps every variance exponent strictly below $2(\Delta_0 - v_0) - c_2 r$, establishing exponential $L^2$ approximation of the witness weight.
+
+On each surviving cubic shift coset $X_0 + \pi \V_m^3$, characteristic-three Pellet's formula~\cite{ConradPellet} expresses $\mu(F_i(X_0 + \pi w^3))$ up to a coset-constant sign as $\prod_{P^\nu \parallel C_i(X_0)} \chi_P(F_i(X_0 + \pi w^3))^\nu$, where $\chi_P$ is the quadratic residue character modulo $P$. Because $Z \mid C_1(X_0)$ and $Y \mid C_2(X_0)$ extract $t := a + v_0 = s + \Delta_0$ degrees of controlled small prime factors, the residual rough modulus has total degree at most $2(n - d) + 2(n - e) + O(r) - t < 4 m - c_3 r$. Applying Lemma~\ref{lem:orbit-minus-one}(a) to rewrite each local factor $F_i(X_0) + \pi L_i w^3$ as a shifted cube modulo $P$ and completing the character moments~\cite{Burgess1963} over $w \in \V_m$ yields $\lvert P_{D,M}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$, proving (b).
+
+For (a), instead of freezing $(D, M)$ prior to the dual completion, we retain the full variable $f \in \M_n$ ($N_0 = n$, $s = \tfrac{2}{3}n + O(r)$, $l_1 = 0$) and incorporate the divisor factorizations $D \mid f$, $M \mid (\lambda f + h)$ together with the bounded weight $w(D, M)$ ($\lvert w(D, M)\rvert \le (\tau(D)\tau(M))^A = 3^{o(n)}$) inside the witness-weighted sum. Setting $l_1 = 0$ and replacing $n - d - e$ by $n$ in the two-group window condition $s > 6 \cdot 2(d + e) + 4 l_1$ transforms the degree constraint into $\tfrac{2}{3}n > 12(d + e)$, i.e., $18(d + e) < n$. Under $18(d + e) \le (1 - \eta)n$, the witness window $(\Delta_0, (s - \Delta_0)/5)$ has length $\ge (\eta / 9)n$, and Cauchy--Schwarz absorbs $(\tau(D)\tau(M))^A$ into half of the exponential saving $3^{-c n}$.
+\end{proof}
+
+\begin{corollary}\label{cor:pointwise}
+There exist absolute constants $C_0 > 0$ and $c_0 > 0$ such that for every integer $n \ge 1$, every sign $\lambda \in \{+1, -1\}$, every nonzero target $h \in R$ with $\lambda \M_n + h = \M_n$, and every $\psi \in \widehat{\mathcal{A}}$, one has $\lvert C_n(\psi; h, \lambda)\rvert \le C_0 \cdot 3^{-c_0 n}$.
+\end{corollary}
+
+\begin{proof}
+At $d = e = 0$, Theorem~\ref{thm:macro}(a) with $\eta := 1/2$ and $w := 1$ gives $\lvert S_{0,0}(\psi; h, \lambda)\rvert \le C \cdot 3^{-c n}$. In $C_n(\psi; h, \lambda) - S_{0,0}(\psi; h, \lambda)$, any nonzero summand has $g_0 := \gcd(f, h)$ monic, nonconstant, and squarefree (since $\mu(f) = 0$ otherwise). Set $\varepsilon_0 := 1/100$. Divisors $g_0 \mid h$ with $\degp g_0 > \varepsilon_0 n$ contribute at most $3^{-n}\sum_{g_0 \mid h,\, \degp g_0 > \varepsilon_0 n} 3^{n - \degp g_0} \le \tau(h)\,3^{-\varepsilon_0 n} \ll 3^{-\varepsilon_0 n / 2}$. For each squarefree $g_0 \mid h$ with $1 \le \degp g_0 \le \varepsilon_0 n$, writing $f = g_0 f_0$ ($f_0 \in \M_{n - \degp g_0}$) yields $\lambda f + h = g_0(\lambda f_0 + h / g_0)$, so $\mu(f)\mu(\lambda f + h) = \mu(f_0)\mu(\lambda f_0 + h / g_0)$ whenever $\gcd(f_0, h) = \gcd(\lambda f_0 + h / g_0, g_0) = 1$ and $0$ otherwise. Expanding $\mathbf{1}_{\gcd(\lambda f_0 + h / g_0, g_0) = 1} = \sum_{E \mid g_0,\, E \mid (\lambda f_0 + h/g_0)} \mu(E)$ reduces the inner sum over $f_0 \in \M_{n - \degp g_0}$ to $\tau(g_0)$ instances of Theorem~\ref{thm:macro}(a)--(b) on degree $n - \degp g_0 \ge (99/100)n$, contributing $O(\tau(h)\max_{g_0\mid h}\tau(g_0)\,3^{-c' n}) = O(3^{-c_0 n})$.
+\end{proof}
+
+\begin{example}\label{ex:macro}
+We evaluate Definition~\ref{def:model} and Theorem~\ref{thm:macro} in two concrete regimes.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \emph{Exact degree-$5$ correlations.} Let $n = 5$, so $\lvert\M_5\rvert = 3^5 = 243$, and let $\psi_1 \in \widehat{\mathcal{A}}$ be the nontrivial character $\psi_1(\sum_j u_j T^j) := \zeta_3^{u_0 + u_1}$ ($\zeta_3 := e^{2\pi i / 3}$). Direct enumeration over all $243$ monic degree-$5$ polynomials gives:
+  \begin{itemize}[nosep]
+    \item For the twin-prime shift $h = 1, \lambda = +1$: $C_5(1; 1, +1) = \tfrac{36}{243} = \tfrac{4}{27} \approx 0.1481$ and $\lvert C_5(\psi_1; 1, +1)\rvert^2 = \tfrac{7}{6561} \approx 0.0011$.
+    \item For the degree-$2$ shift $h = T^2 + T, \lambda = +1$: $C_5(1; T^2 + T, +1) = -\tfrac{15}{243} = -\tfrac{5}{81} \approx -0.0617$, $\lvert C_5(\psi_1; T^2 + T, +1)\rvert^2 = \tfrac{1}{2187} \approx 0.0005$, and at divisor level $(d, e) = (1, 1)$ the bilinear sum vanishes identically: $S_{1,1}(1; T^2 + T, +1) = 0$.
+    \item For the Goldbach reflection target $h = 2 T^5, \lambda = -1$ (so $g(f) = 2 f + 2 T^5 \in \M_5$ and $f + g(f) = 2 T^5$): $C_5(1; 2 T^5, -1) = \tfrac{42}{243} = \tfrac{14}{81} \approx 0.1728$ and $\lvert C_5(\psi_1; 2 T^5, -1)\rvert^2 = \tfrac{16}{6561} \approx 0.0024$.
+  \end{itemize}
+  \item \emph{Macroscopic versus fixed-progression budget at $n = 180$.} Take $n = 180$ and margin $\eta = 1/10$, so $(1 - \eta)n = 162$. Theorem~\ref{thm:macro}(a) covers all pairs $(d, e)$ with $d + e \le 9$, including the diagonal point $(d, e) = (4, 4)$ ($18 \cdot 8 = 144 \le 162$) and asymmetric pairs such as $(9, 0)$. By contrast, along an individual pre-fixed progression $(D, M)$, Theorem~\ref{thm:macro}(b) requires $19(d + e) + 6\min(d, e) \le 162$, which at $d = e = 4$ evaluates to $19 \cdot 8 + 6 \cdot 4 = 176 > 162$ and restricts the diagonal to $d = e \le 3$ ($25 \cdot 3 = 75 \le 162$). Absorbing $(D, M)$ into the post-summed variables therefore strictly enlarges the admissible diagonal at $n = 180$ from $d = 3$ to $d = 4$.
+\end{enumerate}
+\end{example}
+
+\section{Single-row variable divisors and Selberg sieve assembly}\label{sec:singlerow}
+
+While Theorem~\ref{thm:macro}(a) provides exponential saving for $d + e < n / 18$, reaching the bilinear Selberg sieve threshold $d, e < n / 6$ requires controlling single-row variable-divisor sums in which one polynomial $f = D U$ carries a divisor $D$ of degree $x$ up to $(1/6 - \sigma)n$, paired against a divisor $M$ of degree $y \le x$ and a prime-sieve auxiliary modulus of degree $z$.
+
+\subsection{The Wronskian--Poisson single-row branch}
+
+Let $x \ge y \ge 0$ and $z \ge 0$ be degree parameters with $x + y < n$. After factoring out fixed divisors of degrees $x$ and $y$, the remaining cubic-shift dimension is $m := (n - x - y) / 3$, while the single-row Wronskian witness budget extracts $t := m + 2 x + 2 z$ degrees of small prime factors at dual completion excess $\Delta_1 := t - 2 m = 2 x + 2 z - m$. Applying the four-dimensional value-derivative jet completion of Lemma~\ref{lem:short-box-dual} to the single-row witness requires twice the excess $2 \Delta_1$ to stay strictly below both the non-shared dual capacity $t - 4 x$ and the coupled $(D, M)$ dispersion budget $x + y$.
+
+\begin{lemma}\label{lem:branch4-polyhedron}
+For all rational numbers $n, x, y, z \in \Q$, define $m := (n - x - y) / 3$, $t := m + 2 x + 2 z$, and $\Delta_1 := t - 2 m$. Then
+\[
+  2 \Delta_1 < \min(t - 4 x,\; x + y) \iff \bigl(7 x + y + 2 z < n \;\text{and}\; 11 x - y + 12 z < 2 n\bigr).
+\]
+Similarly, the macroscopic inequality $2 n / 3 > 6 \cdot 2(d + e)$ is equivalent to $18(d + e) < n$, and for $0 \le e \le d$ the fixed-progression inequality $2(n - d - e)/3 > 6 \cdot 2(d + e) + 4 e$ is equivalent to $19(d + e) + 6 e < n$.
+\end{lemma}
+
+\begin{proof}
+Substituting $\Delta_1 = t - 2 m = 2 x + 2 z - m$ gives $2 \Delta_1 - (t - 4 x) = t - 4 m + 4 x = 6 x + 2 z - 3 m = 6 x + 2 z - (n - x - y) = 7 x + y + 2 z - n$, so $2 \Delta_1 < t - 4 x$ holds if and only if $7 x + y + 2 z < n$. Likewise, $3(2 \Delta_1 - (x + y)) = 3(4 x + 4 z - 2 m - x - y) = 9 x - 3 y + 12 z - 2(n - x - y) = 11 x - y + 12 z - 2 n$, so $2 \Delta_1 < x + y$ holds if and only if $11 x - y + 12 z < 2 n$. The remaining two equivalences follow by multiplying through by $3 / 2$.
+\end{proof}
+
+\subsection{Four-branch Selberg assembly}
+
+To pass from single-row variable-divisor bounds to the four-term bilinear correlation $S_{d,e}(\psi; h, \lambda)$ on $[0, 1/6 - \sigma]^2$, we telescope the four-fold indicator product via an algebraic identity and normalize the Selberg sieve weights by their diagonal quadratic form.
+
+\begin{lemma}\label{lem:selberg-quadratic}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item In any commutative ring $\mathcal{R}$, all elements $B_1, B_2, B_3, B_4 \in \mathcal{R}$ satisfy
+  \[
+    1 - B_1 B_2 B_3 B_4 = (1 - B_1) + B_1(1 - B_2) + B_1 B_2(1 - B_3) + B_1 B_2 B_3(1 - B_4).
+  \]
+  \item Let $E$ be a finite nonempty index set and let $\varphi : E \to (0, \infty)$ be positive weights with harmonic sum $G := \sum_{r \in E} \varphi(r)^{-1}$. Then $G > 0$, and the normalized weights $\rho_r := \varphi(r)^{-1} / G$ satisfy $\sum_{r \in E}\rho_r = 1$ and
+  \[
+    \sum_{r \in E} \varphi(r)\,\rho_r^2 = G^{-1}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding the right-hand side of (a) cancels $-B_1 + B_1$, $-B_1 B_2 + B_1 B_2$, and $-B_1 B_2 B_3 + B_1 B_2 B_3$. For (b), since $E$ is nonempty and $\varphi(r)^{-1} > 0$ for each $r \in E$, $G > 0$. Summing $\varphi(r)(\varphi(r)^{-1} / G)^2 = \varphi(r)^{-1} / G^2$ over $r \in E$ gives $G / G^2 = G^{-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:singlerow}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every $\eta \in (0, 1)$, there exist constants $C_1, B_1, c_1 > 0$ such that for every $(x, y, z) \in \mathcal{B}_\eta(n)$ with $y \le x$, the single-row variable-divisor correlation of degrees $(x, y)$ against an auxiliary modulus level $z$ is bounded by $C_1 n^{B_1} 3^{-(x - y)/2} + C_1 \cdot 3^{-c_1 n}$ uniformly over $\psi \in \widehat{\mathcal{A}}$ and admissible $(h, \lambda)$.
+  \item For every $\sigma \in (0, 1/6)$, there exists $C_{\mathrm{sieve}}(\sigma) > 0$ such that whenever $n \ge 2$ and $\max(d, e) \le (1/6 - \sigma)n$, every admissible $(h, \lambda)$ and $\psi \in \widehat{\mathcal{A}}$ satisfy
+  \[
+    \lvert S_{d,e}(\psi; h, \lambda)\rvert \le C_{\mathrm{sieve}}(\sigma)\left(\frac{\log n}{n}\right)^4.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), Branches I, II, and III correspond respectively to direct single-row dual completion, asymmetric $M$-retention completion, and joint $(D, M)$ short-divisor completion ($x \le n / 40$). On Branch IV, Lemma~\ref{lem:branch4-polyhedron} implies $2 \Delta_1 \le (1 - \eta)\min(t - 4 x, x + y) - c_0 \eta n$; applying the four-dimensional value-derivative jet Fourier transform (Lemma~\ref{lem:short-box-dual}) and bounding off-diagonal $(D, D')$ fibers by square-root Weil cancellation gains $3^{-(x - y)/2}$ from the diagonal collision density up to divisor-power factors $n^{B_1}$, plus an exponential tail $O(3^{-c_1 n})$ from the witness $L^2$ approximation.
+
+For (b), fix $\varepsilon := \min(1/100, \sigma / 2)$ and set $r_1 := \lfloor \varepsilon n\rfloor$. When $\min(d, e) < r_1 / 2$, either $\max(d, e) \le r_1$, in which case $18(d + e) \le 36 r_1 \le (1/2)n$ and Theorem~\ref{thm:macro}(a) yields exponential decay $O(3^{-c n})$, or $r_1 < \max(d, e) \le (1/6 - \sigma)n$, in which case $(x, y, z) := (\max(d, e), \min(d, e), 0)$ satisfies $x - y \ge r_1 / 2$ and $6 x + y \le (1 - 5\sigma)n$ (Branch~I), so part~(a) again yields $O(3^{-c' n})$. Assume now that $d, e \ge r_1 / 2$, choose a rough-prime cutoff $Y_0 := \lceil C_0 \log_3 n\rceil$ ($C_0$ large) and a Selberg sieve level $j := \lfloor c_2 \sigma n\rfloor$ ($c_2 > 0$ small so that $4 j \le n - d - e$ and $14 j + 6\max(d, e) \le (1 - 3\sigma)n$), and let $\mathcal{B}(V) := (\sum_{a \in \mathcal{E},\, a \mid V}\lambda_a)^2 = \sum_{E \mid V} c_E$ be the upper-bound Selberg sieve envelope supported on squarefree products $\mathcal{E}$ of degree $\le j$ of primes $P \nmid h$ with $\degp P \in [Y_0, \lfloor j / 4\rfloor]$. Expanding $1 - \prod_{i=1}^4 \mathcal{B}(V_i)$ across $(V_1, V_2, V_3, V_4) := (D, f / D, M, (\lambda f + h) / M)$ via Lemma~\ref{lem:selberg-quadratic}(a) expresses $S_{d,e}(\psi; h, \lambda)$ as a nonnegative four-fold sieve envelope plus four signed remainder sums indexed by nontrivial divisors $E \mid V_i$ of degree $x := \degp E \in [Y_0, 2 j]$, paired with $y := 0$ and opposite divisor degree $z := e$ ($i = 1, 2$) or $z := d$ ($i = 3, 4$). Since $7 x + 6 z \le 14 j + 6\max(d, e) \le (1 - 3\sigma)n$, every remainder triple $(x, 0, z)$ lies in Branch~II of $\mathcal{B}_{3\sigma}(n)$, and part~(a) with $x - y = x \ge C_0 \log_3 n$ bounds each signed remainder by $O(n^{B_1} 3^{-x / 2}) = O(n^{-10})$ for $C_0$ sufficiently large. On the main envelope, $n - d - e \ge 4 j$ allows Chinese remainder decoupling of the four factors up to total variation $O(n 3^{-Y_0}) = O(n^{-10})$, and each of the four Selberg quadratic forms contributes $G^{-1} \ll Y_0 / j \ll (\log n) / n$ by Lemma~\ref{lem:selberg-quadratic}(b), yielding $O_\sigma((\log n / n)^4)$ overall.
+\end{proof}
+
+\begin{example}\label{ex:branch4}
+Set $n = 200$ and consider the integer degree triple $(x, y, z) = (18, 14, 17)$ (normalized ratios $x / n = 0.0900$, $y / n = 0.0700$, $z / n = 0.0850$, plotted in Figure~\ref{fig:regions}(b)). Evaluating the four branch systems of Definition~\ref{def:matrix}(i):
+\begin{itemize}[nosep]
+  \item \emph{Branch IV:} $7(18) + 14 + 2(17) = 126 + 14 + 34 = 174 < 200$ and $\tfrac{11}{2}(18) - \tfrac{1}{2}(14) + 6(17) = 99 - 7 + 102 = 194 < 200$, so $(18, 14, 17) \in \mathcal{B}_\eta(200)$ for every $0 < \eta \le 3 / 100$.
+  \item \emph{Branch I:} $6(18) + 14 + 4(17) = 190 < 200$, whereas the second inequality gives $\tfrac{11}{2}(18) + 14 + 6(17) = 99 + 14 + 102 = 215 > 200$, so Branch I fails by $15$ degrees.
+  \item \emph{Branch II:} $7(18) - \tfrac{1}{2}(14) + 6(17) = 126 - 7 + 102 = 221 > 200$, failing by $21$ degrees.
+  \item \emph{Branch III:} $x = 18 > 5 = 200 / 40$, failing the short-divisor cap.
+\end{itemize}
+Exhaustive enumeration over all integer triples $1 \le x \le 200$, $0 \le y \le x$, $0 \le z \le 200$ shows that Branches I, II, and III together cover $6744$ triples, whereas adjoining Branch IV covers $6744 + 538 = 7282$ triples, strictly adding $538$ admissible lattice points.
+\end{example}
+
+\section{Small-slope linear forms, Liouville transfer, and retained factor matrices}\label{sec:liouville}
+
+\subsection{Euclidean shift normalisation and non-coprime stripping}
+
+To estimate off-diagonal entries of the signed factor matrix $A(\psi; h, \sigma)$, we must evaluate correlations of two general monic linear forms $F_1(X) = a X + b$ and $F_2(X) = c X + d$ as $X$ ranges over $\M_N$, without assuming $\gcd(a, c) = 1$, $\gcd(a d - c b, a c) = 1$, or $\degp b < \degp a$. Two exact algebraic reductions normalize any such pair: Euclidean division shifts $X$ within $\M_N$ while preserving the resultant $a d - c b$, and M\"obius inversion over $\gcd(A_i, F_i^0)$ strips static non-coprime factors without introducing squarefree-leakage errors.
+
+\begin{lemma}\label{lem:shift-and-strip}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Let $a, b, c, d, X \in R$ with $a$ monic, and define $q := b \;\mathrm{div}\; a$, $r := b \bmod a$, $X' := X + q$, and $d' := d - c q$. Then $a X + b = a X' + r$, $c X + d = c X' + d'$, $\degp r < \degp a$, and $a d' - c r = a d - c b$. Moreover, if $\degp b < N + \degp a$, then $\degp q < N$, so $X \mapsto X + q$ is a bijection from $\M_N$ onto $\M_N$ multiplying $\psi(X - T^N)$ by $\overline{\psi(q)}$.
+  \item For every pair of nonzero monic polynomials $A, F_0 \in R$ (and analogously for positive integers $A, F_0 \ge 1$), one has
+  \[
+    \mu(A F_0) = \mu(A)\,\mu(F_0)\sum_{\substack{E \text{ monic} \\ E \mid \gcd(A, F_0)}} \mu(E).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), Euclidean division by monic $a$ gives $b = a q + r$ with $\degp r < \degp a$, whence $a X + b = a(X + q) + r$, $c X + d = c(X + q) + (d - c q)$, and $a(d - c q) - c r = a d - c(a q + r) = a d - c b$. If $\degp b < N + \degp a$, then $\degp q = \degp b - \degp a < N$, so $q \in \V_N$ and $\M_N + q = T^N + (\V_N + q) = \M_N$.
+
+For (b), let $g := \gcd(A, F_0)$ be the monic greatest common divisor. If $g = 1$, the sum over monic divisors $E \mid 1$ reduces to $\mu(1) = 1$, and multiplicativity of $\mu$ on coprime arguments gives $\mu(A F_0) = \mu(A)\mu(F_0)$. If $g \ne 1$, then $g$ has at least one monic irreducible factor $P$, so $P^2 \mid A F_0$ and $\mu(A F_0) = 0$; simultaneously, $\sum_{E \mid g}\mu(E) = 0$ for every nonconstant monic $g$, so the right-hand side also equals $0$.
+\end{proof}
+
+\subsection{Square-divisor M\"obius sieve and series convergence}
+
+Replacing $\mu$ by the completely multiplicative Liouville function $\lambda_{\mathrm{L}}$ rests on the square-divisor sieve decomposition and an explicit rational antidifference controlling the divisor-squared geometric series over $\F_3[T]$.
+
+\begin{lemma}\label{lem:liouville-series}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Every nonzero monic polynomial $F \in R$ (and every integer $n \ge 1$) satisfies
+  \[
+    \lambda_{\mathrm{L}}(F) = \sum_{\substack{D \text{ monic} \\ D^2 \mid F}} \mu(F / D^2).
+  \]
+  \item Define $F_{\mathrm{ser}}(m) := (3 m^2 + 9 m + 9) / (2 \cdot 3^m)$ for $m \in \mathbb{N}$. Then $F_{\mathrm{ser}}(0) = 9 / 2$, $F_{\mathrm{ser}}(m) - F_{\mathrm{ser}}(m + 1) = (m + 1)^2 3^{-m}$ for every $m \in \mathbb{N}$, and every $U \in \mathbb{N}$ satisfies
+  \[
+    \sum_{m=0}^U (m + 1)^2 3^{-m} = \frac{9}{2} - \frac{3(U + 1)^2 + 9(U + 1) + 9}{2 \cdot 3^{U+1}} < \frac{9}{2},
+  \]
+  so that $\displaystyle\lim_{U \to \infty}\sum_{m=0}^U (m + 1)^2 3^{-m} = \frac{9}{2}$. In particular, whenever $C_0 \ge 0$, $\delta_0 > 0$, and $4 u \le N / 2$,
+  \[
+    \sum_{m=0}^{2 u} C_0 (m + 1)^2 3^{-m} \cdot 3^{-\delta_0(N - 2 m)} \le \frac{9}{2}\,C_0 \cdot 3^{-(\delta_0 / 2) N}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), write $F = D_0^2 F_{\mathrm{sf}}$ uniquely with $D_0, F_{\mathrm{sf}}$ monic and $F_{\mathrm{sf}}$ squarefree. A monic polynomial $D$ satisfies $D^2 \mid F$ if and only if $D \mid D_0$, in which case $F / D^2 = (D_0 / D)^2 F_{\mathrm{sf}}$ is squarefree if and only if $D = D_0$. Thus only $D = D_0$ contributes to the sum, giving $\mu(F_{\mathrm{sf}}) = (-1)^{\Omega(F_{\mathrm{sf}})} = (-1)^{\Omega(F_{\mathrm{sf}}) + 2\Omega(D_0)} = \lambda_{\mathrm{L}}(F)$.
+
+For (b), direct algebra gives
+\begin{align*}
+  F_{\mathrm{ser}}(m) - F_{\mathrm{ser}}(m + 1)
+  &= \frac{3(3 m^2 + 9 m + 9) - \bigl(3(m + 1)^2 + 9(m + 1) + 9\bigr)}{2 \cdot 3^{m+1}} \\
+  &= \frac{6 m^2 + 12 m + 6}{6 \cdot 3^m} = (m + 1)^2 3^{-m}.
+\end{align*}
+Telescoping from $m = 0$ to $U$ yields $F_{\mathrm{ser}}(0) - F_{\mathrm{ser}}(U + 1) = \tfrac{9}{2} - F_{\mathrm{ser}}(U + 1) < \tfrac{9}{2}$ since $F_{\mathrm{ser}}(U + 1) > 0$, and $\displaystyle\lim_{U \to \infty} F_{\mathrm{ser}}(U + 1) = 0$. Finally, for $0 \le m \le 2 u$ with $4 u \le N / 2$, we have $2 m \le 4 u \le N / 2$, so $N - 2 m \ge N / 2$ and $3^{-\delta_0(N - 2 m)} \le 3^{-(\delta_0 / 2)N}$; factoring out $C_0 \cdot 3^{-(\delta_0 / 2)N}$ and bounding the remaining sum by $9 / 2$ gives the last inequality.
+\end{proof}
+
+\subsection{Retained signed factor matrices and multi-shift Bessel bounds}
+
+Passing from pointwise cell cancellation to operator-norm and multi-shift mean-square estimates uses two finite-dimensional linear-algebraic inequalities: the complex Schur test and the dual Bessel bound for almost-orthogonal vectors.
+
+\begin{lemma}\label{lem:schur-bessel}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Let $A \in \C^{m \times n}$ be a complex matrix whose row and column $L^1$ norms satisfy $\sum_{s=1}^n \lvert A_{r,s}\rvert \le R_1$ for all $r$ and $\sum_{r=1}^m \lvert A_{r,s}\rvert \le R_2$ for all $s$ ($R_1, R_2 \ge 0$). Then for every $v \in \C^n$,
+  \[
+    \sum_{r=1}^m \left\lvert\sum_{s=1}^n A_{r,s} v_s\right\rvert^2 \le R_1 R_2 \sum_{s=1}^n \lvert v_s\rvert^2.
+  \]
+  Furthermore, whenever $0 < \delta' < 1$, $\eta \ge 0$, $(1 + \delta')\eta \le \delta' / 2$, and $0 \le i \le \eta l$, one has $2 i + (1 - \delta')(l - i) \le (1 - \delta' / 2) l$.
+  \item Let $\C^{N_{\mathrm{pts}}}$ ($N_{\mathrm{pts}} \ge 1$) carry the normalized inner product $\langle f, g\rangle := N_{\mathrm{pts}}^{-1}\sum_{x=1}^{N_{\mathrm{pts}}}\overline{f(x)}g(x)$ and squared norm $\lVert f\rVert_2^2 := \langle f, f\rangle$. If $u_1, \dots, u_K \in \C^{N_{\mathrm{pts}}}$ ($K \ge 1$) satisfy $\lVert u_j\rVert_2^2 \le 1$ for all $j$ and $\lvert\langle u_i, u_j\rangle\rvert \le \varepsilon_{\mathrm{off}}$ for all $i \ne j$ ($\varepsilon_{\mathrm{off}} \ge 0$), then for all $z \in \C^K$ and $v \in \C^{N_{\mathrm{pts}}}$,
+  \begin{gather*}
+    \left\lVert\sum_{j=1}^K z_j u_j\right\rVert_2^2 \le \bigl(1 + (K - 1)\varepsilon_{\mathrm{off}}\bigr)\sum_{j=1}^K \lvert z_j\rvert^2, \\
+    \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + \varepsilon_{\mathrm{off}}\right)\lVert v\rVert_2^2.
+  \end{gather*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), Cauchy--Schwarz gives
+\begin{align*}
+  \left\lvert\sum_s A_{r,s} v_s\right\rvert^2
+  &\le \left(\sum_s \lvert A_{r,s}\rvert\right)\left(\sum_s \lvert A_{r,s}\rvert\,\lvert v_s\rvert^2\right)
+   \le R_1 \sum_s \lvert A_{r,s}\rvert\,\lvert v_s\rvert^2, \\
+  \sum_r \left\lvert\sum_s A_{r,s} v_s\right\rvert^2
+  &\le R_1 \sum_s \left(\sum_r \lvert A_{r,s}\rvert\right)\lvert v_s\rvert^2
+   \le R_1 R_2 \sum_s \lvert v_s\rvert^2.
+\end{align*}
+Finally, for $0 \le i \le \eta l$,
+\[
+  2 i + (1 - \delta')(l - i) = (1 - \delta')l + (1 + \delta')i \le \bigl(1 - \delta' + (1 + \delta')\eta\bigr)l \le (1 - \delta' / 2)l.
+\]
+
+For (b), expanding the squared norm gives
+\begin{align*}
+  \left\lVert\sum_{j=1}^K z_j u_j\right\rVert_2^2
+  &= \sum_{j=1}^K \lvert z_j\rvert^2 \lVert u_j\rVert_2^2 + \sum_{i \ne j} \overline{z_i} z_j \langle u_i, u_j\rangle \\
+  &\le \sum_{j=1}^K \lvert z_j\rvert^2 + \varepsilon_{\mathrm{off}}\sum_{i \ne j} \frac{\lvert z_i\rvert^2 + \lvert z_j\rvert^2}{2}
+  = \bigl(1 + (K - 1)\varepsilon_{\mathrm{off}}\bigr)\sum_{j=1}^K \lvert z_j\rvert^2.
+\end{align*}
+Setting $z_j := \langle u_j, v\rangle$ and $S := \sum_{j=1}^K \lvert z_j\rvert^2 = \sum_{j=1}^K \lvert\langle v, u_j\rangle\rvert^2$, Cauchy--Schwarz yields
+\[
+  S^2 = \left\lvert\left\langle v,\, \sum_{j=1}^K z_j u_j\right\rangle\right\rvert^2
+  \le \lVert v\rVert_2^2 \left\lVert\sum_{j=1}^K z_j u_j\right\rVert_2^2
+  \le \lVert v\rVert_2^2 \bigl(1 + (K - 1)\varepsilon_{\mathrm{off}}\bigr) S.
+\]
+Cancelling $S$ when $S > 0$ (the case $S = 0$ is immediate) and dividing by $K$ gives $K^{-1} S \le (K^{-1} + (1 - K^{-1})\varepsilon_{\mathrm{off}})\lVert v\rVert_2^2 \le (K^{-1} + \varepsilon_{\mathrm{off}})\lVert v\rVert_2^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:liouville}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item There exist absolute constants $\varepsilon_1 > 0$, $\delta_1 > 0$, and $C_1 > 0$ such that for every integer $N \ge 1$, every pair of functions $(g_1, g_2) \in \{\mu, \lambda_{\mathrm{L}}\}^2$, every tuple $a, b, c, d \in R$ with $a, c \ne 0$, $a d - c b \ne 0$, $\max(\degp a, \degp c) \le \varepsilon_1 N$, and $(a X + b, c X + d) \in \M_{N + \degp a} \times \M_{N + \degp c}$ for all $X \in \M_N$, and every $\psi \in \widehat{\mathcal{A}}$,
+  \[
+    \left\lvert 3^{-N}\sum_{X \in \M_N} \psi(X - T^N)\,g_1(a X + b)\,g_2(c X + d)\right\rvert \le C_1 \cdot 3^{-\delta_1 N}.
+  \]
+  \item There exist absolute constants $\eta_0, \delta', \delta'', C_2 > 0$ such that for all $0 \le k < n$ with $l := n - k$, every admissible $(h, \sigma)$, and every $\psi \in \widehat{\mathcal{A}}$, each retained entry ($i := k - \degp\gcd(r, s) \le \eta_0 l$) satisfies $A_{r,s}(\psi; h, \sigma) = 0$ when $\gcd(r, s) \nmid h$, $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_2 \cdot 3^{(1 - \delta')(l - i)}$, and
+  \[
+    \bigl\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\bigr\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}.
+  \]
+  \item For any $K \ge 1$ pairwise non-proportional admissible linear forms $F_j(X) = a_j X + b_j$ on $\M_N$ with $\degp a_j \le \varepsilon_1 N$, unit vectors $u_j(X) := \psi_j(X)\lambda_{\mathrm{L}}(F_j(X))$, and any $v : \M_N \to \C$ under the normalized inner product $\langle f, g\rangle := 3^{-N}\sum_{X \in \M_N}\overline{f(X)}g(X)$,
+  \[
+    \frac{1}{K}\sum_{j=1}^K \bigl\lvert\langle v, u_j\rangle\bigr\rvert^2 \le \left(\frac{1}{K} + C_1 \cdot 3^{-\delta_1 N}\right)\lVert v\rVert_2^2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), start with $(g_1, g_2) = (\mu, \mu)$. Extract $A_1 := \gcd(a, b)$ and $A_2 := \gcd(c, d)$, writing $F_i(X) = A_i F_i^0(X)$ with primitive linear forms $F_i^0$. Applying Lemma~\ref{lem:shift-and-strip}(b) expands $\mu(F_1)\mu(F_2)$ into $\tau(A_1)\tau(A_2) = 3^{o(N)}$ congruence sub-progressions indexed by $E_i \mid A_i$, each normalizing via Lemma~\ref{lem:shift-and-strip}(a) to a primitive small-slope pair with resultant $\tilde{h} \ne 0$. Repeating the two-stage Wronskian proof of Theorem~\ref{thm:macro}(b) with $C_1(X) := W(\pi a_0, F_1^0(X))$ and $C_2(X) := W(\pi c_0, F_2^0(X))$ — since CRT is never taken between $a_0$ and $c_0$, any common factors among $a_0, c_0, \tilde{h}$ are handled simply by choosing $\pi, Z, Y$ coprime to $a_0 c_0 \tilde{h}$ — yields exponential saving $O(3^{-\delta_0 N})$ for $\max(\degp a, \degp c) \le \varepsilon_0 N$.
+
+When $g_1 = \lambda_{\mathrm{L}}$ or $g_2 = \lambda_{\mathrm{L}}$, factor out $A_i$ via complete multiplicativity $\lambda_{\mathrm{L}}(A_i F_i^0) = \lambda_{\mathrm{L}}(A_i)\lambda_{\mathrm{L}}(F_i^0)$ and expand each $\lambda_{\mathrm{L}}(F_i^0)$ via Lemma~\ref{lem:liouville-series}(a). Set $\varepsilon_1 := \varepsilon_0 / 100$ and $u := \lfloor \varepsilon_1 N\rfloor$. Any pair $(D_1, D_2)$ with $\max(\degp D_1, \degp D_2) > u$ satisfies $\gcd(D_i, a_0) = 1$, so $D_i^2 \mid F_i^0(X)$ hits at most $3^{N - \min(2\degp D_i, N)}$ elements $X \in \M_N$, contributing $O(3^{-u + o(N)})$ overall. On the main range $\degp D_1, \degp D_2 \le u$, setting $B := \lcm(D_1, D_2)$ ($m := \degp B \le 2 u$) and $L := B^2 = \lcm(D_1^2, D_2^2)$ ($j := 2 m \le 4 u \le N / 2$) parametrizes simultaneous solutions by $X = X_* + L Y$ ($Y \in \M_{N - 2m}$), producing two non-proportional linear forms of slope degrees $\le \varepsilon_1 N + 4 u \le \varepsilon_0(N - 2m)$. Writing $D_1 = G D_1'$, $D_2 = G D_2'$ with $\gcd(D_1', D_2') = 1$ gives $B = G D_1' D_2'$ of degree $m = \degp G + \degp D_1' + \degp D_2'$; since there are $\binom{m + 2}{2} \le (m + 1)^2$ degree decompositions and $3^m$ monic triples of total degree $m$, summing the $(\mu, \mu)$ bound $C_0 \cdot 3^{-2m} \cdot 3^{-\delta_0(N - 2m)}$ over all pairs $(D_1, D_2)$ of $\lcm$-degree $m \le 2 u$ is majorized by $\sum_{m=0}^{2u} C_0 (m + 1)^2 3^{-m} \cdot 3^{-\delta_0(N - 2m)} \le \tfrac{9}{2} C_0 \cdot 3^{-(\delta_0 / 2)N}$ by Lemma~\ref{lem:liouville-series}(b).
+
+For (b), let $r, s \in \M_k$ with $G := \gcd(r, s)$ and $i := k - \degp G \le \eta_0 l$ ($l = n - k$). If $r \mid f$ and $s \mid (\sigma f + h)$, then $G \mid h$, so $A_{r,s}(\psi; h, \sigma) = 0$ whenever $G \nmid h$. When $G \mid h$, write $r = G r_0$, $s = G s_0$ with $r_0, s_0 \in \M_i$ and $\gcd(r_0, s_0) = 1$. Every simultaneous solution $f = r m$, $\sigma f + h = s b$ ($f \in \M_n$) corresponds uniquely to $X \in \M_{l - i}$ via $m = s_0 X + m_0$ and $b = \sigma r_0 X + (\sigma r_0 m_0 + h / G) / s_0$, where $m_0 \in \V_i$ satisfies $s_0 \mid (\sigma r_0 m_0 + h / G)$; both linear forms in $X$ are monic of degree $l$ with resultant $h / G \ne 0$. Choosing $\eta_0 > 0$ so that $\eta_0 / (1 - \eta_0) \le \varepsilon_1$ gives $i \le \varepsilon_1(l - i)$, so part (a) yields $\lvert A_{r,s}(\psi; h, \sigma)\rvert \le C_1 \cdot 3^{(1 - \delta_1)(l - i)}$. For each fixed $r \in \M_k$ and $0 \le i \le \eta_0 l$, there are at most $3^i$ monic divisors $r_0 \in \M_i$ of $r$ and $3^i$ choices of $s_0 \in \M_i$, hence at most $3^{2i}$ retained neighbors $s$ at level $i$ (and symmetrically for columns). Choosing $\eta_0$ so that $(1 + \delta_1)\eta_0 \le \delta_1 / 2$, Lemma~\ref{lem:schur-bessel}(a) bounds every row and column $L^1$ sum of $A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)$ by $\sum_{0 \le i \le \eta_0 l} C_1 \cdot 3^{2 i + (1 - \delta_1)(l - i)} \le C_2 \cdot 3^{(1 - \delta'')l}$ ($\delta'' := \delta_1 / 3$) and yields $\lVert A^{\mathrm{ret},\eta_0}(\psi; h, \sigma)\rVert_{2 \to 2} \le C_2 \cdot 3^{(1 - \delta'')l}$.
+
+For (c), $\lVert u_j\rVert_2^2 = 1$ on $\M_N$, and for $i \ne j$ non-proportionality $a_i b_j - a_j b_i \ne 0$ and part (a) give $\lvert\langle u_i, u_j\rangle\rvert \le C_1 \cdot 3^{-\delta_1 N}$. Applying Lemma~\ref{lem:schur-bessel}(b) with $\varepsilon_{\mathrm{off}} := C_1 \cdot 3^{-\delta_1 N}$ completes the proof.
+\end{proof}
+
+\begin{example}\label{ex:matrix}
+We evaluate the retained signed factor matrix $A^{\mathrm{ret}}(\psi; h, \sigma)$ at cutoff $i = k - \degp\gcd(r, s) \le 1$ with $\psi = 1$ and $\sigma = -1$ in two concrete instances:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item Take $(n, k, h, \sigma) = (7, 4, 2 T^7, -1)$, so $l = n - k = 3$ and $\lvert\M_4\rvert = 81$. The condition $\gcd(r, s) \mid 2 T^7$ with $\degp\gcd(r, s) \ge 3$ restricts $\gcd(r, s)$ either to $T^4$ ($i = 0$, $r = s = T^4$, contributing $3^3 = 27$ incidences $f = T^4 X$) or to $T^3$ ($i = 1$, $r = T^3(T + u), s = T^3(T + v)$ with $u \ne v \in \F_3$, giving $3 \cdot 2 = 6$ off-diagonal cells each containing $3^2 = 9$ solutions, i.e., $54$ incidences). Across all $27 + 54 = 81$ retained incidences, the signed Liouville entries sum to $+5$ (cancellation ratio $5 / 81 \approx 0.0617$), with maximum row and column $L^1$ norms equal to $3$.
+  \item Take $(n, k, h, \sigma) = (6, 2, 2 T^6 + 1, -1)$, so $l = 4$ and $2 T^6 + 1 = 2(T^6 - 1) = 2(T - 1)^3(T + 1)^3$ in $\F_3[T]$. The divisors of $h$ of degree $2$ are $(T - 1)^2$, $(T + 1)^2$, and $(T - 1)(T + 1)$ ($i = 0$, contributing $3 \cdot 3^4 = 243$ diagonal incidences), while those of degree $1$ are $T - 1$ and $T + 1$ ($i = 1$, each pairing $6$ coprime linear factors of $3^3 = 27$ incidences for $2 \cdot 6 \cdot 27 = 324$ off-diagonal incidences). Across all $243 + 324 = 567$ retained incidences, the signed sum equals $-57$ (ratio $-57 / 567 \approx -0.1005$), with maximum row and column $L^1$ norms equal to $27$ versus trivial single-row multiplicity $3^4 = 81$.
+\end{enumerate}
+\end{example}
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+The results above show that over the smallest odd-characteristic polynomial ring $\F_3[T]$, growing the constant field is unnecessary for pointwise exponential two-point M\"obius and Liouville cancellation, additive-character twists, or macroscopic divisor-weighted correlations up to $18(d + e) < n$. What replaces large-$q$ monodromy is a characteristic-three algebraic structure: Frobenius cube-branch packing turns the polynomial Wronskian into a three-dimensional cross product invariant under cubic translations, compresses six modulo-$P$ coordinates into a four-dimensional value-derivative jet, makes the local ninth-power residue scaling $u \mapsto u^{-9}$ an exact bijection on $K^\times$, and collapses shared-prime cubic congruences into linear determinant divisibility.
+
+Two concrete boundaries of the present mechanism remain open over fixed $\F_3[T]$:
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item \emph{Pointwise three-point correlations at fixed shifts.} Theorem~\ref{thm:liouville}(c) controls the mean square of three-point correlations over $K$ distinct third shifts via the off-diagonal Gram bound $O(3^{-\delta_1 N})$, giving power saving when $K$ grows exponentially. For a single fixed triple such as $(f, f + 1, f + 2)$, however, Example~\ref{ex:3pt-deficit} shows that differentiating along a single axis $\pi w^3$ produces $3 n$ degrees of Wronskian modulus against $2 n$ degrees of single-axis analytic capacity. Overcoming that $+1.0 n$ rough-factor deficit requires a multi-axis or higher-jet bilinear witness that simultaneously preserves all three Pellet discriminants.
+  \item \emph{Bilinear divisor correlations across the balanced square $[1/6, 1/2)^2$.} Theorem~\ref{thm:singlerow}(b) establishes the four-term Selberg bound $O((\log n / n)^4)$ up to $d, e \le (1/6 - \sigma)n$, and Theorem~\ref{thm:liouville}(b) gives exponential operator-norm saving for factor matrices of arbitrary degree $k < n$ on the retained near-diagonal stratum $k - \degp\gcd(r, s) \le \eta_0(n - k)$. Extending signed cancellation across the full off-diagonal factor matrix $k - \degp\gcd(r, s) > \eta_0(n - k)$ when $k \in [n/6, n/2)$ remains an open problem.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Burgess1963}
+D.~A.~Burgess,
+\emph{On character sums and $L$-series. II},
+Proc.\ London Math.\ Soc.\ (3) \textbf{13} (1963), 524--536.
+
+\bibitem{ConradPellet}
+K.~Conrad,
+\emph{Stickelberger's theorem and Pellet's formula in characteristic~$p$},
+Expository notes, Univ.\ of Connecticut; cf.\ A.-E.~Pellet, C.\ R.\ Acad.\ Sci.\ Paris \textbf{86} (1878), 1071--1072.
+
+\bibitem{LinWan2024}
+W.~Lin and D.~Wan,
+\emph{$L$-functions of toric exponential sums over finite fields},
+J.\ Number Theory \textbf{262} (2024), 1--24 (Theorem~2.3).
+
+\bibitem{Mangerel2024}
+A.~P.~Mangerel,
+\emph{Binary correlations of multiplicative functions with large pretentious distance},
+Preprint (2024), arXiv:2404.12117.
+
+\bibitem{SawinShusterman2022}
+W.~Sawin and M.~Shusterman,
+\emph{On the Chowla and twin primes conjectures over $\F_q[T]$},
+Ann.\ of Math.\ (2) \textbf{196} (2022), no.~2, 457--506.
+
+\bibitem{Tao2016}
+T.~Tao,
+\emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations},
+Forum Math.\ Pi \textbf{4} (2016), e8, 1--36.
+
+\end{thebibliography}
+
+\end{document}
