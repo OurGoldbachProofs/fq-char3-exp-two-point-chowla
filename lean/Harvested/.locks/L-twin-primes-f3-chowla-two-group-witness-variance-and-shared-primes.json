@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/TwinPrimes/F3ChowlaTwoGroupWitnessVarianceAndSharedPrimes.lean": "a938953fbb46e0a8d7aa774a4d2d3914341a69529a293ff5239594ec46988dd9"
+  },
+  "harvested_at": "2026-12-17T18:49:26Z",
+  "module": "Conjectures.TwinPrimes.F3ChowlaTwoGroupWitnessVarianceAndSharedPrimes",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "Anon., Exponential two-point Mobius and Liouville correlations over F_3[T] (Dec 2026), §3.3-§4.2 Lemmas 6-8 & HarvestStatements.Task04Stmt (OurGoldbachProofs/fq-char3-exp-two-point-chowla)",
+  "task_id": "L-twin-primes-f3-chowla-two-group-witness-variance-and-shared-primes",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}

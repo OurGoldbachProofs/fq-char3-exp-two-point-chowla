@@ -1,0 +1,17 @@
+{
+  "files": {
+    "Conjectures/PrimeCertificateComplexity/ReducedEcppNode/ManinProjectiveDegree.lean": "b4a9196ca16e973d3b9fe96913e5bf5e04e34f5e48a710dca15fd5967eee5df9",
+    "Conjectures/PrimeCertificateComplexity/ReducedEcppNode/ManinSequence.lean": "d842a860cc6fc43777c34832060e92b5ccdc7b77f9fa9af1e8305eefddbe7019",
+    "Conjectures/PrimeCertificateComplexity/ReducedEcppNode/ManinTwist.lean": "8b4ccbf81984018b4da0dd5424863aed475d6150d3f012e0f5d9d6ce88d8e772",
+    "Conjectures/PrimeCertificateComplexity/ReducedEcppNode/PointCount.lean": "aa5f4db2aac6a2b6dfb4ae57ccb880d701cc9b40e32ae9004bb164762017747e",
+    "Conjectures/PrimeCertificateComplexity/ReducedEcppNode/VariableChangePoint.lean": "6ef14d44eb596dc5da736a105384e3f0a1d4c0e9660e2646e53c14fddef8b26d",
+    "Conjectures/TwinPrimes/F3ChowlaLinWanLaurentTorusAndJetFourier.lean": "6e981abd8233a95eb11733c3f0d7a7ec735e217acc44bb77aba8b6f69663f159"
+  },
+  "harvested_at": "2026-12-17T18:49:25Z",
+  "module": "Conjectures.TwinPrimes.F3ChowlaLinWanLaurentTorusAndJetFourier",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "Anon., Exponential two-point Mobius and Liouville correlations over F_3[T] (Dec 2026), §3 Lemmas 4-5, Lin-Wan Theorem 2.3 & HarvestStatements.Task03Stmt (OurGoldbachProofs/fq-char3-exp-two-point-chowla)",
+  "task_id": "L-twin-primes-f3-chowla-lin-wan-laurent-torus-and-jet-fourier",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}
